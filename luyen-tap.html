@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Tập Từ Vựng & Ngữ Pháp (Bài 1 - Bài 15) | Hán Ngữ 1</title>
+  <style>
+    :root {
+      --bg-main: #080d1a;
+      --bg-card: #11192e;
+      --bg-card-hover: #16213e;
+      --bg-chip: #1b2847;
+      --border-subtle: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --cyan: #38bdf8;
+      --cyan-dark: #0284c7;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 13, 26, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
+    }
+
+    .page-title-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #1a2642;
+      border: 1px solid var(--border-subtle);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .page-title-box h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .page-title-box p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .pill-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .pill-btn.exam-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .pill-btn.exam-btn:hover {
+      filter: brightness(1.1);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Lesson Selector Bar */
+    .lesson-nav-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .lesson-nav-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-nav-header span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .preset-chip {
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .search-input {
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      width: 280px;
+      max-width: 100%;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+    }
+
+    .lesson-btn {
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .lesson-btn:hover {
+      border-color: var(--cyan);
+      color: var(--text-primary);
+    }
+
+    .lesson-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+    }
+
+    .lesson-btn .check-icon {
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Lesson Banner */
+    .lesson-banner {
+      background: linear-gradient(135deg, #11192e 0%, #162342 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lesson-banner-info .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .lesson-banner-info h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .lesson-banner-info p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .lesson-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: rgba(8, 13, 26, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 95px;
+    }
+
+    .stat-box .num {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .stat-box .lbl {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 180px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--cyan);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Vocab Controls */
+    .vocab-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .vocab-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Vocab Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .vocab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .vocab-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .vocab-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .hanzi-main {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+      line-height: 1.25;
+    }
+
+    .pos-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-action {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+
+    .icon-action:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .icon-action.starred {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.5);
+      background: var(--amber-bg);
+    }
+
+    .pinyin-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-top: 6px;
+    }
+
+    .meaning-text {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.15);
+    }
+
+    .masked {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .masked:hover {
+      filter: blur(2px);
+    }
+
+    /* Grammar Section */
+    .grammar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .grammar-lesson-divider {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 6px 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 8px 8px 0;
+      margin-top: 6px;
+    }
+
+    .grammar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .grammar-card h3 {
+      font-size: 1.1rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grammar-formula {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--cyan);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .grammar-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .example-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .example-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .example-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .ex-zh {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .ex-py {
+      font-size: 0.88rem;
+      color: var(--cyan);
+    }
+
+    .ex-vi {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Sentence Ordering Section */
+    .order-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: var(--bg-card);
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.solved {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--cyan);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-lesson-tag {
+      font-size: 0.74rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .q-hint-vi {
+      font-size: 0.9rem;
+      color: var(--amber);
+      background: var(--amber-bg);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .q-hint-vi.show {
+      display: inline-block;
+    }
+
+    .answer-slot {
+      min-height: 58px;
+      background: var(--bg-main);
+      border: 2px dashed rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .answer-slot.correct {
+      border-style: solid;
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .answer-slot.wrong {
+      border-style: solid;
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .slot-placeholder {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding-left: 6px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      min-height: 44px;
+    }
+
+    .word-chip {
+      background: var(--bg-chip);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .word-chip:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+      background: #223359;
+    }
+
+    .word-chip .chip-py {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .word-chip .chip-zh {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hide-chip-py .chip-py {
+      display: none;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-check {
+      background: var(--cyan);
+      color: #06101f;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .btn-check:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-sub {
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .q-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .q-feedback.show {
+      display: block;
+    }
+
+    .q-feedback.ok {
+      background: var(--green-bg);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #d1fae5;
+    }
+
+    .q-feedback.err {
+      background: var(--red-bg);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #ffe4e6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .lesson-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .hanzi-main {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="back-btn">← Trang chủ</a>
+        <div class="page-title-box">
+          <div class="icon-badge">练</div>
+          <div>
+            <h1>Luyện Tập Từ Vựng & Ngữ Pháp</h1>
+            <p>Giáo trình Hán ngữ 1 – Quyển Thượng (Bài 1 – Bài 15)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="speedBtn" class="pill-btn" title="Tốc độ đọc tiếng Trung">🔊 Tốc độ: 1.0x</button>
+        <button id="quickAiOrderingBtn" class="pill-btn exam-btn">✨ AI Tạo 10 Câu Mới</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Multi-Select Lesson Selector & Search -->
+    <section class="lesson-nav-wrapper">
+      <div class="lesson-nav-header">
+        <span>Chọn tích hợp nhiều bài (Bài 1 → Bài 15) hoặc tìm từ toàn giáo trình:</span>
+        <input type="text" id="globalSearch" class="search-input" placeholder="Tìm chữ Hán, Pinyin hoặc nghĩa Việt..." />
+      </div>
+      <div class="preset-bar">
+        <span style="font-size:0.78rem; color:var(--text-muted);">Chọn nhanh:</span>
+        <button class="preset-chip" onclick="applyLessonPreset('all')">✅ Chọn tất cả (1–15)</button>
+        <button class="preset-chip" onclick="applyLessonPreset('1-8')">📘 Bài 1 – Bài 8</button>
+        <button class="preset-chip" onclick="applyLessonPreset('9-15')">📗 Bài 9 – Bài 15</button>
+        <button class="preset-chip" onclick="applyLessonPreset('only1')">1️⃣ Chỉ Bài 1</button>
+      </div>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </section>
+
+    <!-- Search Results View (shown only when searching) -->
+    <section id="searchSection" class="hidden">
+      <div class="lesson-banner">
+        <div class="lesson-banner-info">
+          <span class="badge">KẾT QUẢ TÌM KIẾM TOÀN BỘ 15 BÀI</span>
+          <h2 id="searchTitle">Tìm thấy 0 từ</h2>
+        </div>
+        <button class="pill-btn" onclick="clearSearch()">✕ Đóng tìm kiếm</button>
+      </div>
+      <div class="vocab-grid" id="searchResultsGrid"></div>
+    </section>
+
+    <!-- Main Integrated Content -->
+    <div id="lessonMainContent">
+      <!-- Lesson Banner -->
+      <section class="lesson-banner">
+        <div class="lesson-banner-info">
+          <span class="badge" id="lessonBadge">ĐANG CHỌN 1 BÀI • BÀI 1</span>
+          <h2 id="lessonTitle">Bài 1: 你好 (Nǐ hǎo) — Xin chào</h2>
+          <p id="lessonSub">Trọng tâm: Ngữ âm cơ bản, thanh điệu & biến điệu thanh 3</p>
+        </div>
+        <div class="lesson-stats">
+          <div class="stat-box">
+            <div class="num" id="statLessons">1</div>
+            <div class="lbl">Số bài chọn</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statVocab">0</div>
+            <div class="lbl">Từ mới</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statGrammar">0</div>
+            <div class="lbl">Ngữ pháp</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statOrder">0/10</div>
+            <div class="lbl">Điểm câu hỏi</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Main Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="vocab" onclick="switchTab('vocab')">📖 Từ Mới & Pinyin</button>
+        <button class="tab-btn" data-tab="grammar" onclick="switchTab('grammar')">📐 Ngữ Pháp & Chú Thích</button>
+        <button class="tab-btn" data-tab="ordering" onclick="switchTab('ordering')">🧩 Bài Tập Sắp Xếp Câu (AI Tự Sinh Câu)</button>
+      </div>
+
+      <!-- Tab 1: Vocabulary -->
+      <section id="tab-vocab">
+        <div class="vocab-toolbar">
+          <div class="vocab-filters">
+            <button class="pill-btn active" id="filterAllVocab" onclick="setVocabFilter('all')">Tất cả từ</button>
+            <button class="pill-btn" id="filterStarVocab" onclick="setVocabFilter('star')">⭐ Từ đã lưu</button>
+          </div>
+          <div class="vocab-filters">
+            <button class="pill-btn" id="maskPyBtn" onclick="toggleMask('py')">🙈 Che Pinyin</button>
+            <button class="pill-btn" id="maskViBtn" onclick="toggleMask('vi')">🙈 Che Nghĩa Việt</button>
+          </div>
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </section>
+
+      <!-- Tab 2: Grammar -->
+      <section id="tab-grammar" class="hidden">
+        <div class="grammar-list" id="grammarList"></div>
+      </section>
+
+      <!-- Tab 3: Sentence Ordering (AI Procedural 10 Random Questions) -->
+      <section id="tab-ordering" class="hidden">
+        <div class="order-toolbar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="ai-badge" id="aiScopeLabel">🤖 AI Tự sinh 10 câu ngẫu nhiên từ Bài 1</span>
+            <span style="font-size:0.86rem; color:var(--text-secondary);" id="aiScoreText">Đúng: 0 / 10 câu</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="pill-btn" id="toggleLessonPinyinBtn" onclick="toggleChipPinyin()">👁️ Ẩn/Hiện Pinyin</button>
+            <button class="pill-btn exam-btn" onclick="generateTenQuestions(true)">✨ AI Tạo 10 câu mới</button>
+          </div>
+        </div>
+        <div class="question-list" id="lessonQuestionList"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // FULL DATABASE: GIÁO TRÌNH HÁN NGỮ 1 - QUYỂN THƯỢNG (BÀI 1 - BÀI 15)
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: 1,
+        zhTitle: "你好",
+        pyTitle: "Nǐ hǎo",
+        viTitle: "Xin chào",
+        focus: "Thanh mẫu, vận mẫu đơn, 4 thanh điệu & biến điệu thanh 3",
+        vocab: [
+          { zh: "你", py: "nǐ", pos: "代", vi: "anh, chị, bạn, ông, bà..." },
+          { zh: "好", py: "hǎo", pos: "形", vi: "tốt, đẹp, hay, ngon" },
+          { zh: "你好", py: "nǐ hǎo", pos: "常用语", vi: "xin chào" },
+          { zh: "一", py: "yī", pos: "数", vi: "một" },
+          { zh: "五", py: "wǔ", pos: "数", vi: "năm" },
+          { zh: "八", py: "bā", pos: "数", vi: "tám" },
+          { zh: "大", py: "dà", pos: "形", vi: "to, lớn" },
+          { zh: "不", py: "bù", pos: "副", vi: "không, chẳng" },
+          { zh: "口", py: "kǒu", pos: "名、量", vi: "miệng; nhân khẩu (lượng từ chỉ người trong nhà)" },
+          { zh: "白", py: "bái", pos: "形", vi: "trắng" },
+          { zh: "女", py: "nǚ", pos: "形", vi: "nữ, phụ nữ" },
+          { zh: "马", py: "mǎ", pos: "名", vi: "con ngựa" }
+        ],
+        grammar: [
+          {
+            title: "1. Biến điệu của hai thanh 3 liền nhau (三声变调)",
+            formula: "Thanh 3 + Thanh 3  →  Thanh 2 + Thanh 3",
+            desc: "Khi hai âm tiết mang thanh 3 đứng liền nhau, âm tiết thứ nhất biến đọc thành thanh 2 (khi viết Pinyin vẫn giữ nguyên dấu thanh 3).",
+            examples: [
+              { zh: "你好", py: "nǐ hǎo → đọc là: ní hǎo", vi: "Xin chào" },
+              { zh: "五百", py: "wǔ bǎi → đọc là: wú bǎi", vi: "Năm trăm" },
+              { zh: "可以", py: "kěyǐ → đọc là: kéyǐ", vi: "Có thể" }
+            ]
+          },
+          {
+            title: "2. Quy tắc đánh dấu thanh điệu & viết âm tiết độc lập",
+            formula: "Thứ tự ưu tiên đánh dấu: a > o > e > i > u > ü",
+            desc: "Dấu thanh điệu luôn đánh trên nguyên âm chính có độ mở miệng lớn nhất. Khi đánh dấu trên i thì bỏ dấu chấm (nǐ). Khi i, u, ü tự thành âm tiết thì viết thành yi, wu, yu.",
+            examples: [
+              { zh: "好", py: "hǎo (đánh dấu trên a)", vi: "Tốt, khỏe" },
+              { zh: "一 / 五 / 女", py: "yī / wǔ / nǚ", vi: "Một / Năm / Nữ" }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "你好", py: "nǐ hǎo" }, { zh: "！", py: "" }],
+            answer: ["你好", "！"],
+            vi: "Xin chào!",
+            explain: "Câu chào hỏi cơ bản nhất trong tiếng Hán; 'nǐ hǎo' biến điệu đọc thành 'ní hǎo'."
+          },
+          {
+            words: [{ zh: "大", py: "dà" }, { zh: "马", py: "mǎ" }, { zh: "不", py: "bù" }, { zh: "白", py: "bái" }],
+            answer: ["大", "马", "不", "白"],
+            vi: "Con ngựa lớn không trắng.",
+            explain: "Cụm danh từ '大马' (tính từ đứng trước danh từ) làm chủ ngữ, '不白' làm vị ngữ."
+          }
+        ]
+      },
+      {
+        id: 2,
+        zhTitle: "汉语不太难",
+        pyTitle: "Hànyǔ bú tài nán",
+        viTitle: "Tiếng Hán không khó lắm",
+        focus: "Thanh nhẹ, nửa thanh 3, câu hỏi với 吗 & phó từ mức độ 很 / 太",
+        vocab: [
+          { zh: "忙", py: "máng", pos: "形", vi: "bận" },
+          { zh: "吗", py: "ma", pos: "助", vi: "không? (trợ từ nghi vấn cuối câu)" },
+          { zh: "很", py: "hěn", pos: "副", vi: "rất" },
+          { zh: "汉语", py: "Hànyǔ", pos: "名", vi: "tiếng Hán, tiếng Hoa" },
+          { zh: "难", py: "nán", pos: "形", vi: "khó" },
+          { zh: "太", py: "tài", pos: "副", vi: "hơi, quá, lắm" },
+          { zh: "爸爸", py: "bàba", pos: "名", vi: "bố, ba" },
+          { zh: "妈妈", py: "māma", pos: "名", vi: "mẹ, má" },
+          { zh: "他", py: "tā", pos: "代", vi: "anh ta, ông ấy" },
+          { zh: "她", py: "tā", pos: "代", vi: "cô ta, bà ấy" },
+          { zh: "男", py: "nán", pos: "形", vi: "nam giới, con trai" },
+          { zh: "哥哥", py: "gēge", pos: "名", vi: "anh trai" },
+          { zh: "弟弟", py: "dìdi", pos: "名", vi: "em trai" },
+          { zh: "妹妹", py: "mèimei", pos: "名", vi: "em gái" }
+        ],
+        grammar: [
+          {
+            title: "1. Câu hỏi nghi vấn với trợ từ “吗”",
+            formula: "Câu trần thuật + 吗？",
+            desc: "Chỉ cần thêm trợ từ ngữ khí '吗' (đọc thanh nhẹ) vào cuối câu trần thuật là tạo thành câu hỏi Có/Không mà không cần đảo trật tự từ.",
+            examples: [
+              { zh: "你忙吗？", py: "Nǐ máng ma?", vi: "Bạn bận không?" },
+              { zh: "汉语难吗？", py: "Hànyǔ nán ma?", vi: "Tiếng Hán khó không?" }
+            ]
+          },
+          {
+            title: "2. Thanh nhẹ (轻声) & Nửa thanh 3 (半三声)",
+            formula: "Thanh 3 + Thanh 1 / 2 / 4 / Thanh nhẹ → Nửa thanh 3",
+            desc: "Âm tiết mang thanh nhẹ không đánh dấu thanh điệu, đọc nhẹ và ngắn (māma, bàba, gēge). Thanh 3 đứng trước thanh 1, 2, 4 hoặc thanh nhẹ chỉ đọc phần xuống giọng, không lên giọng (hěn máng, hǎo ma).",
+            examples: [
+              { zh: "很忙 / 很好", py: "hěn máng / hěn hǎo", vi: "Rất bận / Rất tốt" },
+              { zh: "不太难", py: "bú tài nán", vi: "Không khó lắm" }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "忙", py: "máng" }, { zh: "吗", py: "ma" }, { zh: "你", py: "nǐ" }, { zh: "？", py: "" }],
+            answer: ["你", "忙", "吗", "？"],
+            vi: "Bạn có bận không?",
+            explain: "Chủ ngữ '你' + Vị ngữ '忙' + Trợ từ nghi vấn '吗' ở cuối câu."
+          }
+        ]
+      },
+      {
+        id: 3,
+        zhTitle: "明天见",
+        pyTitle: "Míngtiān jiàn",
+        viTitle: "Ngày mai gặp lại",
+        focus: "Thanh mẫu mặt lưỡi j/q/x, quy tắc bỏ dấu 2 chấm trên ü & biến điệu của 不",
+        vocab: [
+          { zh: "学", py: "xué", pos: "动", vi: "học" },
+          { zh: "英语", py: "Yīngyǔ", pos: "名", vi: "tiếng Anh" },
+          { zh: "阿拉伯语", py: "Ālābóyǔ", pos: "名", vi: "tiếng Ả Rập" },
+          { zh: "德语", py: "Déyǔ", pos: "名", vi: "tiếng Đức" },
+          { zh: "俄语", py: "Éyǔ", pos: "名", vi: "tiếng Nga" },
+          { zh: "法语", py: "Fǎyǔ", pos: "名", vi: "tiếng Pháp" },
+          { zh: "韩国语", py: "Hánguóyǔ", pos: "名", vi: "tiếng Hàn Quốc" },
+          { zh: "日语", py: "Rìyǔ", pos: "名", vi: "tiếng Nhật" },
+          { zh: "西班牙语", py: "Xībānyáyǔ", pos: "名", vi: "tiếng Tây Ban Nha" },
+          { zh: "对", py: "duì", pos: "形", vi: "đúng, chính xác" },
+          { zh: "明天", py: "míngtiān", pos: "名", vi: "ngày mai" },
+          { zh: "见", py: "jiàn", pos: "动", vi: "gặp, thấy" },
+          { zh: "去", py: "qù", pos: "动", vi: "đi, đến" },
+          { zh: "邮局", py: "yóujú", pos: "名", vi: "bưu điện" },
+          { zh: "寄", py: "jì", pos: "动", vi: "gửi" },
+          { zh: "信", py: "xìn", pos: "名", vi: "thư" },
+          { zh: "银行", py: "yínháng", pos: "名", vi: "ngân hàng" },
+          { zh: "取", py: "qǔ", pos: "动", vi: "rút, lấy" },
+          { zh: "钱", py: "qián", pos: "名", vi: "tiền" },
+          { zh: "六", py: "liù", pos: "数", vi: "sáu" },
+          { zh: "七", py: "qī", pos: "数", vi: "bảy" },
+          { zh: "九", py: "jiǔ", pos: "数", vi: "chín" },
+          { zh: "北京", py: "Běijīng", pos: "专名", vi: "Bắc Kinh (thủ đô Trung Quốc)" }
+        ],
+        grammar: [
+          {
+            title: "1. Biến điệu của “不” (bù → bú)",
+            formula: "不 (bù) + Âm tiết thanh 4  →  bú",
+            desc: "Thanh gốc của '不' là thanh 4. Khi đứng trước một âm tiết thanh 4 khác, '不' biến thành thanh 2 (bú). Trước thanh 1, 2, 3 vẫn đọc thanh 4 (bù).",
+            examples: [
+              { zh: "不去 / 不要", py: "bú qù / bú yào", vi: "Không đi / Không muốn" },
+              { zh: "不学 / 不难", py: "bù xué / bù nán", vi: "Không học / Không khó" }
+            ]
+          },
+          {
+            title: "2. Quy tắc viết ü với j, q, x và n, l",
+            formula: "j, q, x + ü → ju, qu, xu (bỏ 2 chấm) | n, l + ü → nü, lü (giữ 2 chấm)",
+            desc: "Vì j, q, x không bao giờ đi với u thường nên khi ghép với ü được bỏ hai chấm (xué, qù). Còn n, l có thể đi với cả u và ü nên phải giữ hai chấm (nǚ, lǜ).",
+            examples: [
+              { zh: "学 / 去 / 局", py: "xué / qù / jú", vi: "Học / Đi / Cục (bưu điện)" },
+              { zh: "女", py: "nǚ", vi: "Nữ" }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "见", py: "jiàn" }, { zh: "明天", py: "míngtiān" }, { zh: "！", py: "" }],
+            answer: ["明天", "见", "！"],
+            vi: "Ngày mai gặp lại!",
+            explain: "Thời gian '明天' + Động từ '见'."
+          }
+        ]
+      },
+      {
+        id: 4,
+        zhTitle: "你去哪儿",
+        pyTitle: "Nǐ qù nǎr",
+        viTitle: "Bạn đi đâu đấy",
+        focus: "Thanh mẫu z/c/s, vần cuốn lưỡi er (儿化韵), dấu cách âm (') & thứ trong tuần",
+        vocab: [
+          { zh: "今天", py: "jīntiān", pos: "名", vi: "hôm nay" },
+          { zh: "天", py: "tiān", pos: "名", vi: "ngày" },
+          { zh: "昨天", py: "zuótiān", pos: "名", vi: "hôm qua" },
+          { zh: "星期", py: "xīngqī", pos: "名", vi: "tuần, thứ" },
+          { zh: "星期一", py: "xīngqīyī", pos: "名", vi: "thứ Hai" },
+          { zh: "星期二", py: "xīngqī'èr", pos: "名", vi: "thứ Ba" },
+          { zh: "星期三", py: "xīngqīsān", pos: "名", vi: "thứ Tư" },
+          { zh: "星期四", py: "xīngqīsì", pos: "名", vi: "thứ Năm" },
+          { zh: "星期五", py: "xīngqīwǔ", pos: "名", vi: "thứ Sáu" },
+          { zh: "星期六", py: "xīngqīliù", pos: "名", vi: "thứ Bảy" },
+          { zh: "星期天", py: "xīngqītiān", pos: "名", vi: "Chủ Nhật" },
+          { zh: "几", py: "jǐ", pos: "代", vi: "mấy, vài" },
+          { zh: "二", py: "èr", pos: "数", vi: "hai" },
+          { zh: "三", py: "sān", pos: "数", vi: "ba" },
+          { zh: "四", py: "sì", pos: "数", vi: "bốn" },
+          { zh: "哪儿", py: "nǎr", pos: "代", vi: "ở đâu" },
+          { zh: "那儿", py: "nàr", pos: "代", vi: "ở đó, chỗ kia" },
+          { zh: "我", py: "wǒ", pos: "代", vi: "tôi" },
+          { zh: "回", py: "huí", pos: "动", vi: "về, trở về" },
+          { zh: "学校", py: "xuéxiào", pos: "名", vi: "trường học" },
+          { zh: "再见", py: "zàijiàn", pos: "动", vi: "tạm biệt" },
+          { zh: "对不起", py: "duìbuqǐ", pos: "常用语", vi: "xin lỗi" },
+          { zh: "没关系", py: "méi guānxi", pos: "常用语", vi: "không sao, không có gì" },
+          { zh: "天安门", py: "Tiān'ānmén", pos: "专名", vi: "Thiên An Môn" }
+        ],
+        grammar: [
+          {
+            title: "1. Âm cuốn lưỡi (儿化韵) & Dấu cách âm (隔音符号)",
+            formula: "哪儿 (nǎr) / 那儿 (nàr) | 天安门 (Tiān'ānmén)",
+            desc: "Khi viết phiên âm vần cuốn lưỡi chỉ cần thêm 'r' vào sau vận mẫu gốc và thêm chữ '儿'. Khi âm tiết bắt đầu bằng a, o, e nối liền sau âm tiết khác dễ gây nhầm ranh giới âm tiết thì dùng dấu cách âm (').",
+            examples: [
+              { zh: "你去哪儿？", py: "Nǐ qù nǎr?", vi: "Bạn đi đâu đấy?" },
+              { zh: "天安门 / 星期二", py: "Tiān'ānmén / xīngqī'èr", vi: "Thiên An Môn / Thứ Ba" }
+            ]
+          },
+          {
+            title: "2. Hỏi thứ ngày trong tuần",
+            formula: "今天星期几？ → 今天星期 + Số (一 ~ 六 / 天)",
+            desc: "Dùng đại từ nghi vấn '几' (mấy) để hỏi thứ trong tuần. Lưu ý cuối câu đã có '几' nên không dùng thêm '吗'.",
+            examples: [
+              { zh: "今天星期几？", py: "Jīntiān xīngqī jǐ?", vi: "Hôm nay thứ mấy?" },
+              { zh: "今天星期二。", py: "Jīntiān xīngqī'èr.", vi: "Hôm nay thứ Ba." }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "星期", py: "xīngqī" }, { zh: "今天", py: "jīntiān" }, { zh: "几", py: "jǐ" }, { zh: "？", py: "" }],
+            answer: ["今天", "星期", "几", "？"],
+            vi: "Hôm nay thứ mấy?",
+            explain: "Chủ ngữ '今天' + '星期几' (thứ mấy)."
+          }
+        ]
+      },
+      {
+        id: 5,
+        zhTitle: "这是王老师",
+        pyTitle: "Zhè shì Wáng lǎoshī",
+        viTitle: "Đây là thầy giáo Vương",
+        focus: "Thanh mẫu uốn lưỡi zh/ch/sh/r, câu giới thiệu 这是... & câu mời lịch sự 请...",
+        vocab: [
+          { zh: "这", py: "zhè", pos: "代", vi: "đây, này" },
+          { zh: "是", py: "shì", pos: "动", vi: "là" },
+          { zh: "老师", py: "lǎoshī", pos: "名", vi: "thầy giáo, cô giáo" },
+          { zh: "您", py: "nín", pos: "代", vi: "ngài, ông, bà (kính ngữ của 你)" },
+          { zh: "请", py: "qǐng", pos: "动", vi: "mời, xin" },
+          { zh: "进", py: "jìn", pos: "动", vi: "vào" },
+          { zh: "坐", py: "zuò", pos: "动", vi: "ngồi" },
+          { zh: "喝", py: "hē", pos: "动", vi: "uống" },
+          { zh: "茶", py: "chá", pos: "名", vi: "trà, chè" },
+          { zh: "谢谢", py: "xièxie", pos: "动", vi: "cảm ơn" },
+          { zh: "不客气", py: "bú kèqi", pos: "常用语", vi: "không có gì, đừng khách sáo" },
+          { zh: "客气", py: "kèqi", pos: "形", vi: "khách sáo, lịch sự" },
+          { zh: "工作", py: "gōngzuò", pos: "名、动", vi: "công việc; làm việc" },
+          { zh: "身体", py: "shēntǐ", pos: "名", vi: "sức khỏe, thân thể" },
+          { zh: "十", py: "shí", pos: "数", vi: "mười" },
+          { zh: "日", py: "rì", pos: "名", vi: "ngày, mặt trời" },
+          { zh: "王", py: "Wáng", pos: "专名", vi: "họ Vương" }
+        ],
+        grammar: [
+          {
+            title: "1. Câu giới thiệu với “这是……”",
+            formula: "这是 + Người / Vật",
+            desc: "Dùng đại từ chỉ thị '这' (đây) kết hợp động từ '是' (là) để giới thiệu người hoặc sự vật ở gần.",
+            examples: [
+              { zh: "这是王老师，这是我爸爸。", py: "Zhè shì Wáng lǎoshī, zhè shì wǒ bàba.", vi: "Đây là thầy giáo Vương, đây là bố tôi." }
+            ]
+          },
+          {
+            title: "2. Câu cầu khiến lịch sự với “请……”",
+            formula: "请 + Động từ (+ Tân ngữ)",
+            desc: "Đặt '请' trước động từ để biểu thị lời mời hoặc đề nghị lịch sự.",
+            examples: [
+              { zh: "请进！请坐！请喝茶！", py: "Qǐng jìn! Qǐng zuò! Qǐng hē chá!", vi: "Mời vào! Mời ngồi! Mời uống trà!" }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "王老师", py: "Wáng lǎoshī" }, { zh: "是", py: "shì" }, { zh: "这", py: "zhè" }],
+            answer: ["这", "是", "王老师"],
+            vi: "Đây là thầy giáo Vương.",
+            explain: "Cấu trúc giới thiệu: 这是 + Danh từ chỉ người."
+          }
+        ]
+      },
+      {
+        id: 6,
+        zhTitle: "我学习汉语",
+        pyTitle: "Wǒ xuéxí Hànyǔ",
+        viTitle: "Tôi học tiếng Hán",
+        focus: "Hỏi họ tên, quốc tịch, đại từ nghi vấn 什么/哪/谁 & trợ từ kết cấu 的",
+        vocab: [
+          { zh: "请问", py: "qǐngwèn", pos: "动", vi: "xin hỏi" },
+          { zh: "问", py: "wèn", pos: "动", vi: "hỏi, tìm hiểu" },
+          { zh: "贵姓", py: "guìxìng", pos: "名", vi: "quý danh (hỏi họ một cách kính trọng)" },
+          { zh: "姓", py: "xìng", pos: "动、名", vi: "họ" },
+          { zh: "叫", py: "jiào", pos: "动", vi: "gọi, tên là" },
+          { zh: "名字", py: "míngzi", pos: "名", vi: "tên" },
+          { zh: "哪", py: "nǎ", pos: "代", vi: "nào" },
+          { zh: "国", py: "guó", pos: "名", vi: "nước, quốc gia" },
+          { zh: "中国", py: "Zhōngguó", pos: "名", vi: "Trung Quốc" },
+          { zh: "德国", py: "Déguó", pos: "名", vi: "nước Đức" },
+          { zh: "俄国", py: "Éguó", pos: "名", vi: "nước Nga" },
+          { zh: "法国", py: "Fǎguó", pos: "名", vi: "nước Pháp" },
+          { zh: "韩国", py: "Hánguó", pos: "名", vi: "Hàn Quốc" },
+          { zh: "美国", py: "Měiguó", pos: "名", vi: "nước Mỹ" },
+          { zh: "日本", py: "Rìběn", pos: "名", vi: "Nhật Bản" },
+          { zh: "英国", py: "Yīngguó", pos: "名", vi: "nước Anh" },
+          { zh: "人", py: "rén", pos: "名", vi: "người" },
+          { zh: "学习", py: "xuéxí", pos: "动", vi: "học tập" },
+          { zh: "汉字", py: "Hànzì", pos: "名", vi: "chữ Hán" },
+          { zh: "发音", py: "fāyīn", pos: "名、动", vi: "phát âm" },
+          { zh: "什么", py: "shénme", pos: "代", vi: "cái gì" },
+          { zh: "书", py: "shū", pos: "名", vi: "sách" },
+          { zh: "谁", py: "shéi / shuí", pos: "代", vi: "ai" },
+          { zh: "的", py: "de", pos: "助", vi: "của (trợ từ kết cấu biểu thị sở hữu)" },
+          { zh: "那", py: "nà", pos: "代", vi: "đó, đấy, kia" },
+          { zh: "杂志", py: "zázhì", pos: "名", vi: "tạp chí" },
+          { zh: "中文", py: "Zhōngwén", pos: "名", vi: "tiếng Trung (văn tự)" },
+          { zh: "英文", py: "Yīngwén", pos: "名", vi: "tiếng Anh (văn tự)" },
+          { zh: "朋友", py: "péngyou", pos: "名", vi: "bạn bè" },
+          { zh: "麦克", py: "Màikè", pos: "专名", vi: "Mike" },
+          { zh: "张东", py: "Zhāng Dōng", pos: "专名", vi: "Trương Đông" }
+        ],
+        grammar: [
+          {
+            title: "1. Hỏi họ tên & quốc tịch",
+            formula: "你贵姓？→ 我姓 + Họ | 你叫什么名字？→ 我叫 + Họ tên | 你是哪国人？",
+            desc: "Họ người Trung Quốc đứng trước tên (张 + 东). Khi hỏi quốc tịch dùng '哪国人' (người nước nào).",
+            examples: [
+              { zh: "请问，你贵姓？— 我姓张。", py: "Qǐngwèn, nǐ guìxìng? — Wǒ xìng Zhāng.", vi: "Xin hỏi quý danh của bạn? — Tôi họ Trương." },
+              { zh: "你是哪国人？— 我是中国人。", py: "Nǐ shì nǎ guó rén? — Wǒ shì Zhōngguó rén.", vi: "Bạn là người nước nào? — Tôi là người Trung Quốc." }
+            ]
+          },
+          {
+            title: "2. Trợ từ sở hữu “的” & Đại từ nghi vấn “什么 / 谁”",
+            formula: "Chủ sở hữu + 的 + Danh từ | 这是谁的书？ / 这是什么书？",
+            desc: "'的' đặt sau danh từ hoặc đại từ để chỉ quan hệ sở hữu/hạn định. Khi dùng '什么' đứng trước danh từ ('什么书' = sách gì), không cần thêm '的'.",
+            examples: [
+              { zh: "这是老师的书。", py: "Zhè shì lǎoshī de shū.", vi: "Đây là sách của thầy giáo." },
+              { zh: "那是我朋友的杂志。", py: "Nà shì wǒ péngyou de zázhì.", vi: "Đó là tạp chí của bạn tôi." }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "名字", py: "míngzi" }, { zh: "叫", py: "jiào" }, { zh: "你", py: "nǐ" }, { zh: "什么", py: "shénme" }, { zh: "？", py: "" }],
+            answer: ["你", "叫", "什么", "名字", "？"],
+            vi: "Bạn tên là gì?",
+            explain: "Chủ ngữ (你) + Động từ (叫) + Đại từ nghi vấn & Danh từ (什么名字)."
+          }
+        ]
+      },
+      {
+        id: 7,
+        zhTitle: "你吃什么",
+        pyTitle: "Nǐ chī shénme",
+        viTitle: "Bạn ăn gì",
+        focus: "Biến điệu của 一 (yī), lượng từ 个 / 碗 / 些 & từ vựng đồ ăn uống",
+        vocab: [
+          { zh: "中午", py: "zhōngwǔ", pos: "名", vi: "buổi trưa" },
+          { zh: "吃", py: "chī", pos: "动", vi: "ăn" },
+          { zh: "饭", py: "fàn", pos: "名", vi: "cơm, bữa ăn" },
+          { zh: "食堂", py: "shítáng", pos: "名", vi: "nhà ăn" },
+          { zh: "馒头", py: "mántou", pos: "名", vi: "bánh bao chay, màn thầu" },
+          { zh: "米饭", py: "mǐfàn", pos: "名", vi: "cơm" },
+          { zh: "米", py: "mǐ", pos: "名", vi: "gạo" },
+          { zh: "要", py: "yào", pos: "动", vi: "muốn, cần" },
+          { zh: "个", py: "gè", pos: "量", vi: "cái, chiếc (lượng từ chung)" },
+          { zh: "碗", py: "wǎn", pos: "名、量", vi: "bát, cái bát" },
+          { zh: "鸡蛋", py: "jīdàn", pos: "名", vi: "trứng gà" },
+          { zh: "鸡", py: "jī", pos: "名", vi: "gà" },
+          { zh: "蛋", py: "dàn", pos: "名", vi: "trứng" },
+          { zh: "汤", py: "tāng", pos: "名", vi: "canh, súp" },
+          { zh: "啤酒", py: "píjiǔ", pos: "名", vi: "bia" },
+          { zh: "酒", py: "jiǔ", pos: "名", vi: "rượu" },
+          { zh: "这些", py: "zhèxiē", pos: "代", vi: "những... này" },
+          { zh: "些", py: "xiē", pos: "量", vi: "vài, một ít" },
+          { zh: "一些", py: "yìxiē", pos: "数量", vi: "một số, một ít" },
+          { zh: "那些", py: "nàxiē", pos: "代", vi: "những... kia" },
+          { zh: "饺子", py: "jiǎozi", pos: "名", vi: "há cảo, bánh chẻo" },
+          { zh: "包子", py: "bāozi", pos: "名", vi: "bánh bao (có nhân)" },
+          { zh: "面条", py: "miàntiáor", pos: "名", vi: "mì sợi" },
+          { zh: "玛丽", py: "Mǎlì", pos: "专名", vi: "Mary" }
+        ],
+        grammar: [
+          {
+            title: "1. Quy tắc biến điệu của số từ “一” (yī)",
+            formula: "一 + Thanh 1/2/3 → yì | 一 + Thanh 4 → yí | Đếm số/đứng lẻ → yī",
+            desc: "Thanh gốc của '一' là thanh 1 (yī) khi đếm số (一、二、三) hoặc đọc số hiệu. Khi đứng trước thanh 1, 2, 3 đọc thành thanh 4 (yì); đứng trước thanh 4 đọc thành thanh 2 (yí).",
+            examples: [
+              { zh: "一碗 / 一年 / 一般", py: "yì wǎn / yì nián / yìbān", vi: "Một bát / Một năm / Bình thường" },
+              { zh: "一个 / 一件 / 一半", py: "yí ge / yí jiàn / yíbàn", vi: "Một cái / Một chiếc / Một nửa" }
+            ]
+          },
+          {
+            title: "2. Cụm số lượng từ chỉ đồ ăn: Số từ + Lượng từ + Danh từ",
+            formula: "一 + 碗 + 鸡蛋汤 | 一 + 个 + 馒头",
+            desc: "Trong tiếng Hán, giữa số từ và danh từ bắt buộc phải có lượng từ (个, 碗, 些...).",
+            examples: [
+              { zh: "我要一碗鸡蛋汤。", py: "Wǒ yào yì wǎn jīdàn tāng.", vi: "Tôi muốn một bát canh trứng gà." }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "鸡蛋汤", py: "jīdàn tāng" }, { zh: "一", py: "yì" }, { zh: "要", py: "yào" }, { zh: "碗", py: "wǎn" }, { zh: "我", py: "wǒ" }],
+            answer: ["我", "要", "一", "碗", "鸡蛋汤"],
+            vi: "Tôi muốn một bát canh trứng gà.",
+            explain: "Số từ (一) + Lượng từ (碗) + Danh từ (鸡蛋汤)."
+          }
+        ]
+      },
+      {
+        id: 8,
+        zhTitle: "苹果一斤多少钱",
+        pyTitle: "Píngguǒ yì jīn duōshao qián",
+        viTitle: "Một cân táo bao nhiêu tiền",
+        focus: "Mua bán, đơn vị tiền tệ (块/毛/分), trợ từ 吧 & quy tắc 两 + Lượng từ",
+        vocab: [
+          { zh: "买", py: "mǎi", pos: "动", vi: "mua" },
+          { zh: "水果", py: "shuǐguǒ", pos: "名", vi: "hoa quả, trái cây" },
+          { zh: "苹果", py: "píngguǒ", pos: "名", vi: "quả táo" },
+          { zh: "斤", py: "jīn", pos: "量", vi: "cân Trung Quốc (= 0,5 kg)" },
+          { zh: "公斤", py: "gōngjīn", pos: "量", vi: "ki-lô-gam (1 kg = 2 斤)" },
+          { zh: "贵", py: "guì", pos: "形", vi: "đắt" },
+          { zh: "了", py: "le", pos: "助", vi: "rồi (trợ từ ngữ khí cuối câu)" },
+          { zh: "吧", py: "ba", pos: "助", vi: "nhé, đi (trợ từ biểu thị thương lượng, đề nghị)" },
+          { zh: "多少", py: "duōshao", pos: "代", vi: "bao nhiêu" },
+          { zh: "多", py: "duō", pos: "形", vi: "nhiều" },
+          { zh: "少", py: "shǎo", pos: "形", vi: "ít" },
+          { zh: "块 / 元", py: "kuài / yuán", pos: "量", vi: "đồng (đơn vị tiền Trung Quốc)" },
+          { zh: "角 / 毛", py: "jiǎo / máo", pos: "量", vi: "hào (= 1/10 đồng)" },
+          { zh: "分", py: "fēn", pos: "量", vi: "xu (= 1/100 đồng)" },
+          { zh: "还", py: "hái", pos: "副", vi: "còn, vẫn còn" },
+          { zh: "别的", py: "biéde", pos: "代", vi: "cái khác, thứ khác" },
+          { zh: "橘子", py: "júzi", pos: "名", vi: "quả quýt" },
+          { zh: "怎么", py: "zěnme", pos: "代", vi: "thế nào, như thế nào" },
+          { zh: "卖", py: "mài", pos: "动", vi: "bán" },
+          { zh: "两", py: "liǎng", pos: "数", vi: "hai (dùng trước lượng từ)" },
+          { zh: "一共", py: "yígòng", pos: "副", vi: "tổng cộng" },
+          { zh: "给", py: "gěi", pos: "动", vi: "đưa, cho" },
+          { zh: "找", py: "zhǎo", pos: "动", vi: "trả lại (tiền thừa); tìm" },
+          { zh: "香蕉", py: "xiāngjiāo", pos: "名", vi: "quả chuối (từ bổ sung)" },
+          { zh: "葡萄", py: "pútao", pos: "名", vi: "quả nho (từ bổ sung)" },
+          { zh: "西瓜", py: "xīguā", pos: "名", vi: "dưa hấu (từ bổ sung)" }
+        ],
+        grammar: [
+          {
+            title: "1. Phân biệt “两” (liǎng) và “二” (èr)",
+            formula: "两 + Lượng từ (两个、两斤、两块) | Không nói: *二个、*二斤",
+            desc: "Khi đứng trực tiếp trước lượng từ để chỉ số lượng '2', bắt buộc dùng '两'. Số '二' dùng khi đếm số (一、二、三), số thứ tự (第二) hoặc đọc mã số.",
+            examples: [
+              { zh: "两个馒头 / 两斤橘子", py: "liǎng ge mántou / liǎng jīn júzi", vi: "Hai cái màn thầu / Hai cân quýt" },
+              { zh: "两块五", py: "liǎng kuài wǔ", vi: "Hai đồng rưỡi (2,5 tệ)" }
+            ]
+          },
+          {
+            title: "2. Trợ từ ngữ khí “吧” & Mẫu câu hỏi giá",
+            formula: "Đề nghị / Mặc cả + 吧 | Tên hàng + 一斤 + 多少钱？ / 怎么卖？",
+            desc: "Trợ từ '吧' đặt cuối câu biểu thị sự thương lượng, yêu cầu nhẹ nhàng. Cấu trúc '太 + Tính từ + 了' dùng để cảm thán mức độ cao (quá ... rồi).",
+            examples: [
+              { zh: "太贵了，两块五吧。", py: "Tài guì le, liǎng kuài wǔ ba.", vi: "Đắt quá rồi, hai đồng rưỡi nhé." },
+              { zh: "苹果一斤多少钱？", py: "Píngguǒ yì jīn duōshao qián?", vi: "Một cân táo bao nhiêu tiền?" }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "钱", py: "qián" }, { zh: "一", py: "yì" }, { zh: "苹果", py: "píngguǒ" }, { zh: "多少", py: "duōshao" }, { zh: "斤", py: "jīn" }, { zh: "？", py: "" }],
+            answer: ["苹果", "一", "斤", "多少", "钱", "？"],
+            vi: "Một cân táo bao nhiêu tiền?",
+            explain: "Đối tượng (苹果) + Đơn vị (一斤) + Câu hỏi giá (多少钱)."
+          }
+        ]
+      },
+      {
+        id: 9,
+        zhTitle: "我换人民币",
+        pyTitle: "Wǒ huàn rénmínbì",
+        viTitle: "Tôi đổi tiền nhân dân tệ",
+        focus: "Đổi tiền tệ, số đếm hàng trăm/nghìn/vạn & cách đọc 3 thanh 3 liền nhau",
+        vocab: [
+          { zh: "下午", py: "xiàwǔ", pos: "名", vi: "buổi chiều" },
+          { zh: "上午", py: "shàngwǔ", pos: "名", vi: "buổi sáng" },
+          { zh: "图书馆", py: "túshūguǎn", pos: "名", vi: "thư viện" },
+          { zh: "要", py: "yào", pos: "能愿", vi: "muốn, cần" },
+          { zh: "换", py: "huàn", pos: "动", vi: "đổi, thay" },
+          { zh: "小姐", py: "xiǎojie", pos: "名", vi: "cô, tiểu thư" },
+          { zh: "营业员", py: "yíngyèyuán", pos: "名", vi: "nhân viên giao dịch, nhân viên cửa hàng" },
+          { zh: "人民币", py: "rénmínbì", pos: "名", vi: "đồng Nhân dân tệ" },
+          { zh: "人民", py: "rénmín", pos: "名", vi: "nhân dân" },
+          { zh: "百", py: "bǎi", pos: "数", vi: "trăm" },
+          { zh: "千", py: "qiān", pos: "数", vi: "nghìn" },
+          { zh: "万", py: "wàn", pos: "数", vi: "vạn (= 10.000)" },
+          { zh: "美元", py: "měiyuán", pos: "名", vi: "đô la Mỹ" },
+          { zh: "港币", py: "gǎngbì", pos: "名", vi: "đô la Hồng Kông" },
+          { zh: "日元", py: "rìyuán", pos: "名", vi: "đồng Yên Nhật" },
+          { zh: "欧元", py: "ōuyuán", pos: "名", vi: "đồng Euro" },
+          { zh: "等", py: "děng", pos: "动", vi: "đợi, chờ" },
+          { zh: "一会儿", py: "yíhuìr", pos: "名、副", vi: "một lát, một lúc" },
+          { zh: "先生", py: "xiānsheng", pos: "名", vi: "ông, ngài" },
+          { zh: "数", py: "shǔ", pos: "动", vi: "đếm" }
+        ],
+        grammar: [
+          {
+            title: "1. Quy tắc đọc 3 thanh 3 liền nhau (三个三声的读法)",
+            formula: "Trường hợp 1: 3 + 3 + 3 → 2 + 2 + 3 | Trường hợp 2 (nhấn mạnh từ đầu): Nửa 3 + 2 + 3",
+            desc: "Khi 3 âm tiết thanh 3 đứng liền nhau: nếu kết cấu gắn chặt (như 五百美元) thì 2 âm tiết đầu biến thành thanh 2 (wú bái měiyuán). Nếu từ đầu có ngắt nhịp hoặc nhấn mạnh (như 我很好) thì từ đầu đọc nửa thanh 3, từ thứ hai đọc thanh 2 (wǒ hén hǎo).",
+            examples: [
+              { zh: "五百美元", py: "wǔ bǎi měiyuán → wú bái měiyuán", vi: "Năm trăm đô la Mỹ" },
+              { zh: "我很好", py: "wǒ hěn hǎo → wǒ hén hǎo", vi: "Tôi rất khỏe" }
+            ]
+          },
+          {
+            title: "2. Cách xưng hô lịch sự: Họ + 先生 / 小姐",
+            formula: "Họ + 先生 (nam giới) | Họ + 小姐 (nữ giới chưa lập gia đình)",
+            desc: "Trong tiếng Hán, họ luôn đặt trước danh xưng (ngược với tiếng Việt).",
+            examples: [
+              { zh: "王小姐 / 张先生", py: "Wáng xiǎojie / Zhāng xiānsheng", vi: "Cô Vương / Ông Trương" }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "一会儿", py: "yíhuìr" }, { zh: "请", py: "qǐng" }, { zh: "等", py: "děng" }],
+            answer: ["请", "等", "一会儿"],
+            vi: "Xin vui lòng đợi một lát.",
+            explain: "Bổ ngữ thời lượng '一会儿' đặt ngay sau động từ '等'."
+          }
+        ]
+      },
+      {
+        id: 10,
+        zhTitle: "他住哪儿",
+        pyTitle: "Tā zhù nǎr",
+        viTitle: "Ông ấy sống ở đâu",
+        focus: "Trật tự câu tiếng Hán, câu vị ngữ động từ, trợ từ 呢 & cách đọc mã số",
+        vocab: [
+          { zh: "办公室", py: "bàngōngshì", pos: "名", vi: "văn phòng" },
+          { zh: "办公", py: "bàngōng", pos: "动", vi: "làm việc (tại cơ quan)" },
+          { zh: "职员", py: "zhíyuán", pos: "名", vi: "nhân viên, viên chức" },
+          { zh: "找", py: "zhǎo", pos: "动", vi: "tìm, kiếm" },
+          { zh: "在", py: "zài", pos: "动、介", vi: "ở, có mặt ở" },
+          { zh: "家", py: "jiā", pos: "名、量", vi: "nhà, gia đình" },
+          { zh: "呢", py: "ne", pos: "助", vi: "đấy, nhé (trợ từ cuối câu trần thuật xác nhận sự thật)" },
+          { zh: "住", py: "zhù", pos: "动", vi: "ở, cư trú" },
+          { zh: "楼", py: "lóu", pos: "名", vi: "tầng, tòa nhà" },
+          { zh: "门", py: "mén", pos: "名", vi: "cửa, cổng" },
+          { zh: "房间", py: "fángjiān", pos: "名", vi: "phòng" },
+          { zh: "号", py: "hào", pos: "名", vi: "số" },
+          { zh: "知道", py: "zhīdào", pos: "动", vi: "biết" },
+          { zh: "电话", py: "diànhuà", pos: "名", vi: "điện thoại" },
+          { zh: "电", py: "diàn", pos: "名", vi: "điện" },
+          { zh: "话", py: "huà", pos: "名", vi: "lời nói" },
+          { zh: "号码", py: "hàomǎ", pos: "名", vi: "số, mã số" },
+          { zh: "零", py: "líng", pos: "数", vi: "số không (0)" },
+          { zh: "手机", py: "shǒujī", pos: "名", vi: "điện thoại di động" },
+          { zh: "手", py: "shǒu", pos: "名", vi: "tay" },
+          { zh: "李昌浩", py: "Lǐ Chānghào", pos: "专名", vi: "Lý Xương Hạo (tên người Hàn Quốc)" }
+        ],
+        grammar: [
+          {
+            title: "1. Trật tự câu tiếng Hán & Câu vị ngữ động từ",
+            formula: "[Định ngữ + Chủ ngữ] + [Trạng ngữ + Động từ + Bổ ngữ + Định ngữ + Tân ngữ]",
+            desc: "Tiếng Hán không biến đổi hình thái từ, trật tự từ quyết định ngữ pháp. Định ngữ luôn đứng trước danh từ; trạng ngữ đứng trước động từ/tính từ.",
+            examples: [
+              { zh: "王老师住十八楼。", py: "Wáng lǎoshī zhù shíbā lóu.", vi: "Thầy Vương ở tòa nhà số 18." },
+              { zh: "他在家呢。", py: "Tā zài jiā ne.", vi: "Ông ấy đang ở nhà đấy." }
+            ]
+          },
+          {
+            title: "2. Quy tắc đọc mã số (số điện thoại, số phòng, biển số)",
+            formula: "Đọc từng chữ số một | 1 → yāo | 2 → èr | 0 → líng",
+            desc: "Trong mã số/số điện thoại, số '1' thường đọc là 'yāo' để tránh nhầm với '7' (qī); số '2' bắt buộc đọc là 'èr' (không đọc 'liǎng'); các số trùng nhau đọc tách từng số.",
+            examples: [
+              { zh: "601号", py: "liù líng yāo hào", vi: "Phòng số 601" },
+              { zh: "62931074", py: "liù èr jiǔ sān yāo líng qī sì", vi: "Số điện thoại 62931074" }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "呢", py: "ne" }, { zh: "在", py: "zài" }, { zh: "家", py: "jiā" }, { zh: "他", py: "tā" }],
+            answer: ["他", "在", "家", "呢"],
+            vi: "Ông ấy đang ở nhà đấy.",
+            explain: "Trợ từ '呢' cuối câu trần thuật xác nhận sự thật/trạng thái."
+          }
+        ]
+      },
+      {
+        id: 11,
+        zhTitle: "我们都是留学生",
+        pyTitle: "Wǒmen dōu shì liúxuéshēng",
+        viTitle: "Chúng tôi đều là lưu học sinh",
+        focus: "Phó từ 也 và 都 (trật tự 也都), trạng ngữ & ngữ điệu câu trần thuật/nghi vấn",
+        vocab: [
+          { zh: "秘书", py: "mìshū", pos: "名", vi: "thư ký" },
+          { zh: "先", py: "xiān", pos: "副", vi: "trước, trước tiên" },
+          { zh: "介绍", py: "jièshào", pos: "动", vi: "giới thiệu" },
+          { zh: "一下儿", py: "yíxiàr", pos: "数量", vi: "một chút, một tí (đặt sau động từ)" },
+          { zh: "位", py: "wèi", pos: "量", vi: "vị (lượng từ kính trọng chỉ người)" },
+          { zh: "教授", py: "jiàoshòu", pos: "名", vi: "giáo sư" },
+          { zh: "校长", py: "xiàozhǎng", pos: "名", vi: "hiệu trưởng" },
+          { zh: "欢迎", py: "huānyíng", pos: "动", vi: "hoan nghênh, chào đón" },
+          { zh: "留学生", py: "liúxuéshēng", pos: "名", vi: "lưu học sinh" },
+          { zh: "留学", py: "liúxué", pos: "动", vi: "du học" },
+          { zh: "也", py: "yě", pos: "副", vi: "cũng" },
+          { zh: "我们", py: "wǒmen", pos: "代", vi: "chúng tôi, chúng ta" },
+          { zh: "你们", py: "nǐmen", pos: "代", vi: "các bạn, các anh chị" },
+          { zh: "他们", py: "tāmen", pos: "代", vi: "họ, các anh ấy" },
+          { zh: "都", py: "dōu", pos: "副", vi: "đều" },
+          { zh: "俩", py: "liǎ", pos: "数", vi: "hai (bằng 两个, không thêm lượng từ sau nó)" },
+          { zh: "学生", py: "xuésheng", pos: "名", vi: "học sinh, sinh viên" },
+          { zh: "没什么", py: "méi shénme", pos: "常用语", vi: "không có gì" },
+          { zh: "马", py: "Mǎ", pos: "专名", vi: "họ Mã" },
+          { zh: "田芳", py: "Tián Fāng", pos: "专名", vi: "Điền Phương" },
+          { zh: "罗兰", py: "Luólán", pos: "专名", vi: "Roland" },
+          { zh: "爱德华", py: "Àidéhuá", pos: "专名", vi: "Edward" },
+          { zh: "大夫", py: "dàifu", pos: "名", vi: "bác sĩ (từ bổ sung)" },
+          { zh: "护士", py: "hùshi", pos: "名", vi: "y tá (từ bổ sung)" },
+          { zh: "经理", py: "jīnglǐ", pos: "名", vi: "giám đốc (từ bổ sung)" },
+          { zh: "律师", py: "lǜshī", pos: "名", vi: "luật sư (từ bổ sung)" },
+          { zh: "记者", py: "jìzhě", pos: "名", vi: "nhà báo (từ bổ sung)" }
+        ],
+        grammar: [
+          {
+            title: "1. Phó từ “也” (cũng) và “都” (đều)",
+            formula: "Chủ ngữ + 也 + 都 + Động từ / Tính từ (TUYỆT ĐỐI KHÔNG: *都也)",
+            desc: "'也' và '都' là phó từ làm trạng ngữ nên phải đứng trước động từ/tính từ, không đứng trước chủ ngữ. Khi cả hai cùng xuất hiện, '也' luôn đứng trước '都'.",
+            examples: [
+              { zh: "我们都是留学生。", py: "Wǒmen dōu shì liúxuéshēng.", vi: "Chúng tôi đều là lưu học sinh." },
+              { zh: "他们俩也都是留学生吗？", py: "Tāmen liǎ yě dōu shì liúxuéshēng ma?", vi: "Hai người họ cũng đều là lưu học sinh à?" }
+            ]
+          },
+          {
+            title: "2. Cách dùng “先……一下儿”",
+            formula: "先 + Động từ + 一下儿",
+            desc: "Phó từ '先' (trước tiên) đặt trước động từ; số lượng từ '一下儿' đặt sau động từ biểu thị động tác diễn ra nhanh, nhẹ nhàng.",
+            examples: [
+              { zh: "我先介绍一下儿，这位是王教授。", py: "Wǒ xiān jièshào yíxiàr, zhè wèi shì Wáng jiàoshòu.", vi: "Tôi xin giới thiệu trước một chút, vị này là giáo sư Vương." }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "留学生", py: "liúxuéshēng" }, { zh: "都", py: "dōu" }, { zh: "也", py: "yě" }, { zh: "他们", py: "tāmen" }, { zh: "是", py: "shì" }],
+            answer: ["他们", "也", "都", "是", "留学生"],
+            vi: "Họ cũng đều là lưu học sinh.",
+            explain: "Quy tắc vàng: '也' luôn đứng trước '都' (也都)."
+          }
+        ]
+      },
+      {
+        id: 12,
+        zhTitle: "你在哪儿学习",
+        pyTitle: "Nǐ zài nǎr xuéxí",
+        viTitle: "Bạn học ở đâu",
+        focus: "Đại từ nghi vấn, định ngữ với 的 & giới từ 在 / 给 làm trạng ngữ",
+        vocab: [
+          { zh: "语言", py: "yǔyán", pos: "名", vi: "ngôn ngữ" },
+          { zh: "大学", py: "dàxué", pos: "名", vi: "trường đại học" },
+          { zh: "怎么样", py: "zěnmeyàng", pos: "代", vi: "như thế nào" },
+          { zh: "觉得", py: "juéde", pos: "动", vi: "cảm thấy, cho rằng" },
+          { zh: "语法", py: "yǔfǎ", pos: "名", vi: "ngữ pháp" },
+          { zh: "听", py: "tīng", pos: "动", vi: "nghe" },
+          { zh: "和", py: "hé", pos: "连", vi: "và" },
+          { zh: "说", py: "shuō", pos: "动", vi: "nói, kể" },
+          { zh: "比较", py: "bǐjiào", pos: "副、动", vi: "tương đối, khá; so sánh" },
+          { zh: "容易", py: "róngyì", pos: "形", vi: "dễ, dễ dàng" },
+          { zh: "读", py: "dú", pos: "动", vi: "đọc" },
+          { zh: "写", py: "xiě", pos: "动", vi: "viết" },
+          { zh: "但是", py: "dànshì", pos: "连", vi: "nhưng" },
+          { zh: "给", py: "gěi", pos: "介", vi: "cho, tới" },
+          { zh: "新", py: "xīn", pos: "形", vi: "mới" },
+          { zh: "同学", py: "tóngxué", pos: "名", vi: "bạn học" },
+          { zh: "同屋", py: "tóngwū", pos: "名", vi: "bạn cùng phòng" },
+          { zh: "班", py: "bān", pos: "名", vi: "lớp" },
+          { zh: "北京语言大学", py: "Běijīng Yǔyán Dàxué", pos: "专名", vi: "Trường Đại học Ngôn ngữ Bắc Kinh" },
+          { zh: "林", py: "Lín", pos: "专名", vi: "họ Lâm" },
+          { zh: "文学", py: "wénxué", pos: "名", vi: "văn học (từ bổ sung)" },
+          { zh: "历史", py: "lìshǐ", pos: "名", vi: "lịch sử (từ bổ sung)" },
+          { zh: "法律", py: "fǎlǜ", pos: "名", vi: "pháp luật (từ bổ sung)" },
+          { zh: "经济", py: "jīngjì", pos: "名", vi: "kinh tế (từ bổ sung)" },
+          { zh: "认识", py: "rènshi", pos: "动", vi: "quen biết (từ bổ sung)" },
+          { zh: "旧", py: "jiù", pos: "形", vi: "cũ (từ bổ sung)" },
+          { zh: "老", py: "lǎo", pos: "形", vi: "già, cũ (từ bổ sung)" }
+        ],
+        grammar: [
+          {
+            title: "1. Giới từ “在” và “给” làm trạng ngữ (Đặt TRƯỚC động từ)",
+            formula: "Chủ ngữ + 在 + Địa điểm + Động từ | Chủ ngữ + 给 + Đối tượng + Động từ",
+            desc: "Khác với tiếng Việt (học ở đâu), trong tiếng Hán cụm giới từ chỉ địa điểm '在 + Địa điểm' và chỉ đối tượng tiếp nhận '给 + Người' phải đứng TRƯỚC động từ chính.",
+            examples: [
+              { zh: "我在北京语言大学学习汉语。", py: "Wǒ zài Běijīng Yǔyán Dàxué xuéxí Hànyǔ.", vi: "Tôi học tiếng Hán ở Đại học Ngôn ngữ Bắc Kinh." },
+              { zh: "我给你们介绍一下儿。", py: "Wǒ gěi nǐmen jièshào yíxiàr.", vi: "Tôi giới thiệu với các bạn một chút." }
+            ]
+          },
+          {
+            title: "2. Định ngữ & trợ từ kết cấu “的”",
+            formula: "Định ngữ (Danh/Đại từ/Cụm tính từ) + 的 + Trung tâm ngữ",
+            desc: "Danh từ/đại từ chỉ sở hữu (我的书) hoặc cụm tính từ có phó từ (很好的同学) làm định ngữ bắt buộc có '的'. Nếu định ngữ chỉ tính chất gắn liền/quốc tịch (男同学, 中文书) thì không dùng '的'.",
+            examples: [
+              { zh: "你们的老师是谁？", py: "Nǐmen de lǎoshī shì shéi?", vi: "Thầy giáo của các bạn là ai?" },
+              { zh: "他是一个很好的老师。", py: "Tā shì yí ge hěn hǎo de lǎoshī.", vi: "Ông ấy là một người thầy rất tốt." }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "学习", py: "xuéxí" }, { zh: "在", py: "zài" }, { zh: "哪儿", py: "nǎr" }, { zh: "你", py: "nǐ" }, { zh: "？", py: "" }],
+            answer: ["你", "在", "哪儿", "学习", "？"],
+            vi: "Bạn học tập ở đâu?",
+            explain: "Cụm giới từ chỉ địa điểm '在哪儿' đứng TRƯỚC động từ '学习'."
+          }
+        ]
+      },
+      {
+        id: 13,
+        zhTitle: "这是不是中药",
+        pyTitle: "Zhè shì bu shì zhōngyào",
+        viTitle: "Đây có phải là thuốc Đông y không",
+        focus: "Câu vị ngữ tính từ, câu hỏi chính phản (V不V / A不A), kết cấu chữ 的 & lượng từ",
+        vocab: [
+          { zh: "没（有）", py: "méi(yǒu)", pos: "动、副", vi: "không có, chưa có" },
+          { zh: "箱子", py: "xiāngzi", pos: "名", vi: "cái hòm, vali, rương" },
+          { zh: "有", py: "yǒu", pos: "动", vi: "có" },
+          { zh: "这儿", py: "zhèr", pos: "代", vi: "ở đây, chỗ này" },
+          { zh: "重", py: "zhòng", pos: "形", vi: "nặng" },
+          { zh: "黑", py: "hēi", pos: "形", vi: "đen" },
+          { zh: "红", py: "hóng", pos: "形", vi: "đỏ" },
+          { zh: "轻", py: "qīng", pos: "形", vi: "nhẹ" },
+          { zh: "旧", py: "jiù", pos: "形", vi: "cũ" },
+          { zh: "药", py: "yào", pos: "名", vi: "thuốc" },
+          { zh: "中药", py: "zhōngyào", pos: "名", vi: "thuốc Đông y, thuốc Bắc" },
+          { zh: "西药", py: "xīyào", pos: "名", vi: "thuốc Tây" },
+          { zh: "茶叶", py: "cháyè", pos: "名", vi: "lá chè, trà khô" },
+          { zh: "里", py: "lǐ", pos: "名", vi: "trong, bên trong" },
+          { zh: "日用品", py: "rìyòngpǐn", pos: "名", vi: "đồ dùng hằng ngày" },
+          { zh: "件", py: "jiàn", pos: "量", vi: "chiếc, cái (lượng từ của quần áo)" },
+          { zh: "衣服", py: "yīfu", pos: "名", vi: "quần áo" },
+          { zh: "把", py: "bǎ", pos: "量", vi: "cái, chiếc (lượng từ của vật có tay cầm: ô, ghế...)" },
+          { zh: "雨伞", py: "yǔsǎn", pos: "名", vi: "cái ô, dù" },
+          { zh: "雨", py: "yǔ", pos: "名", vi: "mưa" },
+          { zh: "瓶", py: "píng", pos: "名、量", vi: "chai, lọ" },
+          { zh: "香水", py: "xiāngshuǐ", pos: "名", vi: "nước hoa" },
+          { zh: "水", py: "shuǐ", pos: "名", vi: "nước" },
+          { zh: "本", py: "běn", pos: "量", vi: "quyển, cuốn (sách, từ điển)" },
+          { zh: "词典", py: "cídiǎn", pos: "名", vi: "từ điển" },
+          { zh: "张", py: "zhāng", pos: "量", vi: "tờ, tấm (giấy, đĩa CD, bàn, bản đồ)" },
+          { zh: "光盘", py: "guāngpán", pos: "名", vi: "đĩa CD/VCD/DVD" },
+          { zh: "支", py: "zhī", pos: "量", vi: "cái, cây (lượng từ của bút)" },
+          { zh: "笔", py: "bǐ", pos: "名", vi: "bút" },
+          { zh: "包", py: "bāo", pos: "名", vi: "túi (từ bổ sung)" },
+          { zh: "报纸", py: "bàozhǐ", pos: "名", vi: "báo (từ bổ sung)" },
+          { zh: "地图", py: "dìtú", pos: "名", vi: "bản đồ (từ bổ sung)" },
+          { zh: "椅子", py: "yǐzi", pos: "名", vi: "ghế (từ bổ sung)" },
+          { zh: "厕所 / 洗手间", py: "cèsuǒ / xǐshǒujiān", pos: "名", vi: "nhà vệ sinh (từ bổ sung)" }
+        ],
+        grammar: [
+          {
+            title: "1. Câu vị ngữ tính từ (形容词谓语句)",
+            formula: "Khẳng định: Chủ ngữ + Phó từ mức độ (很/太/比较) + Tính từ | Phủ định: Chủ ngữ + 不 + Tính từ",
+            desc: "Khi tính từ làm vị ngữ miêu tả tính chất, tuyệt đối KHÔNG thêm '是' giữa chủ ngữ và tính từ (KHÔNG nói: *我是很忙). Nếu không có phó từ mức độ đứng trước thì câu mang hàm ý so sánh.",
+            examples: [
+              { zh: "这个箱子很重，那个箱子比较轻。", py: "Zhège xiāngzi hěn zhòng, nàge xiāngzi bǐjiào qīng.", vi: "Cái vali này rất nặng, cái vali kia tương đối nhẹ." },
+              { zh: "那个箱子不重。", py: "Nàge xiāngzi bú zhòng.", vi: "Cái vali kia không nặng." }
+            ]
+          },
+          {
+            title: "2. Câu hỏi chính phản (正反问句) & Kết cấu chữ “的”",
+            formula: "Chủ ngữ + Động từ/Tính từ + 不 + Động từ/Tính từ (+ Tân ngữ)？",
+            desc: "Ghép dạng khẳng định và phủ định cạnh nhau để hỏi (是不是, 重不重, 有没有). Cuối câu hỏi chính phản KHÔNG dùng '吗'. Kết cấu 'Tính từ/Đại từ + 的' đóng vai trò như danh từ (新的, 我朋友的).",
+            examples: [
+              { zh: "这是不是中药？", py: "Zhè shì bu shì zhōngyào?", vi: "Đây có phải là thuốc Đông y không?" },
+              { zh: "新的 是 朋友的，旧的 是 我的。", py: "Xīn de shì péngyou de, jiù de shì wǒ de.", vi: "Cái mới là của bạn tôi, cái cũ là của tôi." }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "中药", py: "zhōngyào" }, { zh: "是不是", py: "shì bu shì" }, { zh: "这", py: "zhè" }, { zh: "？", py: "" }],
+            answer: ["这", "是不是", "中药", "？"],
+            vi: "Đây có phải là thuốc Đông y không?",
+            explain: "Câu hỏi chính phản với '是不是' (không thêm 吗 cuối câu)."
+          }
+        ]
+      },
+      {
+        id: 14,
+        zhTitle: "你的车是新的还是旧的",
+        pyTitle: "Nǐ de chē shì xīn de háishi jiù de",
+        viTitle: "Xe của bạn mới hay cũ",
+        focus: "Câu vị ngữ chủ vị, câu hỏi lựa chọn với 还是, câu hỏi tỉnh lược 呢 & 有(一)点儿",
+        vocab: [
+          { zh: "经理", py: "jīnglǐ", pos: "名", vi: "giám đốc" },
+          { zh: "好久", py: "hǎojiǔ", pos: "名", vi: "đã lâu, rất lâu rồi" },
+          { zh: "马马虎虎", py: "mǎmahūhū", pos: "形", vi: "tạm tạm, bình thường" },
+          { zh: "最近", py: "zuìjìn", pos: "名", vi: "gần đây, dạo này" },
+          { zh: "刚", py: "gāng", pos: "副", vi: "vừa, vừa mới" },
+          { zh: "开学", py: "kāixué", pos: "动", vi: "khai giảng, bắt đầu năm học" },
+          { zh: "开", py: "kāi", pos: "动", vi: "bắt đầu, mở" },
+          { zh: "有（一）点儿", py: "yǒu (yì) diǎnr", pos: "数量", vi: "hơi, một chút (thường dùng cho việc không vừa ý)" },
+          { zh: "点儿", py: "diǎnr", pos: "量", vi: "một chút" },
+          { zh: "还是", py: "háishi", pos: "连", vi: "hay là (dùng trong câu hỏi lựa chọn)" },
+          { zh: "咖啡", py: "kāfēi", pos: "名", vi: "cà phê" },
+          { zh: "杯", py: "bēi", pos: "名、量", vi: "cốc, chén" },
+          { zh: "车", py: "chē", pos: "名", vi: "xe" },
+          { zh: "自行车", py: "zìxíngchē", pos: "名", vi: "xe đạp" },
+          { zh: "汽车", py: "qìchē", pos: "名", vi: "xe ô tô, xe buýt" },
+          { zh: "摩托车", py: "mótuōchē", pos: "名", vi: "xe máy" },
+          { zh: "出租车", py: "chūzūchē", pos: "名", vi: "xe taxi" },
+          { zh: "颜色", py: "yánsè", pos: "名", vi: "màu sắc" },
+          { zh: "蓝", py: "lán", pos: "形", vi: "màu xanh lam" },
+          { zh: "辆", py: "liàng", pos: "量", vi: "chiếc (lượng từ của xe cộ)" },
+          { zh: "啊", py: "à", pos: "叹", vi: "à, ồ (thán từ biểu thị chợt hiểu ra)" },
+          { zh: "关", py: "Guān", pos: "专名", vi: "họ Quan" },
+          { zh: "累", py: "lèi", pos: "形", vi: "mệt (từ bổ sung)" },
+          { zh: "困", py: "kùn", pos: "形", vi: "buồn ngủ (từ bổ sung)" },
+          { zh: "饿", py: "è", pos: "形", vi: "đói (từ bổ sung)" },
+          { zh: "冷", py: "lěng", pos: "形", vi: "lạnh (từ bổ sung)" },
+          { zh: "渴", py: "kě", pos: "形", vi: "khát nước (từ bổ sung)" },
+          { zh: "照相机", py: "zhàoxiàngjī", pos: "名", vi: "máy ảnh (từ bổ sung)" }
+        ],
+        grammar: [
+          {
+            title: "1. Câu hỏi lựa chọn với “还是” (A hay là B?)",
+            formula: "Chủ ngữ + Động từ / Vị ngữ 1 + 还是 + Động từ / Vị ngữ 2？ (KHÔNG dùng 吗)",
+            desc: "Dùng liên từ '还是' nối các phương án lựa chọn trong câu nghi vấn. Tuyệt đối không thêm '吗' ở cuối câu hỏi có '还是'.",
+            examples: [
+              { zh: "你的车是新的还是旧的？", py: "Nǐ de chē shì xīn de háishi jiù de?", vi: "Xe của bạn là xe mới hay xe cũ?" },
+              { zh: "你喝茶还是喝咖啡？", py: "Nǐ hē chá háishi hē kāfēi?", vi: "Bạn uống trà hay uống cà phê?" }
+            ]
+          },
+          {
+            title: "2. Câu hỏi tỉnh lược với “呢” & Cụm “有（一）点儿”",
+            formula: "Danh từ/Đại từ + 呢？ | 有（一）点儿 + Tính từ",
+            desc: "Khi không có ngữ cảnh trước đó, 'A + 呢？' hỏi vị trí (我的车呢？= Xe của tôi ở đâu?). Khi có ngữ cảnh, '呢' hỏi lặp lại nội dung vế trước (我是英国人，你呢？). '有(一)点儿' đặt trước tính từ để chỉ mức độ hơi/một chút (thường mang sắc thái chê/không như ý).",
+            examples: [
+              { zh: "刚开学，有点儿忙。", py: "Gāng kāixué, yǒudiǎnr máng.", vi: "Vừa khai giảng, hơi bận một chút." },
+              { zh: "我的车呢？— 在那儿呢。", py: "Wǒ de chē ne? — Zài nàr ne.", vi: "Xe của tôi đâu nhỉ? — Ở đằng kia kìa." }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "你的", py: "nǐ de" }, { zh: "蓝的", py: "lán de" }, { zh: "车", py: "chē" }, { zh: "是", py: "shì" }, { zh: "还是", py: "háishi" }, { zh: "红的", py: "hóng de" }, { zh: "？", py: "" }],
+            answer: ["你的", "车", "是", "蓝的", "还是", "红的", "？"],
+            vi: "Xe của bạn màu xanh lam hay màu đỏ?",
+            explain: "Chủ ngữ (你的车) + '是' + Phương án A (蓝的) + '还是' + Phương án B (红的)."
+          }
+        ]
+      },
+      {
+        id: 15,
+        zhTitle: "你们公司有多少职员",
+        pyTitle: "Nǐmen gōngsī yǒu duōshao zhíyuán",
+        viTitle: "Công ty của ông có bao nhiêu nhân viên",
+        focus: "Câu chữ 有, hỏi số lượng với 几 vs 多少, cụm Số + Lượng + Danh & 不都...",
+        vocab: [
+          { zh: "全", py: "quán", pos: "形", vi: "toàn, toàn bộ, cả" },
+          { zh: "照片", py: "zhàopiàn", pos: "名", vi: "bức ảnh, tấm ảnh" },
+          { zh: "看", py: "kàn", pos: "动", vi: "nhìn, xem, đọc" },
+          { zh: "姐姐", py: "jiějie", pos: "名", vi: "chị gái" },
+          { zh: "只", py: "zhǐ", pos: "副", vi: "chỉ" },
+          { zh: "做", py: "zuò", pos: "动", vi: "làm" },
+          { zh: "大夫", py: "dàifu", pos: "名", vi: "bác sĩ" },
+          { zh: "医院", py: "yīyuàn", pos: "名", vi: "bệnh viện" },
+          { zh: "公司", py: "gōngsī", pos: "名", vi: "công ty" },
+          { zh: "商店", py: "shāngdiàn", pos: "名", vi: "cửa hàng, tiệm" },
+          { zh: "律师", py: "lǜshī", pos: "名", vi: "luật sư" },
+          { zh: "外贸", py: "wàimào", pos: "名", vi: "ngoại thương" },
+          { zh: "小", py: "xiǎo", pos: "形", vi: "nhỏ, bé" },
+          { zh: "大概", py: "dàgài", pos: "副", vi: "khoảng, đại khái" },
+          { zh: "多", py: "duō", pos: "数", vi: "hơn, lẻ (đặt sau số tròn chục/trăm)" },
+          { zh: "外国", py: "wàiguó", pos: "名", vi: "nước ngoài" },
+          { zh: "爷爷", py: "yéye", pos: "名", vi: "ông nội (từ bổ sung)" },
+          { zh: "奶奶", py: "nǎinai", pos: "名", vi: "bà nội (từ bổ sung)" },
+          { zh: "爱人", py: "àiren", pos: "名", vi: "vợ/chồng, người yêu (từ bổ sung)" },
+          { zh: "工程师", py: "gōngchéngshī", pos: "名", vi: "kỹ sư (từ bổ sung)" },
+          { zh: "工人", py: "gōngrén", pos: "名", vi: "công nhân (từ bổ sung)" }
+        ],
+        grammar: [
+          {
+            title: "1. Hỏi số lượng: Phân biệt “几” và “多少”",
+            formula: "几 + Lượng từ + Danh từ (số < 10) | 多少 + (Lượng từ) + Danh từ (số bất kỳ)",
+            desc: "'几' dùng để hỏi số lượng nhỏ (thường dưới 10) và BẮT BUỘC có lượng từ đi kèm (你家有几口人？). '多少' hỏi số lượng bất kỳ (thường trên 10) và CÓ THỂ lược bỏ lượng từ (有多少职员？).",
+            examples: [
+              { zh: "你家有几口人？— 我家有五口人。", py: "Nǐ jiā yǒu jǐ kǒu rén? — Wǒ jiā yǒu wǔ kǒu rén.", vi: "Nhà bạn có mấy người? — Nhà tôi có 5 người." },
+              { zh: "你们公司有多少职员？— 大概有一百多个职员。", py: "Nǐmen gōngsī yǒu duōshao zhíyuán? — Dàgài yǒu yì bǎi duō ge zhíyuán.", vi: "Công ty các ông có bao nhiêu nhân viên? — Khoảng hơn 100 nhân viên." }
+            ]
+          },
+          {
+            title: "2. Câu chữ “有” (有字句) & Phủ định bộ phận “不都……”",
+            formula: "Chủ ngữ + 有 / 没有 + Tân ngữ | 不都是…… (Không phải tất cả đều là...)",
+            desc: "Phủ định của động từ '有' là '没有' (tuyệt đối không nói *不有). '不都...' là phủ định bộ phận (có cái phải, có cái không), khác với '都不...' (tất cả đều không).",
+            examples: [
+              { zh: "我只有两个弟弟，没有妹妹。", py: "Wǒ zhǐ yǒu liǎng ge dìdi, méiyǒu mèimei.", vi: "Tôi chỉ có hai em trai, không có em gái." },
+              { zh: "他们不都是外国职员。", py: "Tāmen bù dōu shì wàiguó zhíyuán.", vi: "Họ không phải tất cả đều là nhân viên nước ngoài." }
+            ]
+          }
+        ],
+        ordering: [
+          {
+            words: [{ zh: "几", py: "jǐ" }, { zh: "有", py: "yǒu" }, { zh: "你家", py: "nǐ jiā" }, { zh: "人", py: "rén" }, { zh: "口", py: "kǒu" }, { zh: "？", py: "" }],
+            answer: ["你家", "有", "几", "口", "人", "？"],
+            vi: "Nhà bạn có mấy người?",
+            explain: "Câu chữ 有: Chủ ngữ (你家) + '有' + '几口人' (mấy nhân khẩu)."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // PROCEDURAL SENTENCE SYNTHESIZER ENGINE (TỰ TẠO CÂU NGẪU NHIÊN THEO BÀI)
+    // =========================================================================
+    const LEXICON = {
+      subjects: [
+        { l: 1, zh: "你", py: "nǐ", vi: "bạn", plural: false, isSelf: false },
+        { l: 2, zh: "爸爸", py: "bàba", vi: "bố", plural: false, isSelf: false },
+        { l: 2, zh: "妈妈", py: "māma", vi: "mẹ", plural: false, isSelf: false },
+        { l: 2, zh: "他", py: "tā", vi: "anh ấy", plural: false, isSelf: false },
+        { l: 2, zh: "她", py: "tā", vi: "cô ấy", plural: false, isSelf: false },
+        { l: 2, zh: "哥哥", py: "gēge", vi: "anh trai", plural: false, isSelf: false },
+        { l: 2, zh: "弟弟", py: "dìdi", vi: "em trai", plural: false, isSelf: false },
+        { l: 2, zh: "妹妹", py: "mèimei", vi: "em gái", plural: false, isSelf: false },
+        { l: 4, zh: "我", py: "wǒ", vi: "tôi", plural: false, isSelf: true },
+        { l: 5, zh: "王老师", py: "Wáng lǎoshī", vi: "thầy Vương", plural: false, isSelf: false },
+        { l: 6, zh: "麦克", py: "Màikè", vi: "Mike", plural: false, isSelf: false },
+        { l: 6, zh: "张东", py: "Zhāng Dōng", vi: "Trương Đông", plural: false, isSelf: false },
+        { l: 6, zh: "我朋友", py: "wǒ péngyou", vi: "bạn tôi", plural: false, isSelf: false },
+        { l: 7, zh: "玛丽", py: "Mǎlì", vi: "Mary", plural: false, isSelf: false },
+        { l: 9, zh: "王小姐", py: "Wáng xiǎojie", vi: "cô Vương", plural: false, isSelf: false },
+        { l: 9, zh: "张先生", py: "Zhāng xiānsheng", vi: "ông Trương", plural: false, isSelf: false },
+        { l: 10, zh: "李昌浩", py: "Lǐ Chānghào", vi: "Lý Xương Hạo", plural: false, isSelf: false },
+        { l: 11, zh: "我们", py: "wǒmen", vi: "chúng tôi", plural: true, isSelf: true },
+        { l: 11, zh: "你们", py: "nǐmen", vi: "các bạn", plural: true, isSelf: false },
+        { l: 11, zh: "他们", py: "tāmen", vi: "họ", plural: true, isSelf: false },
+        { l: 11, zh: "留学生", py: "liúxuéshēng", vi: "lưu học sinh", plural: true, isSelf: false },
+        { l: 11, zh: "王教授", py: "Wáng jiàoshòu", vi: "giáo sư Vương", plural: false, isSelf: false },
+        { l: 12, zh: "新同学", py: "xīn tóngxué", vi: "bạn học mới", plural: false, isSelf: false },
+        { l: 12, zh: "同屋", py: "tóngwū", vi: "bạn cùng phòng", plural: false, isSelf: false },
+        { l: 14, zh: "关经理", py: "Guān jīnglǐ", vi: "giám đốc Quan", plural: false, isSelf: false },
+        { l: 14, zh: "田芳", py: "Tián Fāng", vi: "Điền Phương", plural: false, isSelf: false },
+        { l: 15, zh: "姐姐", py: "jiějie", vi: "chị gái", plural: false, isSelf: false }
+      ],
+      times: [
+        { l: 3, zh: "明天", py: "míngtiān", vi: "ngày mai" },
+        { l: 4, zh: "今天", py: "jīntiān", vi: "hôm nay" },
+        { l: 4, zh: "昨天", py: "zuótiān", vi: "hôm qua" },
+        { l: 4, zh: "星期一", py: "xīngqīyī", vi: "thứ Hai" },
+        { l: 4, zh: "星期二", py: "xīngqī'èr", vi: "thứ Ba" },
+        { l: 4, zh: "星期三", py: "xīngqīsān", vi: "thứ Tư" },
+        { l: 4, zh: "星期四", py: "xīngqīsì", vi: "thứ Năm" },
+        { l: 4, zh: "星期五", py: "xīngqīwǔ", vi: "thứ Sáu" },
+        { l: 4, zh: "星期六", py: "xīngqīliù", vi: "thứ Bảy" },
+        { l: 4, zh: "星期天", py: "xīngqītiān", vi: "Chủ Nhật" },
+        { l: 7, zh: "中午", py: "zhōngwǔ", vi: "buổi trưa" },
+        { l: 9, zh: "上午", py: "shàngwǔ", vi: "buổi sáng" },
+        { l: 9, zh: "下午", py: "xiàwǔ", vi: "buổi chiều" }
+      ],
+      places: [
+        { l: 3, zh: "邮局", py: "yóujú", vi: "bưu điện", canStudy: false },
+        { l: 3, zh: "银行", py: "yínháng", vi: "ngân hàng", canStudy: false },
+        { l: 3, zh: "北京", py: "Běijīng", vi: "Bắc Kinh", canStudy: true },
+        { l: 4, zh: "学校", py: "xuéxiào", vi: "trường học", canStudy: true },
+        { l: 4, zh: "天安门", py: "Tiān'ānmén", vi: "Thiên An Môn", canStudy: false },
+        { l: 6, zh: "中国", py: "Zhōngguó", vi: "Trung Quốc", canStudy: true },
+        { l: 7, zh: "食堂", py: "shítáng", vi: "nhà ăn", canStudy: false },
+        { l: 9, zh: "图书馆", py: "túshūguǎn", vi: "thư viện", canStudy: true },
+        { l: 10, zh: "办公室", py: "bàngōngshì", vi: "văn phòng", canStudy: false },
+        { l: 12, zh: "北京语言大学", py: "Běijīng Yǔyán Dàxué", vi: "Đại học Ngôn ngữ Bắc Kinh", canStudy: true },
+        { l: 12, zh: "大学", py: "dàxué", vi: "trường đại học", canStudy: true },
+        { l: 15, zh: "医院", py: "yīyuàn", vi: "bệnh viện", canStudy: false },
+        { l: 15, zh: "商店", py: "shāngdiàn", vi: "cửa hàng", canStudy: false }
+      ],
+      languages: [
+        { l: 2, zh: "汉语", py: "Hànyǔ", vi: "tiếng Hán" },
+        { l: 3, zh: "英语", py: "Yīngyǔ", vi: "tiếng Anh" },
+        { l: 3, zh: "法语", py: "Fǎyǔ", vi: "tiếng Pháp" },
+        { l: 3, zh: "日语", py: "Rìyǔ", vi: "tiếng Nhật" },
+        { l: 3, zh: "德语", py: "Déyǔ", vi: "tiếng Đức" },
+        { l: 3, zh: "俄语", py: "Éyǔ", vi: "tiếng Nga" },
+        { l: 3, zh: "韩国语", py: "Hánguóyǔ", vi: "tiếng Hàn" },
+        { l: 3, zh: "西班牙语", py: "Xībānyáyǔ", vi: "tiếng Tây Ban Nha" },
+        { l: 3, zh: "阿拉伯语", py: "Ālābóyǔ", vi: "tiếng Ả Rập" }
+      ],
+      nationalities: [
+        { l: 6, zh: "中国人", py: "Zhōngguó rén", vi: "người Trung Quốc" },
+        { l: 6, zh: "美国人", py: "Měiguó rén", vi: "người Mỹ" },
+        { l: 6, zh: "英国人", py: "Yīngguó rén", vi: "người Anh" },
+        { l: 6, zh: "法国人", py: "Fǎguó rén", vi: "người Pháp" },
+        { l: 6, zh: "德国人", py: "Déguó rén", vi: "người Đức" },
+        { l: 6, zh: "日本人", py: "Rìběn rén", vi: "người Nhật" },
+        { l: 6, zh: "韩国人", py: "Hánguó rén", vi: "người Hàn Quốc" },
+        { l: 6, zh: "俄国人", py: "Éguó rén", vi: "người Nga" }
+      ],
+      foods: [
+        { l: 7, zh: "米饭", py: "mǐfàn", vi: "cơm" },
+        { l: 7, zh: "馒头", py: "mántou", vi: "màn thầu" },
+        { l: 7, zh: "饺子", py: "jiǎozi", vi: "há cảo" },
+        { l: 7, zh: "包子", py: "bāozi", vi: "bánh bao" },
+        { l: 7, zh: "面条", py: "miàntiáor", vi: "mì sợi" }
+      ],
+      drinks: [
+        { l: 5, zh: "茶", py: "chá", vi: "trà" },
+        { l: 7, zh: "啤酒", py: "píjiǔ", vi: "bia" },
+        { l: 7, zh: "鸡蛋汤", py: "jīdàn tāng", vi: "canh trứng gà" },
+        { l: 14, zh: "咖啡", py: "kāfēi", vi: "cà phê" }
+      ],
+      fruits: [
+        { l: 8, zh: "苹果", py: "píngguǒ", vi: "táo" },
+        { l: 8, zh: "橘子", py: "júzi", vi: "quýt" },
+        { l: 8, zh: "香蕉", py: "xiāngjiāo", vi: "chuối" },
+        { l: 8, zh: "葡萄", py: "pútao", vi: "nho" },
+        { l: 8, zh: "西瓜", py: "xīguā", vi: "dưa hấu" }
+      ],
+      currencies: [
+        { l: 9, zh: "美元", py: "měiyuán", vi: "đô la Mỹ" },
+        { l: 9, zh: "欧元", py: "ōuyuán", vi: "đồng Euro" },
+        { l: 9, zh: "日元", py: "rìyuán", vi: "Yên Nhật" },
+        { l: 9, zh: "港币", py: "gǎngbì", vi: "đô la Hồng Kông" }
+      ],
+      moneyAmounts: [
+        { l: 9, zh: "一百", py: "yì bǎi", vi: "một trăm" },
+        { l: 9, zh: "二百", py: "èr bǎi", vi: "hai trăm" },
+        { l: 9, zh: "五百", py: "wǔ bǎi", vi: "năm trăm" },
+        { l: 9, zh: "一千", py: "yì qiān", vi: "một nghìn" },
+        { l: 9, zh: "三千", py: "sān qiān", vi: "ba nghìn" },
+        { l: 9, zh: "一万", py: "yí wàn", vi: "một vạn" }
+      ],
+      measuredItems: [
+        { l: 6, mw: "本", pyMw: "běn", noun: "书", pyNoun: "shū", vi: "quyển sách", inBag: true },
+        { l: 6, mw: "本", pyMw: "běn", noun: "杂志", pyNoun: "zázhì", vi: "quyển tạp chí", inBag: true },
+        { l: 7, mw: "碗", pyMw: "wǎn", noun: "鸡蛋汤", pyNoun: "jīdàn tāng", vi: "bát canh trứng gà", inBag: false },
+        { l: 7, mw: "个", pyMw: "ge", noun: "馒头", pyNoun: "mántou", vi: "cái màn thầu", inBag: false },
+        { l: 13, mw: "件", pyMw: "jiàn", noun: "衣服", pyNoun: "yīfu", vi: "bộ quần áo", inBag: true },
+        { l: 13, mw: "把", pyMw: "bǎ", noun: "雨伞", pyNoun: "yǔsǎn", vi: "chiếc ô", inBag: true },
+        { l: 13, mw: "瓶", pyMw: "píng", noun: "香水", pyNoun: "xiāngshuǐ", vi: "chai nước hoa", inBag: true },
+        { l: 13, mw: "本", pyMw: "běn", noun: "词典", pyNoun: "cídiǎn", vi: "quyển từ điển", inBag: true },
+        { l: 13, mw: "张", pyMw: "zhāng", noun: "光盘", pyNoun: "guāngpán", vi: "chiếc đĩa CD", inBag: true },
+        { l: 13, mw: "张", pyMw: "zhāng", noun: "地图", pyNoun: "dìtú", vi: "tấm bản đồ", inBag: true },
+        { l: 13, mw: "支", pyMw: "zhī", noun: "笔", pyNoun: "bǐ", vi: "cây bút", inBag: true },
+        { l: 14, mw: "辆", pyMw: "liàng", noun: "自行车", pyNoun: "zìxíngchē", vi: "chiếc xe đạp", inBag: false },
+        { l: 14, mw: "辆", pyMw: "liàng", noun: "汽车", pyNoun: "qìchē", vi: "chiếc ô tô", inBag: false },
+        { l: 14, mw: "辆", pyMw: "liàng", noun: "摩托车", pyNoun: "mótuōchē", vi: "chiếc xe máy", inBag: false },
+        { l: 14, mw: "杯", pyMw: "bēi", noun: "咖啡", pyNoun: "kāfēi", vi: "cốc cà phê", inBag: false },
+        { l: 15, mw: "张", pyMw: "zhāng", noun: "照片", pyNoun: "zhàopiàn", vi: "tấm ảnh", inBag: true }
+      ],
+      personStates: [
+        { l: 1, zh: "好", py: "hǎo", vi: "khỏe" },
+        { l: 2, zh: "忙", py: "máng", vi: "bận" },
+        { l: 14, zh: "累", py: "lèi", vi: "mệt" },
+        { l: 14, zh: "饿", py: "è", vi: "đói" },
+        { l: 14, zh: "渴", py: "kě", vi: "khát nước" },
+        { l: 14, zh: "冷", py: "lěng", vi: "lạnh" },
+        { l: 14, zh: "困", py: "kùn", vi: "buồn ngủ" }
+      ],
+      professions: [
+        { l: 5, zh: "老师", py: "lǎoshī", vi: "giáo viên" },
+        { l: 9, zh: "营业员", py: "yíngyèyuán", vi: "nhân viên giao dịch" },
+        { l: 10, zh: "职员", py: "zhíyuán", vi: "nhân viên" },
+        { l: 11, zh: "留学生", py: "liúxuéshēng", vi: "lưu học sinh" },
+        { l: 11, zh: "教授", py: "jiàoshòu", vi: "giáo sư" },
+        { l: 11, zh: "秘书", py: "mìshū", vi: "thư ký" },
+        { l: 14, zh: "经理", py: "jīnglǐ", vi: "giám đốc" },
+        { l: 15, zh: "大夫", py: "dàifu", vi: "bác sĩ" },
+        { l: 15, zh: "律师", py: "lǜshī", vi: "luật sư" }
+      ],
+      bagThings: [
+        { l: 13, zh: "中药", py: "zhōngyào", vi: "thuốc Đông y" },
+        { l: 13, zh: "西药", py: "xīyào", vi: "thuốc Tây" },
+        { l: 13, zh: "茶叶", py: "cháyè", vi: "lá chè" },
+        { l: 13, zh: "日用品", py: "rìyòngpǐn", vi: "đồ dùng hằng ngày" }
+      ]
+    };
+
+    function pickRandom(arr) {
+      if (!arr || arr.length === 0) return null;
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function fromSelected(arr, selectedSet, extraFn = null) {
+      return arr.filter((item) => selectedSet.has(item.l) && (!extraFn || extraFn(item)));
+    }
+
+    function buildGeneratedQuestion(tokens, vi, explain, usedLessonIds) {
+      const uniqueIds = Array.from(new Set(usedLessonIds)).sort((a, b) => a - b);
+      const lessonTag =
+        uniqueIds.length === 1
+          ? `Bài ${uniqueIds[0]}`
+          : uniqueIds.slice(0, 3).map((id) => `Bài ${id}`).join(" + ") + (uniqueIds.length > 3 ? "..." : "");
+      return {
+        lessonTag,
+        q: {
+          words: tokens.map((t) => ({ zh: t.zh, py: t.py || "" })),
+          answer: tokens.map((t) => t.zh),
+          vi,
+          explain
+        }
+      };
+    }
+
+    // Bộ 20+ khuôn mẫu sinh câu tự động dựa trên đúng tập bài học được chọn
+    const DYNAMIC_GENERATORS = [
+      // 1. Bài 1: Tính từ + 马 + 很/不 + Tính từ
+      (sel) => {
+        if (!sel.has(1)) return null;
+        const adjs = [
+          { zh: "大", py: "dà", vi: "to" },
+          { zh: "白", py: "bái", vi: "trắng" },
+          { zh: "好", py: "hǎo", vi: "tốt" }
+        ];
+        const a1 = pickRandom(adjs.slice(0, 2));
+        const a2 = pickRandom(adjs.filter((x) => x.zh !== a1.zh));
+        const isNeg = Math.random() < 0.5;
+        const adv = isNeg ? { zh: "不", py: "bù", vi: "không" } : { zh: "很", py: "hěn", vi: "rất" };
+        return buildGeneratedQuestion(
+          [a1, { zh: "马", py: "mǎ" }, adv, a2],
+          `Con ngựa ${a1.vi} ${adv.vi} ${a2.vi}.`,
+          `Định ngữ '${a1.zh}' đứng trước danh từ '马', vị ngữ '${adv.zh}${a2.zh}' đứng sau.`,
+          [1]
+        );
+      },
+
+      // 2. Bài 1: Số từ + 口 + 人 / 匹 + 马
+      (sel) => {
+        if (!sel.has(1)) return null;
+        const nums = [
+          { zh: "一", py: "yì", vi: "một" },
+          { zh: "五", py: "wǔ", vi: "năm" },
+          { zh: "八", py: "bā", vi: "tám" }
+        ];
+        const n = pickRandom(nums);
+        if (Math.random() < 0.5) {
+          return buildGeneratedQuestion(
+            [n, { zh: "口", py: "kǒu" }, { zh: "人", py: "rén" }],
+            `${n.vi.charAt(0).toUpperCase() + n.vi.slice(1)} người (trong gia đình).`,
+            `Trật tự số lượng từ: Số từ (${n.zh}) + Lượng từ chỉ nhân khẩu (口) + Danh từ (人).`,
+            [1]
+          );
+        } else {
+          const color = pickRandom([{ zh: "白", py: "bái", vi: "trắng" }, { zh: "大", py: "dà", vi: "lớn" }]);
+          return buildGeneratedQuestion(
+            [n, { zh: "匹", py: "pǐ" }, color, { zh: "马", py: "mǎ" }],
+            `${n.vi.charAt(0).toUpperCase() + n.vi.slice(1)} con ngựa ${color.vi}.`,
+            `Số từ + Lượng từ + Tính từ + Danh từ.`,
+            [1]
+          );
+        }
+      },
+
+      // 3. Bài 2 & mở rộng Bài 14: Chủ ngữ + 很/不太/不 + Trạng thái (忙/好/累/饿/渴...)
+      (sel) => {
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel, (s) => !s.plural && s.zh !== "你"));
+        const st = pickRandom(fromSelected(LEXICON.personStates, sel));
+        if (!sub || !st) return null;
+        const modes = [
+          { tokens: [{ zh: "很", py: "hěn" }, st], vi: `${sub.vi} rất ${st.vi}.`, exp: `Phó từ mức độ '很' đứng trước tính từ '${st.zh}'.`, l: 2 },
+          { tokens: [{ zh: "不", py: "bù" }, st], vi: `${sub.vi} không ${st.vi}.`, exp: `Phủ định tính từ dùng '不 + Tính từ'.`, l: 2 },
+          { tokens: [{ zh: "不", py: "bú" }, { zh: "太", py: "tài" }, st], vi: `${sub.vi} không ${st.vi} lắm.`, exp: `Cấu trúc '不太 + Tính từ' giảm nhẹ mức độ phủ định.`, l: 2 }
+        ];
+        const m = pickRandom(modes);
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, ...m.tokens],
+          m.vi.charAt(0).toUpperCase() + m.vi.slice(1),
+          m.exp,
+          [sub.l, st.l, m.l]
+        );
+      },
+
+      // 4. Bài 2: Câu hỏi nghi vấn với 吗 (Chủ ngữ + Trạng thái + 吗？)
+      (sel) => {
+        if (!sel.has(2)) return null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel, (s) => !s.plural));
+        const st = pickRandom(fromSelected(LEXICON.personStates, sel));
+        if (!sub || !st) return null;
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, { zh: st.zh, py: st.py }, { zh: "吗", py: "ma" }, { zh: "？", py: "" }],
+          `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} có ${st.vi} không?`,
+          `Thêm trợ từ nghi vấn '吗' vào cuối câu trần thuật để tạo câu hỏi Có/Không.`,
+          [2, sub.l, st.l]
+        );
+      },
+
+      // 5. Bài 3 & 6: Chủ ngữ + 学/学习 + Ngôn ngữ (tự sinh từ 9 ngoại ngữ!)
+      (sel) => {
+        const verb = sel.has(6) && Math.random() < 0.5
+          ? { zh: "学习", py: "xuéxí", l: 6 }
+          : sel.has(3)
+          ? { zh: "学", py: "xué", l: 3 }
+          : null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel));
+        const lang = pickRandom(fromSelected(LEXICON.languages, sel));
+        if (!verb || !sub || !lang) return null;
+
+        const isAsk = sel.has(2) && Math.random() < 0.4;
+        if (isAsk) {
+          return buildGeneratedQuestion(
+            [{ zh: sub.zh, py: sub.py }, { zh: verb.zh, py: verb.py }, { zh: lang.zh, py: lang.py }, { zh: "吗", py: "ma" }, { zh: "？", py: "" }],
+            `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} học ${lang.vi} phải không?`,
+            `Trật tự SVO: Chủ ngữ (${sub.zh}) + Động từ (${verb.zh}) + Tân ngữ (${lang.zh}) + 吗.`,
+            [verb.l, sub.l, lang.l]
+          );
+        }
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, { zh: verb.zh, py: verb.py }, { zh: lang.zh, py: lang.py }],
+          `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} học ${lang.vi}.`,
+          `Trật tự SVO cơ bản: Chủ ngữ + Động từ + Tân ngữ.`,
+          [verb.l, sub.l, lang.l]
+        );
+      },
+
+      // 6. Bài 3 & 4 & 9: Chủ ngữ + Thời gian + 去 + Địa điểm
+      (sel) => {
+        if (!sel.has(3)) return null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel));
+        const time = pickRandom(fromSelected(LEXICON.times, sel));
+        const place = pickRandom(fromSelected(LEXICON.places, sel));
+        if (!sub || !time || !place) return null;
+
+        const timeFirst = Math.random() < 0.45;
+        const tokens = timeFirst
+          ? [{ zh: time.zh, py: time.py }, { zh: sub.zh, py: sub.py }, { zh: "去", py: "qù" }, { zh: place.zh, py: place.py }]
+          : [{ zh: sub.zh, py: sub.py }, { zh: time.zh, py: time.py }, { zh: "去", py: "qù" }, { zh: place.zh, py: place.py }];
+        const vi = timeFirst
+          ? `${time.vi.charAt(0).toUpperCase() + time.vi.slice(1)} ${sub.vi} đi ${place.vi}.`
+          : `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} ${time.vi} đi ${place.vi}.`;
+        return buildGeneratedQuestion(
+          tokens,
+          vi,
+          `Từ chỉ thời gian '${time.zh}' đứng trước động từ '${"去"}' (có thể đứng trước hoặc sau chủ ngữ).`,
+          [3, sub.l, time.l, place.l]
+        );
+      },
+
+      // 7. Bài 3: Câu liên động 去邮局寄信 / 去银行取钱 / 回学校
+      (sel) => {
+        if (!sel.has(3)) return null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel));
+        if (!sub) return null;
+        const actions = [
+          { tokens: [{ zh: "去", py: "qù" }, { zh: "邮局", py: "yóujú" }, { zh: "寄", py: "jì" }, { zh: "信", py: "xìn" }], vi: "đi bưu điện gửi thư", l: 3 },
+          { tokens: [{ zh: "去", py: "qù" }, { zh: "银行", py: "yínháng" }, { zh: "取", py: "qǔ" }, { zh: "钱", py: "qián" }], vi: "đi ngân hàng rút tiền", l: 3 }
+        ];
+        if (sel.has(4)) {
+          actions.push({ tokens: [{ zh: "回", py: "huí" }, { zh: "学校", py: "xuéxiào" }], vi: "về trường học", l: 4 });
+        }
+        const act = pickRandom(actions);
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, ...act.tokens],
+          `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} ${act.vi}.`,
+          `Câu liên động diễn tả hành động nối tiếp theo trình tự thời gian.`,
+          [sub.l, act.l]
+        );
+      },
+
+      // 8. Bài 4: Hỏi thứ ngày trong tuần
+      (sel) => {
+        if (!sel.has(4)) return null;
+        const days = fromSelected(LEXICON.times, sel, (t) => t.zh.startsWith("星期"));
+        const relDays = [
+          { zh: "今天", py: "jīntiān", vi: "hôm nay" },
+          { zh: "昨天", py: "zuótiān", vi: "hôm qua" },
+          { zh: "明天", py: "míngtiān", vi: "ngày mai" }
+        ];
+        const r = pickRandom(relDays);
+        if (Math.random() < 0.35) {
+          return buildGeneratedQuestion(
+            [{ zh: r.zh, py: r.py }, { zh: "星期", py: "xīngqī" }, { zh: "几", py: "jǐ" }, { zh: "？", py: "" }],
+            `${r.vi.charAt(0).toUpperCase() + r.vi.slice(1)} thứ mấy?`,
+            `Dùng đại từ nghi vấn '几' sau '星期' để hỏi thứ (không dùng 吗).`,
+            [4]
+          );
+        }
+        const d = pickRandom(days);
+        return buildGeneratedQuestion(
+          [{ zh: r.zh, py: r.py }, { zh: d.zh, py: d.py }],
+          `${r.vi.charAt(0).toUpperCase() + r.vi.slice(1)} là ${d.vi}.`,
+          `Danh từ chỉ thời gian làm vị ngữ trực tiếp không cần động từ '是'.`,
+          [4]
+        );
+      },
+
+      // 9. Bài 5: Câu giới thiệu 这是... & Lời mời 请...
+      (sel) => {
+        if (!sel.has(5)) return null;
+        if (Math.random() < 0.5) {
+          const targets = [
+            { l: 5, zh: "王老师", py: "Wáng lǎoshī", vi: "thầy giáo Vương" },
+            { l: 2, zh: "我爸爸", py: "wǒ bàba", vi: "bố tôi" },
+            { l: 2, zh: "我妈妈", py: "wǒ māma", vi: "mẹ tôi" },
+            { l: 2, zh: "我哥哥", py: "wǒ gēge", vi: "anh trai tôi" },
+            { l: 6, zh: "我朋友", py: "wǒ péngyou", vi: "bạn tôi" },
+            { l: 11, zh: "王教授", py: "Wáng jiàoshòu", vi: "giáo sư Vương" },
+            { l: 11, zh: "校长", py: "xiàozhǎng", vi: "hiệu trưởng" }
+          ].filter((t) => sel.has(t.l));
+          const t = pickRandom(targets);
+          return buildGeneratedQuestion(
+            [{ zh: "这", py: "zhè" }, { zh: "是", py: "shì" }, { zh: t.zh, py: t.py }],
+            `Đây là ${t.vi}.`,
+            `Mẫu câu giới thiệu người ở gần: 这是 + Danh từ.`,
+            [5, t.l]
+          );
+        } else {
+          const polite = [
+            { tokens: [{ zh: "请", py: "qǐng" }, { zh: "喝", py: "hē" }, { zh: "茶", py: "chá" }, { zh: "！", py: "" }], vi: "Mời uống trà!", l: 5 },
+            { tokens: [{ zh: "请", py: "qǐng" }, { zh: "进", py: "jìn" }, { zh: "，", py: "" }, { zh: "请", py: "qǐng" }, { zh: "坐", py: "zuò" }, { zh: "！", py: "" }], vi: "Mời vào, mời ngồi!", l: 5 },
+            { tokens: [{ zh: "您", py: "nín" }, { zh: "身体", py: "shēntǐ" }, { zh: "好", py: "hǎo" }, { zh: "吗", py: "ma" }, { zh: "？", py: "" }], vi: "Sức khỏe của ngài có tốt không?", l: 5 }
+          ];
+          const p = pickRandom(polite);
+          return buildGeneratedQuestion(p.tokens, p.vi, `Dùng '请' trước động từ để biểu thị lời mời lịch sự.`, [5]);
+        }
+      },
+
+      // 10. Bài 6: Quốc tịch (是 + Quốc tịch / 是哪国人) & Sở hữu với 的
+      (sel) => {
+        if (!sel.has(6)) return null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel, (s) => !s.plural && s.zh !== "王老师"));
+        const nat = pickRandom(LEXICON.nationalities);
+        if (!sub || !nat) return null;
+
+        if (Math.random() < 0.35) {
+          return buildGeneratedQuestion(
+            [{ zh: sub.zh, py: sub.py }, { zh: "是", py: "shì" }, { zh: "哪", py: "nǎ" }, { zh: "国", py: "guó" }, { zh: "人", py: "rén" }, { zh: "？", py: "" }],
+            `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} là người nước nào?`,
+            `Cụm danh từ '哪国人' (người nước nào) làm tân ngữ sau '是'.`,
+            [6, sub.l]
+          );
+        }
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, { zh: "是", py: "shì" }, { zh: nat.zh, py: nat.py }],
+          `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} là ${nat.vi}.`,
+          `Cấu trúc giới thiệu quốc tịch: Chủ ngữ + 是 + Tên nước + 人.`,
+          [6, sub.l]
+        );
+      },
+
+      // 11. Bài 6: Sở hữu 这/那是 + Ai + 的 + Đồ vật
+      (sel) => {
+        if (!sel.has(6)) return null;
+        const owners = [
+          { l: 5, zh: "老师", py: "lǎoshī", vi: "thầy giáo" },
+          { l: 6, zh: "我朋友", py: "wǒ péngyou", vi: "bạn tôi" },
+          { l: 6, zh: "麦克", py: "Màikè", vi: "Mike" },
+          { l: 2, zh: "哥哥", py: "gēge", vi: "anh trai" },
+          { l: 12, zh: "新同学", py: "xīn tóngxué", vi: "bạn học mới" }
+        ].filter((o) => sel.has(o.l));
+        const items = [
+          { l: 6, zh: "书", py: "shū", vi: "sách" },
+          { l: 6, zh: "杂志", py: "zázhì", vi: "tạp chí" },
+          { l: 13, zh: "词典", py: "cídiǎn", vi: "từ điển" },
+          { l: 13, zh: "雨伞", py: "yǔsǎn", vi: "ô" },
+          { l: 14, zh: "自行车", py: "zìxíngchē", vi: "xe đạp" }
+        ].filter((i) => sel.has(i.l));
+        const o = pickRandom(owners);
+        const it = pickRandom(items);
+        const dem = pickRandom([{ zh: "这", py: "zhè", vi: "Đây" }, { zh: "那", py: "nà", vi: "Đó" }]);
+        if (!o || !it) return null;
+        return buildGeneratedQuestion(
+          [dem, { zh: "是", py: "shì" }, { zh: o.zh, py: o.py }, { zh: "的", py: "de" }, { zh: it.zh, py: it.py }],
+          `${dem.vi} là ${it.vi} của ${o.vi}.`,
+          `Trợ từ kết cấu '的' đặt giữa chủ sở hữu (${o.zh}) và danh từ (${it.zh}).`,
+          [6, o.l, it.l]
+        );
+      },
+
+      // 12. Bài 7: Ăn uống ở nhà ăn (中午 + Chủ ngữ + 去食堂吃 + Đồ ăn)
+      (sel) => {
+        if (!sel.has(7)) return null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel));
+        const food = pickRandom(LEXICON.foods);
+        if (!sub || !food) return null;
+        if (Math.random() < 0.5) {
+          return buildGeneratedQuestion(
+            [{ zh: "中午", py: "zhōngwǔ" }, { zh: sub.zh, py: sub.py }, { zh: "去", py: "qù" }, { zh: "食堂", py: "shítáng" }, { zh: "吃", py: "chī" }, { zh: food.zh, py: food.py }],
+            `Buổi trưa ${sub.vi} đi nhà ăn ăn ${food.vi}.`,
+            `Trật tự câu liên động: Thời gian + Chủ ngữ + 去 + Địa điểm + Động từ + Tân ngữ.`,
+            [7, sub.l]
+          );
+        }
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, { zh: "吃", py: "chī" }, { zh: food.zh, py: food.py }, { zh: "，", py: "" }, { zh: "不", py: "bù" }, { zh: "吃", py: "chī" }, { zh: "米饭", py: "mǐfàn" }],
+          `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} ăn ${food.vi}, không ăn cơm.`,
+          `Phủ định hành động dùng '不 + Động từ'.`,
+          [7, sub.l]
+        );
+      },
+
+      // 13. Bài 8: Hỏi giá & mua hoa quả với 两 + 斤
+      (sel) => {
+        if (!sel.has(8)) return null;
+        const fruit = pickRandom(LEXICON.fruits);
+        if (Math.random() < 0.45) {
+          return buildGeneratedQuestion(
+            [{ zh: fruit.zh, py: fruit.py }, { zh: "一", py: "yì" }, { zh: "斤", py: "jīn" }, { zh: "多少", py: "duōshao" }, { zh: "钱", py: "qián" }, { zh: "？", py: "" }],
+            `Một cân ${fruit.vi} bao nhiêu tiền?`,
+            `Mẫu câu hỏi đơn giá theo cân: Tên hàng + 一斤多少钱？`,
+            [8]
+          );
+        }
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel));
+        const qty = pickRandom([
+          { zh: "两", py: "liǎng", vi: "hai" },
+          { zh: "三", py: "sān", vi: "ba" },
+          { zh: "五", py: "wǔ", vi: "năm" }
+        ]);
+        if (!sub) return null;
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, { zh: "买", py: "mǎi" }, qty, { zh: "斤", py: "jīn" }, { zh: fruit.zh, py: fruit.py }],
+          `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} mua ${qty.vi} cân ${fruit.vi}.`,
+          `Trước lượng từ '斤' dùng '两' thay cho '二'.`,
+          [8, sub.l]
+        );
+      },
+
+      // 14. Bài 9: Đổi tiền tệ (Chủ ngữ + 要换 + Số tiền + Ngoại tệ)
+      (sel) => {
+        if (!sel.has(9)) return null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel));
+        const amt = pickRandom(LEXICON.moneyAmounts);
+        const cur = pickRandom(LEXICON.currencies);
+        if (!sub || !amt || !cur) return null;
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, { zh: "要", py: "yào" }, { zh: "换", py: "huàn" }, { zh: amt.zh, py: amt.py }, { zh: cur.zh, py: cur.py }],
+          `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} muốn đổi ${amt.vi} ${cur.vi}.`,
+          `Động từ năng nguyện '要' đứng trước động từ chính '换'.`,
+          [9, sub.l]
+        );
+      },
+
+      // 15. Bài 10: Vị trí với 在...呢 & Số phòng / Số điện thoại
+      (sel) => {
+        if (!sel.has(10)) return null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel, (s) => !s.isSelf));
+        const loc = pickRandom([
+          { zh: "家", py: "jiā", vi: "ở nhà" },
+          { zh: "办公室", py: "bàngōngshì", vi: "ở văn phòng" },
+          { zh: "图书馆", py: "túshūguǎn", vi: "ở thư viện", l: 9 },
+          { zh: "学校", py: "xuéxiào", vi: "ở trường học", l: 4 }
+        ].filter((x) => !x.l || sel.has(x.l)));
+        if (!sub || !loc) return null;
+
+        if (Math.random() < 0.55) {
+          return buildGeneratedQuestion(
+            [{ zh: sub.zh, py: sub.py }, { zh: "在", py: "zài" }, { zh: loc.zh, py: loc.py }, { zh: "呢", py: "ne" }],
+            `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} đang ${loc.vi} đấy.`,
+            `Trợ từ ngữ khí '呢' cuối câu trần thuật xác nhận trạng thái/vị trí đang diễn ra.`,
+            [10, sub.l]
+          );
+        }
+        return buildGeneratedQuestion(
+          [{ zh: "你", py: "nǐ" }, { zh: "知道", py: "zhīdào" }, { zh: sub.zh, py: sub.py }, { zh: "的", py: "de" }, { zh: "手机", py: "shǒujī" }, { zh: "号码", py: "hàomǎ" }, { zh: "吗", py: "ma" }, { zh: "？", py: "" }],
+          `Bạn có biết số di động của ${sub.vi} không?`,
+          `Cụm danh từ '${sub.zh}的手机号码' làm tân ngữ của động từ '知道'.`,
+          [10, sub.l]
+        );
+      },
+
+      // 16. Bài 11: Phó từ 也 và 都 (Chủ ngữ số nhiều + 也 + 都 + 是 + Nghề nghiệp)
+      (sel) => {
+        if (!sel.has(11)) return null;
+        const pluralSub = pickRandom(fromSelected(LEXICON.subjects, sel, (s) => s.plural));
+        const prof = pickRandom(fromSelected(LEXICON.professions, sel));
+        if (!pluralSub || !prof) return null;
+
+        const mode = Math.random();
+        if (mode < 0.45) {
+          return buildGeneratedQuestion(
+            [{ zh: pluralSub.zh, py: pluralSub.py }, { zh: "也", py: "yě" }, { zh: "都", py: "dōu" }, { zh: "是", py: "shì" }, { zh: prof.zh, py: prof.py }],
+            `${pluralSub.vi.charAt(0).toUpperCase() + pluralSub.vi.slice(1)} cũng đều là ${prof.vi}.`,
+            `Quy tắc trật tự phó từ: '也' luôn đứng trước '都' (也都).`,
+            [11, prof.l]
+          );
+        } else if (mode < 0.8) {
+          return buildGeneratedQuestion(
+            [{ zh: pluralSub.zh, py: pluralSub.py }, { zh: "都", py: "dōu" }, { zh: "不", py: "bú" }, { zh: "是", py: "shì" }, { zh: prof.zh, py: prof.py }],
+            `${pluralSub.vi.charAt(0).toUpperCase() + pluralSub.vi.slice(1)} đều không phải là ${prof.vi}.`,
+            `'都不' biểu thị phủ định toàn bộ ('đều không').`,
+            [11, prof.l]
+          );
+        }
+        return buildGeneratedQuestion(
+          [{ zh: "我", py: "wǒ" }, { zh: "先", py: "xiān" }, { zh: "介绍", py: "jièshào" }, { zh: "一下儿", py: "yíxiàr" }],
+          `Tôi xin giới thiệu trước một chút.`,
+          `Trạng ngữ '先' đặt trước động từ, bổ ngữ '一下儿' đặt sau động từ.`,
+          [11]
+        );
+      },
+
+      // 17. Bài 12: Trạng ngữ giới từ 在 + Địa điểm + 学习 + Ngôn ngữ
+      (sel) => {
+        if (!sel.has(12)) return null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel));
+        const place = pickRandom(fromSelected(LEXICON.places, sel, (p) => p.canStudy));
+        const lang = pickRandom(fromSelected(LEXICON.languages, sel));
+        if (!sub || !place || !lang) return null;
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, { zh: "在", py: "zài" }, { zh: place.zh, py: place.py }, { zh: "学习", py: "xuéxí" }, { zh: lang.zh, py: lang.py }],
+          `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} học ${lang.vi} ở ${place.vi}.`,
+          `Cụm giới từ chỉ địa điểm '在 + Địa điểm' phải đứng TRƯỚC động từ chính '学习'.`,
+          [12, sub.l, place.l, lang.l]
+        );
+      },
+
+      // 18. Bài 13: Câu hỏi chính phản 是不是 & Có gì trong vali (箱子里有 + Số + Lượng + Danh)
+      (sel) => {
+        if (!sel.has(13)) return null;
+        if (Math.random() < 0.45) {
+          const thing = pickRandom(LEXICON.bagThings);
+          const dem = pickRandom([{ zh: "这", py: "zhè", vi: "Đây" }, { zh: "那", py: "nà", vi: "Đó" }]);
+          return buildGeneratedQuestion(
+            [dem, { zh: "是不是", py: "shì bu shì" }, { zh: thing.zh, py: thing.py }, { zh: "？", py: "" }],
+            `${dem.vi} có phải là ${thing.vi} không?`,
+            `Câu hỏi chính phản '是不是' không dùng kèm trợ từ '吗' ở cuối câu.`,
+            [13]
+          );
+        }
+        const bagItems = fromSelected(LEXICON.measuredItems, sel, (x) => x.inBag);
+        const item = pickRandom(bagItems);
+        const count = pickRandom([
+          { zh: "一", py: item.mw === "件" || item.mw === "张" ? "yí" : "yì", vi: "một" },
+          { zh: "两", py: "liǎng", vi: "hai" },
+          { zh: "三", py: "sān", vi: "ba" }
+        ]);
+        if (!item) return null;
+        return buildGeneratedQuestion(
+          [{ zh: "箱子", py: "xiāngzi" }, { zh: "里", py: "lǐ" }, { zh: "有", py: "yǒu" }, { zh: count.zh, py: count.py }, { zh: item.mw, py: item.pyMw }, { zh: item.noun, py: item.pyNoun }],
+          `Trong vali có ${count.vi} ${item.vi}.`,
+          `Phương vị từ '里' đứng sau danh từ '箱子'; dùng đúng lượng từ '${item.mw}' cho '${item.noun}'.`,
+          [13, item.l]
+        );
+      },
+
+      // 19. Bài 14: Câu hỏi lựa chọn với 还是 (Uống gì hay uống gì / Mới hay cũ)
+      (sel) => {
+        if (!sel.has(14)) return null;
+        const sub = pickRandom(fromSelected(LEXICON.subjects, sel));
+        if (!sub) return null;
+        if (Math.random() < 0.5) {
+          const drinks = fromSelected(LEXICON.drinks, sel);
+          if (drinks.length >= 2) {
+            const d1 = pickRandom(drinks);
+            const d2 = pickRandom(drinks.filter((d) => d.zh !== d1.zh));
+            return buildGeneratedQuestion(
+              [{ zh: sub.zh, py: sub.py }, { zh: "喝", py: "hē" }, { zh: d1.zh, py: d1.py }, { zh: "还是", py: "háishi" }, { zh: "喝", py: "hē" }, { zh: d2.zh, py: d2.py }, { zh: "？", py: "" }],
+              `${sub.vi.charAt(0).toUpperCase() + sub.vi.slice(1)} uống ${d1.vi} hay uống ${d2.vi}?`,
+              `Câu hỏi lựa chọn dùng liên từ '还是' nối hai vế (tuyệt đối không thêm '吗').`,
+              [14, sub.l, d1.l, d2.l]
+            );
+          }
+        }
+        const vehicles = [
+          { zh: "车", py: "chē", vi: "xe" },
+          { zh: "自行车", py: "zìxíngchē", vi: "xe đạp" },
+          { zh: "汽车", py: "qìchē", vi: "ô tô" },
+          { zh: "摩托车", py: "mótuōchē", vi: "xe máy" }
+        ];
+        const v = pickRandom(vehicles);
+        return buildGeneratedQuestion(
+          [{ zh: sub.zh, py: sub.py }, { zh: "的", py: "de" }, { zh: v.zh, py: v.py }, { zh: "是", py: "shì" }, { zh: "新的", py: "xīn de" }, { zh: "还是", py: "háishi" }, { zh: "旧的", py: "jiù de" }, { zh: "？", py: "" }],
+          `${v.vi.charAt(0).toUpperCase() + v.vi.slice(1)} của ${sub.vi} là mới hay cũ?`,
+          `Kết cấu chữ '的' ('新的' = cái mới, '旧的' = cái cũ) nối bằng '还是'.`,
+          [14, sub.l]
+        );
+      },
+
+      // 20. Bài 15: Câu chữ 有, 几 vs 多少 & 不都是 (Phủ định bộ phận)
+      (sel) => {
+        if (!sel.has(15)) return null;
+        const r = Math.random();
+        if (r < 0.35) {
+          const orgs = [
+            { zh: "你们公司", py: "nǐmen gōngsī", vi: "công ty của các bạn", staff: { zh: "职员", py: "zhíyuán", vi: "nhân viên" } },
+            { zh: "这家医院", py: "zhè jiā yīyuàn", vi: "bệnh viện này", staff: { zh: "大夫", py: "dàifu", vi: "bác sĩ" } },
+            { zh: "这家商店", py: "zhè jiā shāngdiàn", vi: "cửa hàng này", staff: { zh: "职员", py: "zhíyuán", vi: "nhân viên" } }
+          ];
+          const o = pickRandom(orgs);
+          return buildGeneratedQuestion(
+            [{ zh: o.zh, py: o.py }, { zh: "有", py: "yǒu" }, { zh: "多少", py: "duōshao" }, { zh: o.staff.zh, py: o.staff.py }, { zh: "？", py: "" }],
+            `${o.vi.charAt(0).toUpperCase() + o.vi.slice(1)} có bao nhiêu ${o.staff.vi}?`,
+            `'多少' hỏi số lượng lớn nên có thể lược bỏ lượng từ trước '${o.staff.zh}'.`,
+            [15]
+          );
+        } else if (r < 0.7) {
+          const prof = pickRandom(fromSelected(LEXICON.professions, sel));
+          return buildGeneratedQuestion(
+            [{ zh: "他们", py: "tāmen" }, { zh: "不", py: "bù" }, { zh: "都是", py: "dōu shì" }, { zh: "外国", py: "wàiguó" }, { zh: prof.zh, py: prof.py }],
+            `Họ không phải tất cả đều là ${prof.vi} nước ngoài.`,
+            `Phủ định bộ phận '不都是...' (có người phải, có người không).`,
+            [15, prof.l]
+          );
+        }
+        return buildGeneratedQuestion(
+          [{ zh: "我", py: "wǒ" }, { zh: "只", py: "zhǐ" }, { zh: "有", py: "yǒu" }, { zh: "两", py: "liǎng" }, { zh: "个", py: "ge" }, { zh: "姐姐", py: "jiějie" }, { zh: "，", py: "" }, { zh: "没有", py: "méiyǒu" }, { zh: "妹妹", py: "mèimei" }],
+          `Tôi chỉ có hai chị gái, không có em gái.`,
+          `Phủ định của '有' bắt buộc dùng '没有' (không dùng *不有).`,
+          [15]
+        );
+      }
+    ];
+
+    // =========================================================================
+    // STATE & LOCAL STORAGE
+    // =========================================================================
+    let selectedLessons = new Set([1]);
+    let currentTab = "vocab";
+    let vocabFilter = "all";
+    let maskState = { py: false, vi: false };
+    let hideChipPy = false;
+    let speechRate = 1.0;
+
+    // Active 10-question AI set & history tracker
+    let currentTenQuestions = [];
+    let activeQuestionStates = {};
+    let recentGeneratedKeys = new Set();
+
+    const STORAGE_KEY = "hanngu1_luyentap_v3";
+    let savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"stars":[]}');
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedData));
+    }
+
+    function getSortedSelectedIds() {
+      return Array.from(selectedLessons).sort((a, b) => a - b);
+    }
+
+    // =========================================================================
+    // AUDIO SPEECH (WEB SPEECH API - zh-CN)
+    // =========================================================================
+    function speakChinese(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt của bạn chưa hỗ trợ đọc giọng nói TTS.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/→.*$/g, "").trim();
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "zh-CN";
+      utter.rate = speechRate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    document.getElementById("speedBtn").addEventListener("click", () => {
+      speechRate = speechRate === 1.0 ? 0.7 : 1.0;
+      document.getElementById("speedBtn").textContent = `🔊 Tốc độ: ${speechRate.toFixed(1)}x`;
+    });
+
+    // =========================================================================
+    // MULTI-SELECT LESSON GRID & PRESETS
+    // =========================================================================
+    function renderLessonGrid() {
+      const grid = document.getElementById("lessonGrid");
+      grid.innerHTML = "";
+      LESSONS.forEach((lesson) => {
+        const isSelected = selectedLessons.has(lesson.id);
+        const btn = document.createElement("button");
+        btn.className = `lesson-btn ${isSelected ? "active" : ""}`;
+        btn.innerHTML = `${isSelected ? '<span class="check-icon">✓</span>' : ""}Bài ${lesson.id}`;
+        btn.onclick = () => toggleLesson(lesson.id);
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleLesson(id) {
+      if (selectedLessons.has(id)) {
+        if (selectedLessons.size === 1) return;
+        selectedLessons.delete(id);
+      } else {
+        selectedLessons.add(id);
+      }
+      recentGeneratedKeys.clear();
+      onLessonSelectionChanged();
+    }
+
+    function applyLessonPreset(preset) {
+      if (preset === "all") {
+        selectedLessons = new Set(LESSONS.map((l) => l.id));
+      } else if (preset === "1-8") {
+        selectedLessons = new Set([1, 2, 3, 4, 5, 6, 7, 8]);
+      } else if (preset === "9-15") {
+        selectedLessons = new Set([9, 10, 11, 12, 13, 14, 15]);
+      } else if (preset === "only1") {
+        selectedLessons = new Set([1]);
+      }
+      recentGeneratedKeys.clear();
+      onLessonSelectionChanged();
+    }
+
+    function onLessonSelectionChanged() {
+      clearSearch(false);
+      renderLessonGrid();
+      generateTenQuestions(false);
+      renderIntegratedView();
+    }
+
+    // =========================================================================
+    // RENDER INTEGRATED CONTENT (BANNER + TABS)
+    // =========================================================================
+    function renderIntegratedView() {
+      const ids = getSortedSelectedIds();
+      const activeLessons = ids.map((id) => LESSONS.find((l) => l.id === id)).filter(Boolean);
+
+      if (activeLessons.length === 1) {
+        const l = activeLessons[0];
+        document.getElementById("lessonBadge").textContent = `ĐANG CHỌN 1 BÀI • BÀI ${l.id} (第${toChineseNum(l.id)}课)`;
+        document.getElementById("lessonTitle").textContent = `${l.zhTitle} (${l.pyTitle}) — ${l.viTitle}`;
+        document.getElementById("lessonSub").textContent = `Trọng tâm: ${l.focus}`;
+      } else {
+        const labelList = ids.length === 15 ? "Toàn bộ Bài 1 → Bài 15" : ids.map((id) => `Bài ${id}`).join(", ");
+        document.getElementById("lessonBadge").textContent = `ÔN TẬP TÍCH HỢP ${ids.length} BÀI`;
+        document.getElementById("lessonTitle").textContent = labelList;
+        document.getElementById("lessonSub").textContent = `Tích hợp từ mới, ngữ pháp & AI tự tổ hợp câu mới từ các bài đã chọn.`;
+      }
+
+      const totalVocab = activeLessons.reduce((sum, l) => sum + l.vocab.length, 0);
+      const totalGrammar = activeLessons.reduce((sum, l) => sum + l.grammar.length, 0);
+
+      document.getElementById("statLessons").textContent = ids.length;
+      document.getElementById("statVocab").textContent = totalVocab;
+      document.getElementById("statGrammar").textContent = totalGrammar;
+
+      renderVocab(activeLessons);
+      renderGrammar(activeLessons);
+      renderTenQuestionsUI();
+    }
+
+    function toChineseNum(n) {
+      const map = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四", "十五"];
+      return map[n] || n;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.getElementById("tab-vocab").classList.toggle("hidden", tab !== "vocab");
+      document.getElementById("tab-grammar").classList.toggle("hidden", tab !== "grammar");
+      document.getElementById("tab-ordering").classList.toggle("hidden", tab !== "ordering");
+    }
+
+    document.getElementById("quickAiOrderingBtn").addEventListener("click", () => {
+      clearSearch(true);
+      switchTab("ordering");
+      generateTenQuestions(true);
+    });
+
+    // =========================================================================
+    // TAB 1: INTEGRATED VOCABULARY
+    // =========================================================================
+    function setVocabFilter(type) {
+      vocabFilter = type;
+      document.getElementById("filterAllVocab").classList.toggle("active", type === "all");
+      document.getElementById("filterStarVocab").classList.toggle("active", type === "star");
+      const activeLessons = getSortedSelectedIds().map((id) => LESSONS.find((l) => l.id === id));
+      renderVocab(activeLessons);
+    }
+
+    function toggleMask(type) {
+      maskState[type] = !maskState[type];
+      document.getElementById("maskPyBtn").classList.toggle("active", maskState.py);
+      document.getElementById("maskViBtn").classList.toggle("active", maskState.vi);
+      const activeLessons = getSortedSelectedIds().map((id) => LESSONS.find((l) => l.id === id));
+      renderVocab(activeLessons);
+    }
+
+    function toggleStar(zh) {
+      const idx = savedData.stars.indexOf(zh);
+      if (idx === -1) savedData.stars.push(zh);
+      else savedData.stars.splice(idx, 1);
+      saveProgress();
+      const activeLessons = getSortedSelectedIds().map((id) => LESSONS.find((l) => l.id === id));
+      renderVocab(activeLessons);
+    }
+
+    function renderVocab(activeLessons) {
+      const grid = document.getElementById("vocabGrid");
+      let combined = [];
+      activeLessons.forEach((l) => {
+        l.vocab.forEach((v) => {
+          combined.push({ ...v, lessonId: l.id });
+        });
+      });
+
+      if (vocabFilter === "star") {
+        combined = combined.filter((item) => savedData.stars.includes(item.zh));
+      }
+
+      if (combined.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:32px; color:var(--text-secondary); background:var(--bg-card); border-radius:14px; border:1px solid var(--border-subtle);">Chưa có từ nào được đánh dấu sao trong các bài đang chọn. Bấm nút ☆ trên thẻ từ để lưu từ khó nhé!</div>`;
+        return;
+      }
+
+      grid.innerHTML = combined
+        .map((item) => {
+          const isStarred = savedData.stars.includes(item.zh);
+          const safeZh = item.zh.replace(/'/g, "\\'");
+          return `
+            <div class="vocab-card">
+              <div>
+                <div class="vocab-card-top">
+                  <div>
+                    <div class="hanzi-main">${item.zh}</div>
+                    <div class="pinyin-text ${maskState.py ? "masked" : ""}" onclick="this.classList.remove('masked')">${item.py}</div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                    <span class="pos-tag">Bài ${item.lessonId} • ${item.pos}</span>
+                    <div class="card-actions">
+                      <button class="icon-action" title="Nghe phát âm" onclick="speakChinese('${safeZh}')">🔊</button>
+                      <button class="icon-action ${isStarred ? "starred" : ""}" title="Lưu từ khó" onclick="toggleStar('${safeZh}')">${isStarred ? "★" : "☆"}</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="meaning-text ${maskState.vi ? "masked" : ""}" onclick="this.classList.remove('masked')">${item.vi}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // TAB 2: INTEGRATED GRAMMAR
+    // =========================================================================
+    function renderGrammar(activeLessons) {
+      const container = document.getElementById("grammarList");
+      const showDivider = activeLessons.length > 1;
+      container.innerHTML = activeLessons
+        .map((lesson) => {
+          const header = showDivider
+            ? `<div class="grammar-lesson-divider">📘 Bài ${lesson.id}: ${lesson.zhTitle} — ${lesson.viTitle}</div>`
+            : "";
+          const cards = lesson.grammar
+            .map(
+              (g) => `
+              <div class="grammar-card">
+                <h3>📌 ${g.title}</h3>
+                <div class="grammar-formula">${g.formula}</div>
+                <p class="grammar-desc">${g.desc}</p>
+                <div class="example-box">
+                  ${g.examples
+                    .map(
+                      (ex) => `
+                    <div class="example-item">
+                      <div>
+                        <div class="ex-zh">${ex.zh}</div>
+                        <div class="ex-py">${ex.py}</div>
+                        <div class="ex-vi">${ex.vi}</div>
+                      </div>
+                      <button class="icon-action" title="Nghe câu ví dụ" onclick="speakChinese('${ex.zh.replace(/'/g, "\\'")}')">🔊</button>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `
+            )
+            .join("");
+          return header + cards;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // TAB 3: AI PROCEDURAL 10-QUESTION GENERATOR FOR SELECTED LESSONS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      if (copy.length > 2 && copy.every((w, idx) => w.zh === arr[idx].zh)) {
+        [copy[0], copy[1]] = [copy[1], copy[0]];
+      }
+      return copy;
+    }
+
+    function generateTenQuestions(scrollToTop = false) {
+      const picked = [];
+      const seenInBatch = new Set();
+
+      // Vòng 1: Sinh ngẫu nhiên câu mới hoàn toàn và tránh trùng với lần tạo trước
+      for (let attempt = 0; attempt < 350 && picked.length < 10; attempt++) {
+        const genFn = pickRandom(DYNAMIC_GENERATORS);
+        const generated = genFn(selectedLessons);
+        if (!generated) continue;
+
+        const ansKey = generated.q.answer.join("");
+        if (!seenInBatch.has(ansKey) && !recentGeneratedKeys.has(ansKey)) {
+          seenInBatch.add(ansKey);
+          picked.push(generated);
+        }
+      }
+
+      // Vòng 2: Nếu bộ lọc ít bài đã vét cạn tổ hợp chưa từng xuất hiện, reset lịch sử và tiếp tục sinh mới
+      if (picked.length < 10) {
+        recentGeneratedKeys.clear();
+        for (let attempt = 0; attempt < 350 && picked.length < 10; attempt++) {
+          const genFn = pickRandom(DYNAMIC_GENERATORS);
+          const generated = genFn(selectedLessons);
+          if (!generated) continue;
+
+          const ansKey = generated.q.answer.join("");
+          if (!seenInBatch.has(ansKey)) {
+            seenInBatch.add(ansKey);
+            picked.push(generated);
+          }
+        }
+      }
+
+      // Vòng 3 (Dự phòng): Bổ sung từ ngân hàng câu mẫu nếu vẫn chưa đủ 10
+      if (picked.length < 10) {
+        const ids = getSortedSelectedIds();
+        const fallbackPool = [];
+        ids.forEach((id) => {
+          const l = LESSONS.find((item) => item.id === id);
+          if (l) {
+            l.ordering.forEach((q) => fallbackPool.push({ lessonTag: `Bài ${id}`, q }));
+          }
+        });
+        for (const item of shuffleArray(fallbackPool)) {
+          if (picked.length >= 10) break;
+          const ansKey = item.q.answer.join("");
+          if (!seenInBatch.has(ansKey)) {
+            seenInBatch.add(ansKey);
+            picked.push(item);
+          }
+        }
+      }
+
+      picked.forEach((item) => recentGeneratedKeys.add(item.q.answer.join("")));
+      if (recentGeneratedKeys.size > 120) {
+        recentGeneratedKeys.clear();
+      }
+
+      currentTenQuestions = picked;
+      activeQuestionStates = {};
+
+      picked.forEach((item, idx) => {
+        const stateKey = `AI-${idx}`;
+        activeQuestionStates[stateKey] = {
+          bank: shuffleArray(item.q.words.map((w, i) => ({ ...w, uid: i }))),
+          selected: [],
+          status: null
+        };
+      });
+
+      updateAiScoreBoard();
+      renderTenQuestionsUI();
+
+      if (scrollToTop) {
+        const tabEl = document.getElementById("tab-ordering");
+        if (tabEl) tabEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function updateAiScoreBoard() {
+      const total = currentTenQuestions.length;
+      let correctCount = 0;
+      for (let i = 0; i < total; i++) {
+        if (activeQuestionStates[`AI-${i}`]?.status === "ok") {
+          correctCount++;
+        }
+      }
+      document.getElementById("statOrder").textContent = `${correctCount}/${total}`;
+      document.getElementById("aiScoreText").textContent = `Đúng: ${correctCount} / ${total} câu`;
+
+      const ids = getSortedSelectedIds();
+      const scopeStr =
+        ids.length === 15
+          ? "Toàn bộ Bài 1 – Bài 15"
+          : ids.length <= 5
+          ? ids.map((id) => `Bài ${id}`).join(", ")
+          : `${ids.length} bài đã chọn`;
+      document.getElementById("aiScopeLabel").textContent = `🤖 AI Tự sinh ${total} câu mới ngẫu nhiên (${scopeStr})`;
+    }
+
+    function renderTenQuestionsUI() {
+      const listEl = document.getElementById("lessonQuestionList");
+      listEl.innerHTML = "";
+      currentTenQuestions.forEach((item, idx) => {
+        const stateKey = `AI-${idx}`;
+        listEl.appendChild(buildQuestionCard(stateKey, `Câu ${idx + 1}/${currentTenQuestions.length}`, item.lessonTag, item.q));
+      });
+    }
+
+    function toggleChipPinyin() {
+      hideChipPy = !hideChipPy;
+      document.body.classList.toggle("hide-chip-py", hideChipPy);
+      document.getElementById("toggleLessonPinyinBtn").classList.toggle("active", hideChipPy);
+    }
+
+    function buildQuestionCard(stateKey, label, lessonTag, qData) {
+      const state = activeQuestionStates[stateKey];
+      const isSolved = state.status === "ok";
+
+      const card = document.createElement("div");
+      card.className = `q-card ${isSolved ? "solved" : ""}`;
+      card.id = `card-${stateKey}`;
+
+      const correctSentence = qData.answer.join("");
+
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-num">
+            <span>${label}</span>
+            <span class="q-lesson-tag">${lessonTag}</span>
+            ${isSolved ? '<span style="color:var(--green); font-size:0.85rem;">✅ Chính xác</span>' : ""}
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-sub" onclick="toggleHint('${stateKey}')">💡 Gợi ý nghĩa Việt</button>
+            <button class="btn-sub" onclick="speakChinese('${correctSentence.replace(/'/g, "\\'")}')">🔊 Nghe câu mẫu</button>
+          </div>
+        </div>
+        <div class="q-hint-vi" id="hint-${stateKey}">Nghĩa tiếng Việt: <strong>${qData.vi}</strong></div>
+
+        <div class="answer-slot ${state.status === "ok" ? "correct" : state.status === "err" ? "wrong" : ""}" id="slot-${stateKey}">
+          ${
+            state.selected.length === 0
+              ? '<span class="slot-placeholder">Bấm vào các mảnh từ bên dưới để xếp thành câu...</span>'
+              : state.selected
+                  .map(
+                    (w, idx) => `
+                  <div class="word-chip" onclick="removeWordFromSlot('${stateKey}', ${idx})">
+                    <span class="chip-py">${w.py || "&nbsp;"}</span>
+                    <span class="chip-zh">${w.zh}</span>
+                  </div>
+                `
+                  )
+                  .join("")
+          }
+        </div>
+
+        <div class="word-bank" id="bank-${stateKey}">
+          ${state.bank
+            .map(
+              (w, idx) => `
+              <div class="word-chip" onclick="addWordToSlot('${stateKey}', ${idx})">
+                <span class="chip-py">${w.py || "&nbsp;"}</span>
+                <span class="chip-zh">${w.zh}</span>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+
+        <div class="q-actions">
+          <button class="btn-check" onclick="checkQuestionAnswer('${stateKey}')">Kiểm tra đáp án</button>
+          <button class="btn-sub" onclick="clearQuestionSlot('${stateKey}')">↺ Xóa xếp lại</button>
+        </div>
+
+        <div class="q-feedback ${state.status ? "show " + state.status : ""}" id="fb-${stateKey}">
+          ${
+            state.status === "ok"
+              ? `<strong>🎉 Chính xác!</strong> ${correctSentence} — <em>${qData.vi}</em><br><span style="font-size:0.86rem; opacity:0.9;">📌 Giải thích: ${qData.explain}</span>`
+              : state.status === "err"
+              ? `<strong>❌ Chưa đúng trật tự rồi!</strong> Thử kiểm tra lại vị trí chủ ngữ, trạng ngữ hoặc trợ từ cuối câu nhé.<br><span style="font-size:0.86rem;">💡 Gợi ý: ${qData.explain}</span>`
+              : ""
+          }
+        </div>
+      `;
+
+      card._qData = qData;
+      card._label = label;
+      card._lessonTag = lessonTag;
+      return card;
+    }
+
+    function rerenderSingleCard(stateKey) {
+      const oldCard = document.getElementById(`card-${stateKey}`);
+      if (!oldCard) return;
+      const newCard = buildQuestionCard(stateKey, oldCard._label, oldCard._lessonTag, oldCard._qData);
+      oldCard.replaceWith(newCard);
+    }
+
+    function addWordToSlot(stateKey, bankIdx) {
+      const state = activeQuestionStates[stateKey];
+      const [word] = state.bank.splice(bankIdx, 1);
+      state.selected.push(word);
+      state.status = null;
+      rerenderSingleCard(stateKey);
+      updateAiScoreBoard();
+    }
+
+    function removeWordFromSlot(stateKey, slotIdx) {
+      const state = activeQuestionStates[stateKey];
+      const [word] = state.selected.splice(slotIdx, 1);
+      state.bank.push(word);
+      state.status = null;
+      rerenderSingleCard(stateKey);
+      updateAiScoreBoard();
+    }
+
+    function clearQuestionSlot(stateKey) {
+      const oldCard = document.getElementById(`card-${stateKey}`);
+      const qData = oldCard._qData;
+      activeQuestionStates[stateKey] = {
+        bank: shuffleArray(qData.words.map((w, i) => ({ ...w, uid: i }))),
+        selected: [],
+        status: null
+      };
+      rerenderSingleCard(stateKey);
+      updateAiScoreBoard();
+    }
+
+    function toggleHint(stateKey) {
+      const el = document.getElementById(`hint-${stateKey}`);
+      if (el) el.classList.toggle("show");
+    }
+
+    function checkQuestionAnswer(stateKey) {
+      const oldCard = document.getElementById(`card-${stateKey}`);
+      const qData = oldCard._qData;
+      const state = activeQuestionStates[stateKey];
+
+      if (state.selected.length === 0) return;
+
+      const userAns = state.selected.map((w) => w.zh).join("");
+      const targetAns = qData.answer.join("");
+
+      if (userAns === targetAns) {
+        state.status = "ok";
+        speakChinese(targetAns);
+      } else {
+        state.status = "err";
+      }
+      rerenderSingleCard(stateKey);
+      updateAiScoreBoard();
+    }
+
+    // =========================================================================
+    // GLOBAL SEARCH ACROSS LESSONS 1 - 15
+    // =========================================================================
+    function removeDiacritics(str) {
+      return str
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase();
+    }
+
+    document.getElementById("globalSearch").addEventListener("input", (e) => {
+      const q = e.target.value.trim();
+      if (!q) {
+        clearSearch(true);
+        return;
+      }
+
+      document.getElementById("lessonMainContent").classList.add("hidden");
+      document.getElementById("searchSection").classList.remove("hidden");
+
+      const normQ = removeDiacritics(q);
+      const matches = [];
+      LESSONS.forEach((l) => {
+        l.vocab.forEach((v) => {
+          if (
+            v.zh.includes(q) ||
+            removeDiacritics(v.py).includes(normQ) ||
+            removeDiacritics(v.vi).includes(normQ)
+          ) {
+            matches.push({ ...v, lessonId: l.id });
+          }
+        });
+      });
+
+      document.getElementById("searchTitle").textContent = `Tìm thấy ${matches.length} từ khớp với "${q}"`;
+      const grid = document.getElementById("searchResultsGrid");
+      if (matches.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:30px; color:var(--text-secondary); background:var(--bg-card); border-radius:14px;">Không tìm thấy từ vựng nào phù hợp trong Bài 1 – Bài 15.</div>`;
+        return;
+      }
+
+      grid.innerHTML = matches
+        .map(
+          (item) => `
+          <div class="vocab-card">
+            <div>
+              <div class="vocab-card-top">
+                <div>
+                  <div class="hanzi-main">${item.zh}</div>
+                  <div class="pinyin-text">${item.py}</div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                  <span class="pos-tag">Bài ${item.lessonId} • ${item.pos}</span>
+                  <button class="icon-action" title="Nghe phát âm" onclick="speakChinese('${item.zh.replace(/'/g, "\\'")}')">🔊</button>
+                </div>
+              </div>
+            </div>
+            <div class="meaning-text">${item.vi}</div>
+          </div>
+        `
+        )
+        .join("");
+    });
+
+    function clearSearch(restoreLesson = true) {
+      document.getElementById("globalSearch").value = "";
+      document.getElementById("searchSection").classList.add("hidden");
+      if (restoreLesson) {
+        document.getElementById("lessonMainContent").classList.remove("hidden");
+      }
+    }
+
+    // Initialize
+    renderLessonGrid();
+    generateTenQuestions(false);
+    renderIntegratedView();
+  </script>
+</body>
+</html>
