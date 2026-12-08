@@ -66,7 +66,7 @@
     .stats-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -122,10 +122,10 @@
       color: #fff;
     }
 
-    .btn-success {
-      background: var(--success);
-      border-color: var(--success);
-      color: #06281e;
+    .btn-warning {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--warning);
+      color: #fde68a;
     }
 
     .btn-sm {
@@ -263,11 +263,13 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .audio-btn:hover {
       background: var(--sky);
       color: #0f172a;
+      transform: scale(1.06);
     }
 
     .meaning-text {
@@ -480,6 +482,7 @@
       border-radius: 10px;
       padding: 4px;
       border: 2px solid var(--warning);
+      cursor: pointer;
     }
 
     .action-footer {
@@ -501,8 +504,11 @@
 
     @media (max-width: 520px) {
       .paper-box {
-        width: 165px;
-        height: 165px;
+        width: 162px;
+        height: 162px;
+      }
+      .candidates-bar {
+        max-width: 162px;
       }
       .solved-char {
         font-size: 4.8rem;
@@ -525,7 +531,7 @@
 
       <div class="stats-group">
         <button class="btn btn-sm" id="btn-shuffle" onclick="toggleShuffle()">🔀 Trộn ngẫu nhiên: Bật</button>
-        <button class="btn btn-sm" id="btn-review-missed" onclick="practiceMissedWords()" style="display:none;">
+        <button class="btn btn-sm btn-warning" id="btn-review-missed" onclick="practiceMissedWords()" style="display:none;">
           📌 Ôn từ chưa thuộc (<span id="missed-count">0</span>)
         </button>
         <button class="btn btn-sm btn-primary" onclick="toggleLessonPanel()">📚 Chọn bài (1–15)</button>
@@ -535,12 +541,12 @@
     <!-- Lesson Selector (Bài 1 - Bài 15) -->
     <div class="lesson-panel" id="lesson-panel">
       <div class="lesson-header">
-        <h3>Chọn các bài muốn ôn tập (Giáo trình Hán ngữ 1 - Thượng)</h3>
+        <h3>Chọn các bài muốn ôn tập (Giáo trình Hán ngữ 1 - Quyển Thượng)</h3>
         <div class="quick-filters">
           <button class="btn btn-sm" onclick="selectPreset('all')">Tất cả (1–15)</button>
           <button class="btn btn-sm" onclick="selectPreset('1-8')">Bài 1–8</button>
           <button class="btn btn-sm" onclick="selectPreset('9-15')">Bài 9–15</button>
-          <button class="btn btn-sm" onclick="selectPreset('clear')">Bỏ chọn</button>
+          <button class="btn btn-sm" onclick="selectPreset('clear')">Chỉ Bài 1</button>
         </div>
       </div>
       <div class="lesson-grid" id="lesson-grid"></div>
@@ -781,7 +787,8 @@
       { l: 7, h: "些", p: "xiē", m: "một vài, một số" },
       { l: 7, h: "饺子", p: "jiǎozi", m: "sủi cảo, bánh chẻo" },
       { l: 7, h: "包子", p: "bāozi", m: "bánh bao" },
-      { l: 7, h: "面条儿", p: "miàntiáor", m: "mì sợi" },
+      { l: 7, h: "面条", p: "miàntiáor", m: "mì sợi" },
+      { l: 7, h: "玛丽", p: "Mǎlì", m: "Mary" },
 
       // BÀI 8
       { l: 8, h: "买", p: "mǎi", m: "mua" },
@@ -794,7 +801,8 @@
       { l: 8, h: "多少", p: "duōshao", m: "bao nhiêu" },
       { l: 8, h: "多", p: "duō", m: "nhiều" },
       { l: 8, h: "少", p: "shǎo", m: "ít" },
-      { l: 8, h: "块", p: "kuài", m: "đồng, tệ (đơn vị tiền khẩu ngữ)" },
+      { l: 8, h: "块", p: "kuài", m: "đồng, tệ (khẩu ngữ)" },
+      { l: 8, h: "元", p: "yuán", m: "đồng, tệ (văn viết)" },
       { l: 8, h: "角", p: "jiǎo", m: "hào (1/10 đồng - văn viết)" },
       { l: 8, h: "毛", p: "máo", m: "hào (1/10 đồng - khẩu ngữ)" },
       { l: 8, h: "分", p: "fēn", m: "xu (1/100 đồng)" },
@@ -951,6 +959,7 @@
       { l: 14, h: "辆", p: "liàng", m: "chiếc (lượng từ xe)" },
       { l: 14, h: "蓝", p: "lán", m: "màu xanh lam, xanh dương" },
       { l: 14, h: "来", p: "lái", m: "đến, tới" },
+      { l: 14, h: "关", p: "Guān", m: "họ Quan" },
 
       // BÀI 15
       { l: 15, h: "全", p: "quán", m: "toàn, cả, toàn bộ" },
@@ -969,30 +978,70 @@
       { l: 15, h: "大概", p: "dàgài", m: "khoảng, đại khái" },
       { l: 15, h: "多", p: "duō", m: "hơn, lẻ (sau số từ)" },
       { l: 15, h: "外国", p: "wàiguó", m: "nước ngoài" },
-      { l: 15, h: "孩子", p: "háizi", m: "con, đứa trẻ" }
+      { l: 15, h: "孩子", p: "háizi", m: "con, đứa trẻ" },
+      { l: 15, h: "还有", p: "háiyǒu", m: "còn có" }
     ];
 
     // =========================================================================
-    // CẤU HÌNH THỜI GIAN CHỜ NHẬN DIỆN (1.5 GIÂY SAU KHI NGỪNG NÉT)
+    // CẤU HÌNH & TRẠNG THÁI ỨNG DỤNG
     // =========================================================================
     const RECOGNIZE_DELAY_MS = 1500;
     const SINGLE_STROKE_CHARS = new Set(["一", "乙"]);
+    const STORAGE_KEY = "hanzi_practice_prefs_v1";
 
-    let selectedLessons = new Set([1, 2, 3, 4, 5, 6, 7, 8]);
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lessons: Array.from(selectedLessons),
+          isShuffle,
+          inkColor,
+          brushSize,
+          gridStyle
+        }));
+      } catch (e) {}
+    }
+
+    const savedPrefs = loadPrefs();
+    let selectedLessons = new Set(savedPrefs?.lessons?.length ? savedPrefs.lessons : [1, 2, 3, 4, 5, 6, 7, 8]);
     let wordQueue = [];
     let currentIndex = 0;
-    let isShuffle = true;
+    let isShuffle = savedPrefs?.isShuffle ?? true;
     let correctCount = 0;
     let streakCount = 0;
     let missedWords = [];
 
-    let inkColor = "#111827";
-    let brushSize = 6;
-    let gridStyle = "tian";
+    let inkColor = savedPrefs?.inkColor || "#111827";
+    let brushSize = savedPrefs?.brushSize || 6;
+    let gridStyle = savedPrefs?.gridStyle || "tian";
 
     let charSlots = [];
     let activeSlotIndex = 0;
     let wordCompleted = false;
+    let usedHintForCurrentWord = false;
+
+    function applySavedToolbarUI() {
+      document.getElementById("btn-shuffle").textContent = `🔀 Trộn ngẫu nhiên: ${isShuffle ? "Bật" : "Tắt"}`;
+
+      document.querySelectorAll(".ink-swatch").forEach(b => {
+        b.classList.toggle("active", b.dataset.color === inkColor);
+      });
+      document.querySelectorAll(".size-btn").forEach(b => {
+        b.classList.toggle("active", parseFloat(b.dataset.size) === brushSize);
+      });
+      document.querySelectorAll(".grid-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.grid === gridStyle);
+      });
+    }
 
     function playSuccessChime() {
       try {
@@ -1034,6 +1083,7 @@
       } else {
         selectedLessons.add(lessonNum);
       }
+      savePrefs();
       renderLessonGrid();
       buildQueue();
     }
@@ -1049,6 +1099,7 @@
       } else if (type === "clear") {
         selectedLessons.add(1);
       }
+      savePrefs();
       renderLessonGrid();
       buildQueue();
     }
@@ -1061,7 +1112,15 @@
     function toggleShuffle() {
       isShuffle = !isShuffle;
       document.getElementById("btn-shuffle").textContent = `🔀 Trộn ngẫu nhiên: ${isShuffle ? "Bật" : "Tắt"}`;
+      savePrefs();
       buildQueue();
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
     }
 
     function buildQueue(customList = null) {
@@ -1070,10 +1129,7 @@
 
       wordQueue = [...list];
       if (isShuffle) {
-        for (let i = wordQueue.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [wordQueue[i], wordQueue[j]] = [wordQueue[j], wordQueue[i]];
-        }
+        shuffleArray(wordQueue);
       }
       currentIndex = 0;
       loadCurrentWord();
@@ -1098,15 +1154,16 @@
       }
     }
 
-    function loadCurrentWord() {
+    function loadCurrentWord(bannerMsg = "") {
       charSlots.forEach(s => {
         if (s.recognizeTimer) clearTimeout(s.recognizeTimer);
       });
 
       wordCompleted = false;
+      usedHintForCurrentWord = false;
       activeSlotIndex = 0;
       document.getElementById("practice-card").classList.remove("correct-flash");
-      document.getElementById("feedback-banner").textContent = "";
+      document.getElementById("feedback-banner").innerHTML = bannerMsg;
       document.getElementById("hint-drawer").classList.remove("open");
 
       const item = wordQueue[currentIndex];
@@ -1360,7 +1417,9 @@
             : slot.strokes.length >= 2;
 
           const topMatches = candidates.slice(0, 4);
-          if (enoughStrokes && topMatches.includes(slot.targetChar)) {
+          const isExactTop1 = candidates[0] === slot.targetChar;
+
+          if (isExactTop1 || (enoughStrokes && topMatches.includes(slot.targetChar))) {
             markSlotSolved(slot);
           } else {
             slot.statusEl.classList.remove("waiting");
@@ -1377,10 +1436,14 @@
     }
 
     function renderCandidates(slot, candidates) {
-      const top5 = candidates.slice(0, 5);
-      slot.candidatesBar.innerHTML = top5.map(ch => `
-        <button class="cand-chip hanzi" onclick="pickCandidate(${slot.index}, '${ch}')">${ch}</button>
-      `).join("");
+      slot.candidatesBar.innerHTML = "";
+      candidates.slice(0, 5).forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "cand-chip hanzi";
+        btn.textContent = ch;
+        btn.onclick = () => pickCandidate(slot.index, ch);
+        slot.candidatesBar.appendChild(btn);
+      });
     }
 
     function pickCandidate(slotIdx, pickedChar) {
@@ -1418,14 +1481,14 @@
     function onWordCompleted() {
       wordCompleted = true;
       const item = wordQueue[currentIndex];
-      const usedHint = document.getElementById("hint-drawer").classList.contains("open");
 
       playSuccessChime();
       speakCurrentWord();
 
-      if (!usedHint) {
+      if (!usedHintForCurrentWord) {
         correctCount++;
         streakCount++;
+        removeMissedWord(item);
       } else {
         streakCount = 0;
         addMissedWord(item);
@@ -1443,16 +1506,15 @@
 
     function nextWord() {
       currentIndex++;
+      let loopNotice = "";
       if (currentIndex >= wordQueue.length) {
         currentIndex = 0;
         if (isShuffle) {
-          for (let i = wordQueue.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [wordQueue[i], wordQueue[j]] = [wordQueue[j], wordQueue[i]];
-          }
+          shuffleArray(wordQueue);
         }
+        loopNotice = `<span style="color: var(--sky);">🔄 Đã hoàn thành 1 vòng! Bắt đầu lượt ôn tập mới.</span>`;
       }
-      loadCurrentWord();
+      loadCurrentWord(loopNotice);
     }
 
     function skipWord() {
@@ -1469,16 +1531,22 @@
       }
     }
 
+    function removeMissedWord(item) {
+      missedWords = missedWords.filter(w => !(w.h === item.h && w.l === item.l));
+    }
+
     function setInkColor(btn) {
       document.querySelectorAll(".ink-swatch").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       inkColor = btn.dataset.color;
+      savePrefs();
     }
 
     function setBrushSize(btn) {
       document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       brushSize = parseFloat(btn.dataset.size);
+      savePrefs();
     }
 
     function setGridStyle(btn) {
@@ -1486,6 +1554,7 @@
       btn.classList.add("active");
       gridStyle = btn.dataset.grid;
       charSlots.forEach(s => renderGridSvg(s.gridSvg));
+      savePrefs();
     }
 
     function undoActiveBox() {
@@ -1536,6 +1605,8 @@
       const isOpen = drawer.classList.toggle("open");
       if (!isOpen) return;
 
+      usedHintForCurrentWord = true;
+
       const item = wordQueue[currentIndex];
       document.getElementById("hint-hanzi-text").textContent = item.h;
       const writersBox = document.getElementById("hint-writers");
@@ -1580,6 +1651,7 @@
       } catch (e) {}
     }
 
+    applySavedToolbarUI();
     renderLessonGrid();
     buildQueue();
   </script>
