@@ -37,11 +37,8 @@
       padding-bottom: 60px;
     }
 
-    .hanzi {
-      font-family: 'Noto Sans SC', 'Be Vietnam Pro', sans-serif;
-    }
+    .hanzi { font-family: 'Noto Sans SC', 'Be Vietnam Pro', sans-serif; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -62,11 +59,7 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-badge {
       width: 42px;
@@ -82,16 +75,8 @@
       font-weight: 700;
     }
 
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .brand p {
-      font-size: 0.78rem;
-      color: var(--text-sub);
-    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
+    .brand p { font-size: 0.78rem; color: var(--text-sub); }
 
     .back-btn {
       text-decoration: none;
@@ -104,20 +89,10 @@
       font-weight: 600;
       transition: all 0.2s;
     }
+    .back-btn:hover { color: var(--accent); border-color: var(--accent); }
 
-    .back-btn:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
+    .container { max-width: 1140px; margin: 24px auto 0; padding: 0 18px; }
 
-    /* Main Container */
-    .container {
-      max-width: 1140px;
-      margin: 24px auto 0;
-      padding: 0 18px;
-    }
-
-    /* Audio Engine Bar */
     .audio-bar {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -131,12 +106,7 @@
       gap: 14px;
     }
 
-    .voice-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.85rem;
-    }
+    .voice-status { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
 
     .dot-live {
       width: 10px;
@@ -147,17 +117,8 @@
       flex-shrink: 0;
     }
 
-    .audio-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    select, button {
-      font-family: inherit;
-      cursor: pointer;
-    }
+    .audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    select, button { font-family: inherit; cursor: pointer; }
 
     .control-select {
       background: var(--bg-input);
@@ -168,10 +129,7 @@
       font-size: 0.84rem;
       outline: none;
     }
-
-    .control-select:focus {
-      border-color: var(--accent);
-    }
+    .control-select:focus { border-color: var(--accent); }
 
     .speed-group {
       display: flex;
@@ -190,13 +148,8 @@
       font-weight: 600;
       transition: 0.15s;
     }
+    .speed-btn.active { background: var(--accent); color: #052e16; }
 
-    .speed-btn.active {
-      background: var(--accent);
-      color: #052e16;
-    }
-
-    /* Lesson Multi-Selector */
     .lesson-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -232,11 +185,7 @@
       font-weight: 700;
     }
 
-    .quick-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .quick-presets { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .preset-btn {
       background: var(--bg-input);
@@ -248,11 +197,7 @@
       font-weight: 600;
       transition: all 0.2s;
     }
-
-    .preset-btn:hover {
-      border-color: var(--accent);
-      color: var(--text-main);
-    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--text-main); }
 
     .lesson-grid {
       display: grid;
@@ -272,12 +217,7 @@
       gap: 9px;
       transition: all 0.18s;
     }
-
-    .lesson-chip:hover {
-      border-color: #334155;
-      background: #141c2e;
-    }
-
+    .lesson-chip:hover { border-color: #334155; background: #141c2e; }
     .lesson-chip.active {
       background: rgba(16, 185, 129, 0.11);
       border-color: var(--accent);
@@ -293,11 +233,7 @@
       color: var(--text-sub);
       flex-shrink: 0;
     }
-
-    .lesson-chip.active .chip-num {
-      background: var(--accent);
-      color: #052e16;
-    }
+    .lesson-chip.active .chip-num { background: var(--accent); color: #052e16; }
 
     .chip-title {
       font-size: 0.82rem;
@@ -320,17 +256,13 @@
       gap: 8px;
     }
 
-    /* Mode Tabs (5 Tabs) */
     .tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 10px;
       margin-bottom: 22px;
     }
-
-    @media (max-width: 920px) {
-      .tabs { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 920px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
 
     .tab-btn {
       background: var(--bg-card);
@@ -347,12 +279,7 @@
       text-align: center;
       transition: all 0.2s;
     }
-
-    .tab-btn:hover {
-      background: var(--bg-card-hover);
-      color: var(--text-main);
-    }
-
+    .tab-btn:hover { background: var(--bg-card-hover); color: var(--text-main); }
     .tab-btn.active {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.05));
       border-color: var(--accent);
@@ -360,11 +287,9 @@
       box-shadow: 0 4px 20px rgba(16, 185, 129, 0.12);
     }
 
-    /* Section Panels */
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Dialogue Controls */
     .dialogue-toolbar {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -378,11 +303,7 @@
       gap: 12px;
     }
 
-    .toggle-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .toggle-pill {
       background: var(--bg-input);
@@ -393,7 +314,6 @@
       font-size: 0.8rem;
       font-weight: 600;
     }
-
     .toggle-pill.on {
       border-color: var(--sky);
       color: var(--sky);
@@ -419,11 +339,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .dialogue-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
+    .dialogue-title { font-size: 1rem; font-weight: 700; color: var(--text-main); }
 
     .dialogue-badge {
       font-size: 0.75rem;
@@ -435,11 +351,7 @@
       margin-right: 8px;
     }
 
-    .action-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .action-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .btn-primary {
       background: var(--accent);
@@ -454,7 +366,6 @@
       gap: 6px;
       transition: 0.18s;
     }
-
     .btn-primary:hover { filter: brightness(1.08); }
 
     .btn-secondary {
@@ -470,11 +381,7 @@
       gap: 6px;
       transition: 0.18s;
     }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
     .btn-danger {
       background: rgba(244, 63, 94, 0.15);
@@ -499,16 +406,8 @@
       transition: 0.15s;
       cursor: pointer;
     }
-
-    .line-item:hover {
-      background: rgba(255, 255, 255, 0.03);
-      border-color: #243044;
-    }
-
-    .line-item.speaking {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: var(--accent);
-    }
+    .line-item:hover { background: rgba(255, 255, 255, 0.03); border-color: #243044; }
+    .line-item.speaking { background: rgba(16, 185, 129, 0.12); border-color: var(--accent); }
 
     .speaker-tag {
       min-width: 58px;
@@ -521,37 +420,16 @@
       color: var(--sky);
       margin-top: 3px;
     }
-
     .speaker-tag.female { color: #f472b6; }
 
     .line-content { flex: 1; }
-    .line-hanzi {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--text-main);
-      letter-spacing: 0.5px;
-    }
-    .line-pinyin {
-      font-size: 0.9rem;
-      color: var(--sky);
-      margin-top: 2px;
-    }
-    .line-vi {
-      font-size: 0.84rem;
-      color: var(--text-sub);
-      margin-top: 2px;
-    }
+    .line-hanzi { font-size: 1.25rem; font-weight: 600; color: var(--text-main); letter-spacing: 0.5px; }
+    .line-pinyin { font-size: 0.9rem; color: var(--sky); margin-top: 2px; }
+    .line-vi { font-size: 0.84rem; color: var(--text-sub); margin-top: 2px; }
 
-    .blur-text {
-      filter: blur(6px);
-      user-select: none;
-      transition: filter 0.2s;
-    }
-    .line-item:hover .blur-text {
-      filter: blur(0);
-    }
+    .blur-text { filter: blur(6px); user-select: none; transition: filter 0.2s; }
+    .line-item:hover .blur-text { filter: blur(0); }
 
-    /* Quiz Card (Phonetics, Reflex, Voice Q&A, Speaking) */
     .quiz-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -572,12 +450,7 @@
       color: var(--text-sub);
     }
 
-    .category-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
+    .category-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 
     .cat-pill {
       background: var(--bg-input);
@@ -588,7 +461,6 @@
       font-size: 0.8rem;
       font-weight: 600;
     }
-
     .cat-pill.active {
       background: var(--accent-glow);
       border-color: var(--accent);
@@ -618,25 +490,13 @@
       box-shadow: 0 0 28px rgba(16, 185, 129, 0.35);
       transition: transform 0.15s;
     }
-
     .big-play-btn:hover { transform: scale(1.06); }
     .big-play-btn:active { transform: scale(0.96); }
 
-    .stage-hint {
-      margin-top: 12px;
-      font-size: 0.86rem;
-      color: var(--text-sub);
-    }
+    .stage-hint { margin-top: 12px; font-size: 0.86rem; color: var(--text-sub); }
 
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 600px) {
-      .options-grid { grid-template-columns: 1fr; }
-    }
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
 
     .opt-btn {
       background: var(--bg-input);
@@ -650,31 +510,12 @@
       flex-direction: column;
       gap: 3px;
     }
+    .opt-btn:hover:not(:disabled) { border-color: var(--sky); background: #141d30; }
+    .opt-btn.correct { background: rgba(16, 185, 129, 0.16); border-color: var(--accent); }
+    .opt-btn.wrong { background: rgba(244, 63, 94, 0.15); border-color: var(--rose); }
 
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--sky);
-      background: #141d30;
-    }
-
-    .opt-btn.correct {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: var(--accent);
-    }
-
-    .opt-btn.wrong {
-      background: rgba(244, 63, 94, 0.15);
-      border-color: var(--rose);
-    }
-
-    .opt-main {
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .opt-sub {
-      font-size: 0.82rem;
-      color: var(--text-sub);
-    }
+    .opt-main { font-size: 1.08rem; font-weight: 700; }
+    .opt-sub { font-size: 0.82rem; color: var(--text-sub); }
 
     .feedback-box {
       margin-top: 18px;
@@ -686,30 +527,11 @@
       display: none;
       text-align: left;
     }
+    .feedback-box.wrong-fb { border-left-color: var(--rose); }
 
-    .feedback-box.wrong-fb {
-      border-left-color: var(--rose);
-    }
-
-    /* Speaking & Voice Q&A Controls */
-    .speak-target {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .speak-pinyin {
-      font-size: 1.05rem;
-      color: var(--sky);
-      margin-bottom: 4px;
-    }
-
-    .speak-vi {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-      margin-bottom: 18px;
-    }
+    .speak-target { font-size: 1.75rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .speak-pinyin { font-size: 1.05rem; color: var(--sky); margin-bottom: 4px; }
+    .speak-vi { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 18px; }
 
     .mic-btn {
       background: var(--rose);
@@ -725,11 +547,6 @@
       box-shadow: 0 0 22px rgba(244, 63, 94, 0.35);
     }
 
-    .mic-btn.recording {
-      animation: pulse 1.2s infinite;
-      background: #e11d48;
-    }
-
     .finish-speak-btn {
       background: var(--accent);
       color: #052e16;
@@ -742,12 +559,6 @@
       align-items: center;
       gap: 8px;
       box-shadow: 0 0 22px rgba(16, 185, 129, 0.4);
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
-      70% { box-shadow: 0 0 0 16px rgba(244, 63, 94, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
     }
 
     .live-transcript-box {
@@ -804,7 +615,6 @@
 </header>
 
 <div class="container">
-  <!-- Audio Engine Bar -->
   <div class="audio-bar">
     <div class="voice-status">
       <span class="dot-live"></span>
@@ -832,7 +642,6 @@
     </div>
   </div>
 
-  <!-- Lesson Multi-Select Panel -->
   <div class="lesson-panel">
     <div class="lesson-header">
       <h2>
@@ -854,7 +663,6 @@
     </div>
   </div>
 
-  <!-- Mode Tabs (5 Tabs) -->
   <div class="tabs">
     <button class="tab-btn active" data-tab="dialogue">🎧 Nghe Hội Thoại</button>
     <button class="tab-btn" data-tab="phonetics">🎯 Thanh Mẫu & Điệu</button>
@@ -907,7 +715,7 @@
     </div>
   </div>
 
-  <!-- TAB 3: LISTENING REFLEX (MULTIPLE CHOICE) -->
+  <!-- TAB 3: LISTENING REFLEX -->
   <div class="panel" id="panel-reflex">
     <div class="quiz-box">
       <div class="quiz-meta">
@@ -929,7 +737,7 @@
     </div>
   </div>
 
-  <!-- TAB 4: VOICE Q&A (NGHE XONG TRẢ LỜI ĐÁP ÁN BẰNG GIỌNG NÓI) -->
+  <!-- TAB 4: VOICE Q&A -->
   <div class="panel" id="panel-voiceqa">
     <div class="quiz-box" style="text-align:center;">
       <div class="quiz-meta">
@@ -977,7 +785,7 @@
     </div>
   </div>
 
-  <!-- TAB 5: PRONUNCIATION / SPEAKING (NÓI XONG MỚI CHẤM) -->
+  <!-- TAB 5: SPEAKING -->
   <div class="panel" id="panel-speaking">
     <div class="quiz-box" style="text-align:center;">
       <div class="quiz-meta">
@@ -1012,221 +820,318 @@
 </div>
 
 <script>
-// ============================================================================
-// 🔻🔻🔻 [VỊ TRÍ DÁN CODE CÂU HỎI VÀO ĐÂY] 🔻🔻🔻
-// Dán toàn bộ các câu hỏi từ Bài 1 -> Bài 15 của mày vào bên trong mảng
-// QUESTION_BANK bên dưới (chỉ dán phần nội dung giữa dấu [ và ]).
-// Cả 5 mode phía dưới sẽ TỰ ĐỘNG đọc và chuyển đổi từ mảng này!
-// ============================================================================
 const QUESTION_BANK = [
- const hanyu1Questions = [
   // ==================== BÀI 1: 你好 (XIN CHÀO) ====================
   {
     id: 1,
     lesson: 1,
-    type: "Biến điệu & Ngữ âm",
-    question: "Khi hai âm tiết thanh 3 đi liền nhau như trong câu “你好” (nǐ hǎo), cách đọc biến điệu đúng là gì?",
-    pinyin: "nǐ hǎo",
-    options: ["nǐ háo", "ní hǎo", "nì hǎo", "nī hǎo"],
-    answer: 1,
+    cat: "tones",
+    qHanzi: "你好！",
+    qPinyin: "Nǐ hǎo!",
+    qVi: "Xin chào!",
+    keywords: ["你好", "您好"],
+    samples: [
+      { hanzi: "你好！", pinyin: "Nǐ hǎo!", vi: "Xin chào!" },
+      { hanzi: "您好！", pinyin: "Nín hǎo!", vi: "Chào ngài / chào bạn!" }
+    ],
+    options: ["你好！(nǐ hǎo → ní hǎo)", "很好！(hěn hǎo)", "白马 (bái mǎ)", "不太好 (bú tài hǎo)"],
+    answer: 0,
     explanation: "Quy tắc biến điệu thanh 3: Khi hai thanh 3 liền nhau, thanh 3 thứ nhất đọc thành thanh 2 (nǐ hǎo → ní hǎo)."
   },
   {
     id: 2,
     lesson: 1,
-    type: "Đọc hiểu từ cụm",
-    question: "Cụm từ “白马” (bái mǎ) có nghĩa tiếng Việt là gì?",
-    pinyin: "bái mǎ",
-    options: ["Con ngựa trắng", "Con ngựa to", "Không tốt lắm", "Con ngựa đen"],
+    cat: "initials",
+    qHanzi: "白马大吗？",
+    qPinyin: "Bái mǎ dà ma?",
+    qVi: "Con ngựa trắng có to không?",
+    keywords: ["白马", "很大", "不大"],
+    samples: [
+      { hanzi: "白马很大。", pinyin: "Bái mǎ hěn dà.", vi: "Con ngựa trắng rất to." },
+      { hanzi: "不大。", pinyin: "Bú dà.", vi: "Không to." }
+    ],
+    options: ["白马很大。(Con ngựa trắng rất to)", "黑马不大。(Con ngựa đen không to)", "你好吗？(Bạn khỏe không?)", "不太好。(Không tốt lắm)"],
     answer: 0,
     explanation: "白 (bái): trắng; 马 (mǎ): con ngựa → 白马: con ngựa trắng."
   },
   {
     id: 3,
     lesson: 1,
-    type: "Đọc hiểu từ cụm",
-    question: "Cụm từ “不太好” (bú tài hǎo) dùng để diễn đạt ý gì?",
-    pinyin: "bú tài hǎo",
-    options: ["Rất tốt", "Không to lắm", "Không tốt lắm", "Xin chào"],
-    answer: 2,
-    explanation: "不 (bù): không; 太 (tài): quá/lắm; 好 (hǎo): tốt → 不太好: không tốt lắm."
+    cat: "tones",
+    qHanzi: "你好吗？",
+    qPinyin: "Nǐ hǎo ma?",
+    qVi: "Bạn khỏe không?",
+    keywords: ["很好", "不太好", "好"],
+    samples: [
+      { hanzi: "我很好！", pinyin: "Wǒ hěn hǎo!", vi: "Tôi rất khỏe!" },
+      { hanzi: "不太好。", pinyin: "Bú tài hǎo.", vi: "Không tốt lắm." }
+    ],
+    options: ["不太好 (Không tốt lắm)", "很好 (Rất tốt)", "不大 (Không to)", "白马 (Con ngựa trắng)"],
+    answer: 0,
+    explanation: "不 (bù): không; 太 (tài): quá/lắm; 好 (hǎo): tốt → 不太好 (bú tài hǎo): không tốt lắm."
   },
   {
     id: 4,
     lesson: 1,
-    type: "Quy tắc viết Pinyin",
-    question: "Khi nguyên âm “i” mang dấu thanh điệu (ví dụ trong chữ 你 - nǐ), quy tắc viết phiên âm nào sau đây đúng?",
-    pinyin: "nǐ",
-    options: ["Giữ nguyên dấu chấm trên chữ i", "Đổi i thành y", "Viết hoa chữ I", "Bỏ dấu chấm trên đầu chữ i"],
-    answer: 3,
-    explanation: "Khi nguyên âm i mang dấu thanh điệu thì phải bỏ dấu chấm ở trên i đi (ví dụ: nǐ, bǐ)."
+    cat: "neutral_er",
+    qHanzi: "你爸爸好吗？",
+    qPinyin: "Nǐ bàba hǎo ma?",
+    qVi: "Bố bạn khỏe không?",
+    keywords: ["很好", "爸爸"],
+    samples: [
+      { hanzi: "我爸爸很好。", pinyin: "Wǒ bàba hěn hǎo.", vi: "Bố tôi rất khỏe." }
+    ],
+    options: ["我爸爸很好。(Bố tôi rất khỏe)", "我妈妈很忙。(Mẹ tôi rất bận)", "汉语不太难。(Tiếng Hán không khó lắm)", "你好！(Xin chào!)"],
+    answer: 0,
+    explanation: "Khi nguyên âm i mang dấu thanh điệu (nǐ) phải bỏ dấu chấm trên i. 爸爸 (bàba) có âm tiết sau đọc thanh nhẹ."
   },
 
   // ==================== BÀI 2: 汉语不太难 (TIẾNG HÁN KHÔNG KHÓ LẮM) ====================
   {
     id: 5,
     lesson: 2,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại trong bài khóa:\nA: 你忙吗？\nB: ______。",
-    pinyin: "Nǐ máng ma? — ______.",
-    options: ["不太难", "你好", "很忙", "汉语不难"],
-    answer: 2,
+    cat: "tones",
+    qHanzi: "你忙吗？",
+    qPinyin: "Nǐ máng ma?",
+    qVi: "Bạn có bận không?",
+    keywords: ["很忙", "不忙", "不太忙"],
+    samples: [
+      { hanzi: "很忙。", pinyin: "Hěn máng.", vi: "Rất bận." },
+      { hanzi: "不太忙。", pinyin: "Bú tài máng.", vi: "Không bận lắm." }
+    ],
+    options: ["很忙 (Rất bận)", "不太难 (Không khó lắm)", "你好 (Xin chào)", "汉语不难 (Tiếng Hán không khó)"],
+    answer: 0,
     explanation: "Câu hỏi 'Bạn có bận không?' (你忙吗？) trong bài khóa được trả lời là 'Rất bận' (很忙)."
   },
   {
     id: 6,
     lesson: 2,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại trong bài khóa:\nA: 汉语难吗？\nB: ______。",
-    pinyin: "Hànyǔ nán ma? — ______.",
-    options: ["很忙", "不太难", "很好", "很大"],
-    answer: 1,
+    cat: "tones",
+    qHanzi: "汉语难吗？",
+    qPinyin: "Hànyǔ nán ma?",
+    qVi: "Tiếng Hán có khó không?",
+    keywords: ["不太难", "不难", "很难"],
+    samples: [
+      { hanzi: "不太难。", pinyin: "Bú tài nán.", vi: "Không khó lắm." }
+    ],
+    options: ["不太难 (Không khó lắm)", "很忙 (Rất bận)", "很好 (Rất tốt)", "很大 (Rất to)"],
+    answer: 0,
     explanation: "Câu hỏi 'Tiếng Hán có khó không?' (汉语难吗？) trả lời là 'Không khó lắm' (不太难)."
   },
   {
     id: 7,
     lesson: 2,
-    type: "Ngữ âm - Thanh nhẹ",
-    question: "Từ nào dưới đây có âm tiết thứ hai đọc là thanh nhẹ (không mang dấu thanh điệu)?",
-    pinyin: "māma / Hànyǔ / hěn máng / bú tài",
-    options: ["妈妈 (māma)", "汉语 (Hànyǔ)", "很忙 (hěn máng)", "不太 (bú tài)"],
+    cat: "neutral_er",
+    qHanzi: "你妈妈忙吗？",
+    qPinyin: "Nǐ māma máng ma?",
+    qVi: "Mẹ bạn có bận không?",
+    keywords: ["不忙", "很忙", "不太忙"],
+    samples: [
+      { hanzi: "我妈妈不太忙。", pinyin: "Wǒ māma bú tài máng.", vi: "Mẹ tôi không bận lắm." }
+    ],
+    options: ["妈妈 (māma - thanh nhẹ)", "汉语 (Hànyǔ)", "很忙 (hěn máng)", "不太 (bú tài)"],
     answer: 0,
     explanation: "Các từ lặp lại chỉ quan hệ gia đình như 爸爸 (bàba), 妈妈 (māma), 哥哥 (gēge) có âm tiết sau đọc thanh nhẹ."
   },
   {
     id: 8,
     lesson: 2,
-    type: "Dịch câu",
-    question: "Dịch câu sau sang tiếng Việt: “你爸爸好吗？”",
-    pinyin: "Nǐ bàba hǎo ma?",
-    options: ["Bố bạn bận không?", "Mẹ bạn khỏe không?", "Anh trai bạn khỏe không?", "Bố bạn khỏe không?"],
-    answer: 3,
-    explanation: "你爸爸 (bố của bạn) + 好吗 (khỏe không/tốt không)."
+    cat: "neutral_er",
+    qHanzi: "你哥哥好吗？",
+    qPinyin: "Nǐ gēge hǎo ma?",
+    qVi: "Anh trai bạn khỏe không?",
+    keywords: ["很好", "哥哥"],
+    samples: [
+      { hanzi: "他很好。", pinyin: "Tā hěn hǎo.", vi: "Anh ấy rất khỏe." }
+    ],
+    options: ["他很好。(Anh ấy rất khỏe)", "他很忙。(Anh ấy rất bận)", "我爸爸很好。(Bố tôi rất khỏe)", "我妹妹很好。(Em gái tôi rất khỏe)"],
+    answer: 0,
+    explanation: "你哥哥 (anh trai của bạn) + 好吗 (khỏe không/tốt không)."
   },
 
   // ==================== BÀI 3: 明天见 (NGÀY MAI GẶP LẠI) ====================
   {
     id: 9,
     lesson: 3,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại:\nA: 你学英语吗？\nB: ______。",
-    pinyin: "Nǐ xué Yīngyǔ ma? — ______.",
-    options: ["对，学英语", "不，学汉语", "我去北京", "明天见"],
-    answer: 1,
+    cat: "initials",
+    qHanzi: "你学英语吗？",
+    qPinyin: "Nǐ xué Yīngyǔ ma?",
+    qVi: "Bạn học tiếng Anh à?",
+    keywords: ["学汉语", "不", "汉语"],
+    samples: [
+      { hanzi: "不，学汉语。", pinyin: "Bù, xué Hànyǔ.", vi: "Không, học tiếng Hán." }
+    ],
+    options: ["不，学汉语。(Không, học tiếng Hán)", "对，学英语。(Đúng, học tiếng Anh)", "我去北京。(Tôi đi Bắc Kinh)", "明天见。(Ngày mai gặp)"],
+    answer: 0,
     explanation: "Trong bài khóa 1 (学汉语): B trả lời 'Không, học tiếng Hán' (不，学汉语)."
   },
   {
     id: 10,
     lesson: 3,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại:\nA: 你去邮局寄信吗？\nB: 不去。______。",
-    pinyin: "Nǐ qù yóujú jì xìn ma? — Bú qù. ______.",
-    options: ["去银行取钱", "去北京学汉语", "去邮局取钱", "明天见"],
+    cat: "initials",
+    qHanzi: "你去邮局寄信吗？",
+    qPinyin: "Nǐ qù yóujú jì xìn ma?",
+    qVi: "Bạn đi bưu điện gửi thư à?",
+    keywords: ["不去", "银行", "取钱"],
+    samples: [
+      { hanzi: "不去。去银行取钱。", pinyin: "Bú qù. Qù yínháng qǔ qián.", vi: "Không đi. Đi ngân hàng rút tiền." }
+    ],
+    options: ["不去。去银行取钱。", "去北京学汉语。", "去邮局取钱。", "明天见。"],
     answer: 0,
     explanation: "Bài khóa 2 (明天见): B không đi bưu điện gửi thư mà 'đi ngân hàng rút tiền' (去银行取钱)."
   },
   {
     id: 11,
     lesson: 3,
-    type: "Biến điệu của 不",
-    question: "Chữ “不” trong cụm từ “不去” (không đi) biến điệu thành thanh mấy?",
-    pinyin: "bú qù",
-    options: ["Thanh 1 (bū qù)", "Thanh 3 (bǔ qù)", "Thanh 2 (bú qù)", "Thanh 4 (bù qù)"],
-    answer: 2,
+    cat: "tones",
+    qHanzi: "你去北京吗？",
+    qPinyin: "Nǐ qù Běijīng ma?",
+    qVi: "Bạn có đi Bắc Kinh không?",
+    keywords: ["去", "不去"],
+    samples: [
+      { hanzi: "不去，我去银行。", pinyin: "Bú qù, wǒ qù yínháng.", vi: "Không đi, tôi đi ngân hàng." }
+    ],
+    options: ["不去 (bú qù - thanh 2)", "不去 (bù qù - thanh 4)", "不去 (bū qù - thanh 1)", "不去 (bǔ qù - thanh 3)"],
+    answer: 0,
     explanation: "Thanh điệu gốc của 不 là thanh 4, khi đứng trước một âm tiết thanh 4 khác (như 去 qù) thì biến thành thanh 2 (bú qù)."
   },
   {
     id: 12,
     lesson: 3,
-    type: "Từ vựng",
-    question: "Cụm động từ “寄信” (jì xìn) có nghĩa là gì?",
-    pinyin: "jì xìn",
-    options: ["Rút tiền", "Gửi thư", "Học tiếng Anh", "Đi bưu điện"],
-    answer: 1,
-    explanation: "寄 (jì): gửi; 信 (xìn): thư → 寄信: gửi thư."
+    cat: "initials",
+    qHanzi: "明天见！",
+    qPinyin: "Míngtiān jiàn!",
+    qVi: "Ngày mai gặp lại!",
+    keywords: ["明天见", "再见"],
+    samples: [
+      { hanzi: "明天见！", pinyin: "Míngtiān jiàn!", vi: "Ngày mai gặp lại!" }
+    ],
+    options: ["明天见！(Ngày mai gặp lại!)", "去邮局寄信 (Đi bưu điện gửi thư)", "去银行取钱 (Đi ngân hàng rút tiền)", "我学汉语 (Tôi học tiếng Hán)"],
+    answer: 0,
+    explanation: "明天见 (Míngtiān jiàn): Ngày mai gặp lại; 寄 (jì): gửi; 信 (xìn): thư → 寄信: gửi thư."
   },
 
   // ==================== BÀI 4: 你去哪儿 (BẠN ĐI ĐÂU ĐẤY) ====================
   {
     id: 13,
     lesson: 4,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại:\nA: 今天星期几？\nB: ______。",
-    pinyin: "Jīntiān xīngqī jǐ? — ______.",
-    options: ["我去天安门", "我回学校", "今天星期二", "没关系"],
-    answer: 2,
+    cat: "initials",
+    qHanzi: "今天星期几？",
+    qPinyin: "Jīntiān xīngqī jǐ?",
+    qVi: "Hôm nay thứ mấy?",
+    keywords: ["星期"],
+    samples: [
+      { hanzi: "今天星期二。", pinyin: "Jīntiān xīngqī'èr.", vi: "Hôm nay thứ Ba." }
+    ],
+    options: ["今天星期二。(Hôm nay thứ Ba)", "我去天安门。(Tôi đi Thiên An Môn)", "我回学校。(Tôi về trường)", "没关系。(Không sao đâu)"],
+    answer: 0,
     explanation: "Câu hỏi 'Hôm nay thứ mấy?' (今天星期几？) trả lời bằng cấu trúc '今天星期 + số' (今天星期二)."
   },
   {
     id: 14,
     lesson: 4,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại:\nA: 我去天安门，你去不去？\nB: ______。",
-    pinyin: "Wǒ qù Tiān'ānmén, nǐ qù bu qù? — ______.",
-    options: ["我去邮局", "不去，我回学校", "对不起", "今天星期六"],
-    answer: 1,
+    cat: "neutral_er",
+    qHanzi: "我去天安门，你去不去？",
+    qPinyin: "Wǒ qù Tiān'ānmén, nǐ qù bu qù?",
+    qVi: "Tôi đi Thiên An Môn, bạn có đi không?",
+    keywords: ["不去", "回学校", "去"],
+    samples: [
+      { hanzi: "不去，我回学校。", pinyin: "Bú qù, wǒ huí xuéxiào.", vi: "Không đi, tôi về trường." }
+    ],
+    options: ["不去，我回学校。", "我去邮局。", "对不起。", "今天星期六。"],
+    answer: 0,
     explanation: "Trong bài khóa: B từ chối đi Thiên An Môn và nói 'Không đi, tôi về trường' (不去，我回学校)."
   },
   {
     id: 15,
     lesson: 4,
-    type: "Giao tiếp cơ bản",
-    question: "Khi người khác nói “对不起！” (Xin lỗi!), câu đáp lại lịch sự chuẩn giáo trình là gì?",
-    pinyin: "Duìbuqǐ! — ______!",
-    options: ["没关系！", "再见！", "不客气！", "谢谢！"],
+    cat: "neutral_er",
+    qHanzi: "对不起！",
+    qPinyin: "Duìbuqǐ!",
+    qVi: "Xin lỗi!",
+    keywords: ["没关系"],
+    samples: [
+      { hanzi: "没关系！", pinyin: "Méi guānxi!", vi: "Không sao đâu!" }
+    ],
+    options: ["没关系！(Không sao đâu!)", "再见！(Tạm biệt!)", "不客气！(Đừng khách sáo!)", "谢谢！(Cảm ơn!)"],
     answer: 0,
     explanation: "Đáp lại lời xin lỗi 对不起 (Duìbuqǐ) dùng 没关系 (Méi guānxi - Không sao đâu/Không có gì)."
   },
   {
     id: 16,
     lesson: 4,
-    type: "Ngữ âm - Dấu cách âm",
-    question: "Tại sao phiên âm của “天安门” phải viết là “Tiān'ānmén” có dấu phẩy trên (')?",
-    pinyin: "Tiān'ānmén",
-    options: ["Để nhấn trọng âm", "Vì là tên riêng địa danh", "Để biểu thị vần cuốn lưỡi", "Vì âm tiết sau bắt đầu bằng nguyên âm a, dễ gây nhầm lẫn ranh giới âm tiết"],
-    answer: 3,
-    explanation: "Khi âm tiết bắt đầu bằng a, o, e nối liền sau âm tiết khác, phải dùng dấu cách âm (') để tránh đọc nhầm."
+    cat: "neutral_er",
+    qHanzi: "你去哪儿？",
+    qPinyin: "Nǐ qù nǎr?",
+    qVi: "Bạn đi đâu đấy?",
+    keywords: ["学校", "天安门", "银行", "邮局"],
+    samples: [
+      { hanzi: "我回学校。", pinyin: "Wǒ huí xuéxiào.", vi: "Tôi về trường." }
+    ],
+    options: ["我回学校。(Tôi về trường)", "今天星期四。(Hôm nay thứ Năm)", "对不起。(Xin lỗi)", "我很好。(Tôi rất khỏe)"],
+    answer: 0,
+    explanation: "哪儿 (nǎr) mang âm cuốn lưỡi 儿. Khi âm tiết bắt đầu bằng a, o, e nối liền sau âm tiết khác (như Tiān'ānmén), dùng dấu cách âm (')."
   },
 
   // ==================== BÀI 5: 这是王老师 (ĐÂY LÀ THẦY GIÁO VƯƠNG) ====================
   {
     id: 17,
     lesson: 5,
-    type: "Hội thoại bài khóa",
-    question: "Khi khách đến nhà, chủ nhà mời vào, mời ngồi, mời uống trà nói như thế nào?",
-    pinyin: "Qǐng jìn! Qǐng zuò! Qǐng hē chá!",
-    options: ["请进！请坐！请喝茶！", "谢谢！不客气！", "您好！再见！", "工作忙吗？身体好吗？"],
+    cat: "initials",
+    qHanzi: "请进！请坐！请喝茶！",
+    qPinyin: "Qǐng jìn! Qǐng zuò! Qǐng hē chá!",
+    qVi: "Mời vào! Mời ngồi! Mời uống trà!",
+    keywords: ["谢谢"],
+    samples: [
+      { hanzi: "谢谢！", pinyin: "Xièxie!", vi: "Cảm ơn!" }
+    ],
+    options: ["谢谢！(Cảm ơn!)", "没关系！(Không sao đâu!)", "再见！(Tạm biệt!)", "对不起！(Xin lỗi!)"],
     answer: 0,
     explanation: "请进 (mời vào), 请坐 (mời ngồi), 请喝茶 (mời uống trà)."
   },
   {
     id: 18,
     lesson: 5,
-    type: "Giao tiếp cơ bản",
-    question: "Đáp lại câu cảm ơn “谢谢！” (Xièxie!), người Trung Quốc thường nói gì?",
-    pinyin: "Xièxie! — ______!",
-    options: ["没关系！", "请坐！", "不客气！", "很好！"],
-    answer: 2,
+    cat: "neutral_er",
+    qHanzi: "谢谢！",
+    qPinyin: "Xièxie!",
+    qVi: "Cảm ơn!",
+    keywords: ["不客气", "不用谢"],
+    samples: [
+      { hanzi: "不客气！", pinyin: "Bú kèqi!", vi: "Đừng khách sáo!" }
+    ],
+    options: ["不客气！(Đừng khách sáo!)", "没关系！(Không sao đâu!)", "请坐！(Mời ngồi!)", "很好！(Rất tốt!)"],
+    answer: 0,
     explanation: "Cảm ơn (谢谢) đi với Đừng khách sáo/Không có gì (不客气 - Bú kèqi)."
   },
   {
     id: 19,
     lesson: 5,
-    type: "Dịch câu",
-    question: "Câu “这是王老师，这是我爸爸。” có nghĩa là gì?",
-    pinyin: "Zhè shì Wáng lǎoshī, zhè shì wǒ bàba.",
-    options: ["Kia là thầy Vương, đây là bố tôi.", "Đây là thầy giáo Vương, đây là bố tôi.", "Thầy Vương là bố của tôi.", "Chào thầy Vương, đây là anh tôi."],
-    answer: 1,
+    cat: "initials",
+    qHanzi: "这是王老师，这是我爸爸。",
+    qPinyin: "Zhè shì Wáng lǎoshī, zhè shì wǒ bàba.",
+    qVi: "Đây là thầy giáo Vương, đây là bố tôi.",
+    keywords: ["王老师", "您好", "你好"],
+    samples: [
+      { hanzi: "王老师，您好！", pinyin: "Wáng lǎoshī, nín hǎo!", vi: "Thầy Vương, chào thầy ạ!" }
+    ],
+    options: ["王老师，您好！(Chào thầy Vương ạ!)", "不客气！(Đừng khách sáo!)", "我去学校。(Tôi đi trường học)", "明天见！(Ngày mai gặp!)"],
+    answer: 0,
     explanation: "这 (đây) + 是 (là) + 王老师 (thầy giáo Vương), 我爸爸 (bố tôi)."
   },
   {
     id: 20,
     lesson: 5,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại:\nA: 身体好吗？\nB: ______！",
-    pinyin: "Shēntǐ hǎo ma? — ______!",
-    options: ["不太难", "不客气", "请喝茶", "很好"],
-    answer: 3,
+    cat: "initials",
+    qHanzi: "身体好吗？",
+    qPinyin: "Shēntǐ hǎo ma?",
+    qVi: "Sức khỏe tốt không?",
+    keywords: ["很好", "好"],
+    samples: [
+      { hanzi: "很好！", pinyin: "Hěn hǎo!", vi: "Rất tốt!" }
+    ],
+    options: ["很好！(Rất tốt!)", "不太难。(Không khó lắm)", "不客气。(Đừng khách sáo)", "请喝茶。(Mời uống trà)"],
+    answer: 0,
     explanation: "Hỏi thăm sức khỏe '身体好吗？' (Sức khỏe tốt không?) thường đáp '很好！' (Rất tốt!)."
   },
 
@@ -1234,19 +1139,29 @@ const QUESTION_BANK = [
   {
     id: 21,
     lesson: 6,
-    type: "Hội thoại bài khóa",
-    question: "Cách hỏi họ một cách lịch sự, kính trọng trong tiếng Hán là gì?",
-    pinyin: "Qǐngwèn, nǐ guìxìng?",
-    options: ["你叫什么名字？", "请问，你贵姓？", "你是哪国人？", "这是谁的书？"],
-    answer: 1,
+    cat: "initials",
+    qHanzi: "请问，你贵姓？",
+    qPinyin: "Qǐngwèn, nǐ guìxìng?",
+    qVi: "Xin hỏi, quý danh (họ) của bạn là gì?",
+    keywords: ["我姓", "姓"],
+    samples: [
+      { hanzi: "我姓张，叫张东。", pinyin: "Wǒ xìng Zhāng, jiào Zhāng Dōng.", vi: "Tôi họ Trương, tên là Trương Đông." }
+    ],
+    options: ["我姓张。(Tôi họ Trương)", "我是留学生。(Tôi là lưu học sinh)", "我学习汉语。(Tôi học tiếng Hán)", "这是书。(Đây là sách)"],
+    answer: 0,
     explanation: "贵姓 (guìxìng - quý tính) là kính ngữ dùng để hỏi họ của đối phương một cách lịch sự."
   },
   {
     id: 22,
     lesson: 6,
-    type: "Hội thoại bài khóa",
-    question: "Trong bài khóa 1, Mike (麦克) đánh giá việc học tiếng Hán như thế nào?",
-    pinyin: "Hànzì hěn nán, fāyīn bú tài nán.",
+    cat: "initials",
+    qHanzi: "你学习什么？汉语难吗？",
+    qPinyin: "Nǐ xuéxí shénme? Hànyǔ nán ma?",
+    qVi: "Bạn học gì? Tiếng Hán có khó không?",
+    keywords: ["汉语", "汉字", "发音"],
+    samples: [
+      { hanzi: "汉字很难，发音不太难。", pinyin: "Hànzì hěn nán, fāyīn bú tài nán.", vi: "Chữ Hán rất khó, phát âm không khó lắm." }
+    ],
     options: ["汉字很难，发音不太难。", "发音很难，汉字不太难。", "汉字和发音都很难。", "汉语一点儿也不难。"],
     answer: 0,
     explanation: "Mike nói: 'Chữ Hán rất khó, phát âm không khó lắm' (汉字很难，发音不太难)."
@@ -1254,21 +1169,32 @@ const QUESTION_BANK = [
   {
     id: 23,
     lesson: 6,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại:\nA: 那是谁的杂志？\nB: ______。",
-    pinyin: "Nà shì shéi de zázhì? — ______.",
-    options: ["那是英文杂志", "这是老师的书", "那是书", "那是我朋友的杂志"],
-    answer: 3,
+    cat: "initials",
+    qHanzi: "那是谁的杂志？",
+    qPinyin: "Nà shì shéi de zázhì?",
+    qVi: "Đó là tạp chí của ai?",
+    keywords: ["朋友", "老师", "我"],
+    samples: [
+      { hanzi: "那是我朋友的杂志。", pinyin: "Nà shì wǒ péngyou de zázhì.", vi: "Đó là tạp chí của bạn tôi." }
+    ],
+    options: ["那是我朋友的杂志。", "那是英文杂志。", "这是老师的书。", "那是书。"],
+    answer: 0,
     explanation: "Câu hỏi dùng đại từ nghi vấn 谁 (ai) → trả lời chỉ người sở hữu: 那是我朋友的杂志 (Đó là tạp chí của bạn tôi)."
   },
   {
     id: 24,
     lesson: 6,
-    type: "Từ vựng",
-    question: "Tên nước nào dưới đây viết đúng chữ Hán và phiên âm?",
-    pinyin: "Měiguó / Yīngguó / Fǎguó / Déguó",
-    options: ["英国 (Nước Mỹ)", "法国 (Nước Đức)", "美国 (Nước Mỹ)", "德国 (Nước Anh)"],
-    answer: 2,
+    cat: "tones",
+    qHanzi: "你是哪国人？",
+    qPinyin: "Nǐ shì nǎ guó rén?",
+    qVi: "Bạn là người nước nào?",
+    keywords: ["美国", "中国", "越南", "国人"],
+    samples: [
+      { hanzi: "我是美国人。", pinyin: "Wǒ shì Měiguórén.", vi: "Tôi là người Mỹ." },
+      { hanzi: "我是越南人。", pinyin: "Wǒ shì Yuènánrén.", vi: "Tôi là người Việt Nam." }
+    ],
+    options: ["我是美国人。(美国 Měiguó: Nước Mỹ)", "我是英国人。(英国: Nước Mỹ)", "我是法国人。(法国: Nước Đức)", "我是德国人。(德国: Nước Anh)"],
+    answer: 0,
     explanation: "美国 (Měiguó) là nước Mỹ; 英国 là Anh, 法国 là Pháp, 德国 là Đức."
   },
 
@@ -1276,41 +1202,61 @@ const QUESTION_BANK = [
   {
     id: 25,
     lesson: 7,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại:\n麦克：中午你去哪儿吃饭？\n玛丽：______。",
-    pinyin: "Zhōngwǔ nǐ qù nǎr chī fàn? — ______.",
-    options: ["我去食堂", "我吃馒头", "我喝啤酒", "我要一个"],
+    cat: "initials",
+    qHanzi: "中午你去哪儿吃饭？",
+    qPinyin: "Zhōngwǔ nǐ qù nǎr chī fàn?",
+    qVi: "Buổi trưa bạn đi đâu ăn cơm?",
+    keywords: ["食堂", "去食堂"],
+    samples: [
+      { hanzi: "我去食堂。", pinyin: "Wǒ qù shítáng.", vi: "Tôi đi nhà ăn." }
+    ],
+    options: ["我去食堂。(Tôi đi nhà ăn)", "我吃馒头。(Tôi ăn bánh bao chay)", "我喝啤酒。(Tôi uống bia)", "我要一个。(Tôi muốn một cái)"],
     answer: 0,
     explanation: "Câu hỏi có từ để hỏi địa điểm 哪儿 (ở đâu) → trả lời nơi chốn: 我去食堂 (Tôi đi nhà ăn)."
   },
   {
     id: 26,
     lesson: 7,
-    type: "Biến điệu của 一",
-    question: "Trong cụm “一碗鸡蛋汤” (một bát canh trứng), chữ “一” đọc biến điệu như thế nào?",
-    pinyin: "yì wǎn jīdàn tāng",
-    options: ["Thanh 1 (yī wǎn)", "Thanh 2 (yí wǎn)", "Thanh 4 (yì wǎn)", "Thanh nhẹ (yi wǎn)"],
-    answer: 2,
+    cat: "tones",
+    qHanzi: "你喝什么？",
+    qPinyin: "Nǐ hē shénme?",
+    qVi: "Bạn uống gì?",
+    keywords: ["汤", "鸡蛋汤", "啤酒", "茶"],
+    samples: [
+      { hanzi: "我要一碗鸡蛋汤。", pinyin: "Wǒ yào yì wǎn jīdàn tāng.", vi: "Tôi muốn một bát canh trứng." }
+    ],
+    options: ["我要一碗鸡蛋汤。(yì wǎn - thanh 4)", "我要一碗鸡蛋汤。(yī wǎn - thanh 1)", "我要一碗鸡蛋汤。(yí wǎn - thanh 2)", "我要一碗鸡蛋汤。(yi wǎn - thanh nhẹ)"],
+    answer: 0,
     explanation: "Chữ 碗 (wǎn) mang thanh 3. Quy tắc: 一 đứng trước âm tiết thanh 1, 2, 3 thì đọc thành thanh 4 (yì wǎn)."
   },
   {
     id: 27,
     lesson: 7,
-    type: "Hội thoại bài khóa",
-    question: "Trong bài khóa, Mike ăn và uống gì ở nhà ăn?",
-    pinyin: "Wǒ chī mǐfàn, wǒ hē píjiǔ.",
-    options: ["Ăn bánh bao chay, uống canh trứng", "Ăn cơm, uống bia", "Ăn mì sợi, uống trà", "Ăn há cảo, uống canh trứng"],
-    answer: 1,
+    cat: "initials",
+    qHanzi: "你吃什么？",
+    qPinyin: "Nǐ chī shénme?",
+    qVi: "Bạn ăn gì?",
+    keywords: ["米饭", "馒头", "包子", "面条"],
+    samples: [
+      { hanzi: "我吃米饭，我喝啤酒。", pinyin: "Wǒ chī mǐfàn, wǒ hē píjiǔ.", vi: "Tôi ăn cơm, tôi uống bia." }
+    ],
+    options: ["我吃米饭，我喝啤酒。(Ăn cơm, uống bia)", "我吃馒头，喝鸡蛋汤。(Ăn bánh bao, uống canh)", "我吃面条，喝茶。(Ăn mì sợi, uống trà)", "我吃饺子。(Ăn há cảo)"],
+    answer: 0,
     explanation: "Mike nói: 我吃米饭 (Tôi ăn cơm) và 我喝啤酒 (Tôi uống bia); còn Mary ăn 馒头 và uống 鸡蛋汤."
   },
   {
     id: 28,
     lesson: 7,
-    type: "Từ vựng món ăn",
-    question: "Tên món ăn “饺子” (jiǎozi) nghĩa là gì?",
-    pinyin: "jiǎozi",
-    options: ["Bánh bao chay", "Mì sợi", "Bánh bao nhân", "Há cảo / Bánh chẻo"],
-    answer: 3,
+    cat: "initials",
+    qHanzi: "你吃饺子还是吃包子？",
+    qPinyin: "Nǐ chī jiǎozi háishi chī bāozi?",
+    qVi: "Bạn ăn há cảo hay ăn bánh bao nhân?",
+    keywords: ["饺子", "包子", "馒头", "面条"],
+    samples: [
+      { hanzi: "我吃饺子。", pinyin: "Wǒ chī jiǎozi.", vi: "Tôi ăn há cảo (bánh chẻo)." }
+    ],
+    options: ["我吃饺子。(Há cảo / Bánh chẻo)", "我吃馒头。(Bánh bao chay)", "我吃面条。(Mì sợi)", "我吃包子。(Bánh bao có nhân)"],
+    answer: 0,
     explanation: "饺子 (jiǎozi): há cảo/bánh chẻo; 馒头: bánh bao chay; 包子: bánh bao có nhân; 面条: mì sợi."
   },
 
@@ -1318,41 +1264,61 @@ const QUESTION_BANK = [
   {
     id: 29,
     lesson: 8,
-    type: "Ngữ pháp - Số từ",
-    question: "Khi diễn đạt '2 cân táo' hoặc '2 đồng tiền', cách nói nào đúng ngữ pháp tiếng Hán?",
-    pinyin: "liǎng jīn / liǎng kuài",
-    options: ["二斤苹果 / 二块钱", "两斤苹果 / 两块钱", "二个苹果 / 二斤", "两十块钱 / 二斤"],
-    answer: 1,
+    cat: "tones",
+    qHanzi: "你买几斤苹果？",
+    qPinyin: "Nǐ mǎi jǐ jīn píngguǒ?",
+    qVi: "Bạn mua mấy cân táo?",
+    keywords: ["两斤", "苹果"],
+    samples: [
+      { hanzi: "我买两斤苹果。", pinyin: "Wǒ mǎi liǎng jīn píngguǒ.", vi: "Tôi mua hai cân táo." }
+    ],
+    options: ["两斤苹果 / 两块钱", "二斤苹果 / 二块钱", "二个苹果 / 二斤", "两十块钱 / 二斤"],
+    answer: 0,
     explanation: "Khi số 2 đứng trực tiếp trước lượng từ (斤, 块, 个...) phải dùng 两 (liǎng), không dùng 二."
   },
   {
     id: 30,
     lesson: 8,
-    type: "Hội thoại bài khóa",
-    question: "Câu “苹果一斤多少钱？” dùng để hỏi điều gì?",
-    pinyin: "Píngguǒ yì jīn duōshao qián?",
-    options: ["Một cân táo bao nhiêu tiền?", "Bạn mua mấy cân táo?", "Quýt bán thế nào?", "Tổng cộng bao nhiêu tiền?"],
+    cat: "tones",
+    qHanzi: "苹果一斤多少钱？",
+    qPinyin: "Píngguǒ yì jīn duōshao qián?",
+    qVi: "Một cân táo bao nhiêu tiền?",
+    keywords: ["块", "毛", "钱"],
+    samples: [
+      { hanzi: "苹果一斤三块钱。", pinyin: "Píngguǒ yì jīn sān kuài qián.", vi: "Một cân táo ba đồng." }
+    ],
+    options: ["苹果一斤三块钱。(Một cân táo 3 đồng)", "我买两斤苹果。(Tôi mua 2 cân táo)", "橘子怎么卖？(Quýt bán thế nào?)", "一共十六块。(Tổng cộng 16 đồng)"],
     answer: 0,
     explanation: "苹果 (táo) + 一斤 (một cân Trung Quốc = 0,5kg) + 多少钱 (bao nhiêu tiền)."
   },
   {
     id: 31,
     lesson: 8,
-    type: "Hội thoại bài khóa",
-    question: "Câu “这是五十，找您三十四块。” nghĩa là gì?",
-    pinyin: "Zhè shì wǔshí, zhǎo nín sānshísì kuài.",
-    options: ["Tổng cộng là 50 đồng, bớt cho ông 34 đồng.", "Của ông hết 50 đồng, thiếu 34 đồng.", "Đây là 50 đồng, trả lại (thối lại) ngài 34 đồng.", "Tôi đưa ngài 34 đồng, ngài trả lại 50 đồng."],
-    answer: 2,
+    cat: "initials",
+    qHanzi: "这是五十，找您三十四块。",
+    qPinyin: "Zhè shì wǔshí, zhǎo nín sānshísì kuài.",
+    qVi: "Đây là 50 đồng, trả lại (thối lại) ngài 34 đồng.",
+    keywords: ["谢谢"],
+    samples: [
+      { hanzi: "谢谢！", pinyin: "Xièxie!", vi: "Cảm ơn!" }
+    ],
+    options: ["这是五十，找您三十四块。(Thối lại 34 đồng)", "一共五十块，bớt 34 đồng.", "Của ông hết 50 đồng, thiếu 34 đồng.", "Tôi đưa ngài 34 đồng, ngài trả 50 đồng."],
+    answer: 0,
     explanation: "Trong ngữ cảnh mua bán, động từ 找 (zhǎo) có nghĩa là 'trả lại tiền thừa / thối tiền'."
   },
   {
     id: 32,
     lesson: 8,
-    type: "Trợ từ ngữ khí",
-    question: "Trợ từ “吧” ở cuối câu “两块五吧。” (Hai đồng rưỡi nhé.) biểu thị ngữ khí gì?",
-    pinyin: "Liǎng kuài wǔ ba.",
-    options: ["Hỏi thông tin chưa biết", "Thương lượng, đề nghị, gợi ý", "Xác nhận hành động đang diễn ra", "Phủ định gay gắt"],
-    answer: 1,
+    cat: "neutral_er",
+    qHanzi: "橘子怎么卖？两块五吧。",
+    qPinyin: "Júzi zěnme mài? Liǎng kuài wǔ ba.",
+    qVi: "Quýt bán thế nào? Hai đồng rưỡi nhé.",
+    keywords: ["好", "两斤", "要"],
+    samples: [
+      { hanzi: "好，我买两斤。", pinyin: "Hǎo, wǒ mǎi liǎng jīn.", vi: "Được, tôi mua hai cân." }
+    ],
+    options: ["两块五吧。(Thương lượng, đề nghị nhẹ nhàng)", "两块五吗？(Hỏi thông tin chưa biết)", "两块五呢。(Xác nhận hành động)", "不买两块五。(Phủ định gay gắt)"],
+    answer: 0,
     explanation: "Trợ từ ngữ khí 吧 dùng cuối câu trần thuật biểu thị ngữ khí thương lượng, yêu cầu nhẹ nhàng hoặc đề nghị."
   },
 
@@ -1360,41 +1326,61 @@ const QUESTION_BANK = [
   {
     id: 33,
     lesson: 9,
-    type: "Hội thoại bài khóa",
-    question: "Trong bài khóa, buổi chiều Mike đi đâu và làm gì?",
-    pinyin: "Xiàwǔ Màikè qù yínháng huàn qián.",
-    options: ["Đi thư viện đọc sách", "Đi bưu điện gửi thư", "Đi ngân hàng đổi tiền Nhân dân tệ", "Đi nhà ăn ăn cơm"],
-    answer: 2,
-    explanation: "Mike từ chối đi thư viện cùng Mary và nói: 我要去银行换钱 (Tôi muốn đi ngân hàng đổi tiền) - đổi 200 đô la Mỹ sang Nhân dân tệ."
+    cat: "initials",
+    qHanzi: "下午你去哪儿？",
+    qPinyin: "Xiàwǔ nǐ qù nǎr?",
+    qVi: "Buổi chiều bạn đi đâu?",
+    keywords: ["银行", "换钱"],
+    samples: [
+      { hanzi: "我要去银行换钱。", pinyin: "Wǒ yào qù yínháng huàn qián.", vi: "Tôi muốn đi ngân hàng đổi tiền." }
+    ],
+    options: ["我要去银行换钱。(Đi ngân hàng đổi tiền)", "我去图书馆看书。(Đi thư viện đọc sách)", "我去邮局寄信。(Đi bưu điện gửi thư)", "我去食堂吃饭。(Đi nhà ăn ăn cơm)"],
+    answer: 0,
+    explanation: "Mike từ chối đi thư viện cùng Mary và nói: 我要去银行换钱 (Tôi muốn đi ngân hàng đổi tiền)."
   },
   {
     id: 34,
     lesson: 9,
-    type: "Hội thoại bài khóa",
-    question: "Câu “请等一会儿……先生，给您钱。请数数。” có nghĩa là gì?",
-    pinyin: "Qǐng děng yíhuìr... Xiānsheng, gěi nín qián. Qǐng shǔshu.",
-    options: ["Xin chờ một lát... Thưa ông, gửi ông tiền. Xin mời đếm lại.", "Xin hỏi ông đổi tiền gì? Mời ông ngồi đợi.", "Tổng cộng 200 đô la Mỹ, cảm ơn ông.", "Xin lỗi ông, ngân hàng không đổi tiền."],
+    cat: "neutral_er",
+    qHanzi: "请等一会儿……先生，给您钱。请数数。",
+    qPinyin: "Qǐng děng yíhuìr... Xiānsheng, gěi nín qián. Qǐng shǔshu.",
+    qVi: "Xin chờ một lát... Thưa ông, gửi ông tiền. Xin mời đếm lại.",
+    keywords: ["对了", "谢谢"],
+    samples: [
+      { hanzi: "对了，谢谢！", pinyin: "Duìle, xièxie!", vi: "Đúng rồi, cảm ơn!" }
+    ],
+    options: ["对了，谢谢！(Đúng rồi, cảm ơn!)", "您换什么钱？(Ngài đổi tiền gì?)", "一共二百美元。(Tổng cộng 200 USD)", "银行不换钱。(Ngân hàng không đổi tiền)"],
     answer: 0,
     explanation: "等一会儿 (đợi một lát), 给您钱 (gửi/đưa ngài tiền), 数数 (đếm lại)."
   },
   {
     id: 35,
     lesson: 9,
-    type: "Ngữ âm - 3 thanh 3",
-    question: "Khi đọc cụm từ “五百美元” (wǔ bǎi měiyuán - có 3 âm tiết thanh 3 liền nhau), hai âm tiết đầu biến điệu thế nào?",
-    pinyin: "wǔ bǎi měiyuán",
-    options: ["Giữ nguyên cả 3 thanh 3", "Biến thành thanh 4", "Đọc thanh nhẹ", "Hai thanh 3 đầu đọc thành thanh 2 (wú bái měiyuán)"],
-    answer: 3,
-    explanation: "Quy tắc 3 thanh 3 liền nhau: Thông thường hai âm tiết thanh 3 đứng trước đọc thành thanh 2, âm tiết thứ ba đọc thanh 3 (hoặc nửa thanh 3)."
+    cat: "tones",
+    qHanzi: "您换多少？",
+    qPinyin: "Nín huàn duōshao?",
+    qVi: "Ngài đổi bao nhiêu?",
+    keywords: ["美元", "百", "人民币"],
+    samples: [
+      { hanzi: "我换五百美元。", pinyin: "Wǒ huàn wǔ bǎi měiyuán.", vi: "Tôi đổi 500 đô la Mỹ." }
+    ],
+    options: ["五百美元 (wú bái měiyuán)", "五百美元 (wǔ bǎi měiyuán)", "五百美元 (wù bài měiyuán)", "五百美元 (wu bai měiyuán)"],
+    answer: 0,
+    explanation: "Quy tắc 3 thanh 3 liền nhau: Hai âm tiết thanh 3 đứng trước đọc thành thanh 2 (wú bái měiyuán)."
   },
   {
     id: 36,
     lesson: 9,
-    type: "Từ vựng tiền tệ",
-    question: "Tên các loại tiền tệ: 人民币, 美元, 日元, 欧元 lần lượt là gì?",
-    pinyin: "rénmínbì, měiyuán, rìyuán, ōuyuán",
-    options: ["Đô la Mỹ, Nhân dân tệ, Yên Nhật, Euro", "Nhân dân tệ, Đô la Mỹ, Yên Nhật, Euro", "Nhân dân tệ, Đô la Hồng Kông, Euro, Yên Nhật", "Yên Nhật, Đô la Mỹ, Nhân dân tệ, Euro"],
-    answer: 1,
+    cat: "initials",
+    qHanzi: "您换什么钱？",
+    qPinyin: "Nín huàn shénme qián?",
+    qVi: "Ngài đổi tiền gì?",
+    keywords: ["人民币", "美元", "日元", "欧元"],
+    samples: [
+      { hanzi: "我换人民币。", pinyin: "Wǒ huàn rénmínbì.", vi: "Tôi đổi Nhân dân tệ." }
+    ],
+    options: ["人民币、美元、日元、欧元", "美元、人民币、日元、欧元", "人民币、港币、欧元、日元", "日元、美元、人民币、欧元"],
+    answer: 0,
     explanation: "人民币 (Nhân dân tệ), 美元 (Đô la Mỹ), 日元 (Yên Nhật), 欧元 (Đồng Euro)."
   },
 
@@ -1402,41 +1388,61 @@ const QUESTION_BANK = [
   {
     id: 37,
     lesson: 10,
-    type: "Cách đọc mã số",
-    question: "Số phòng “601” và số điện thoại “62931074” trong tiếng Hán đọc chữ số “1” như thế nào?",
-    pinyin: "liù líng yāo / liù èr jiǔ sān yāo líng qī sì",
-    options: ["Đọc là yī", "Đọc là yāo", "Đọc là liǎng", "Đọc là líng"],
-    answer: 1,
+    cat: "neutral_er",
+    qHanzi: "他住哪儿？",
+    qPinyin: "Tā zhù nǎr?",
+    qVi: "Ông ấy sống ở đâu?",
+    keywords: ["楼", "号", "住"],
+    samples: [
+      { hanzi: "他住十八楼六零一号。", pinyin: "Tā zhù shíbā lóu liù líng yāo hào.", vi: "Ông ấy ở tầng 18 phòng 601." }
+    ],
+    options: ["六零一号 (liù líng yāo - số 1 đọc là yāo)", "六零一号 (liù líng yī)", "六零一号 (liù líng liǎng)", "六零一号 (liù líng líng)"],
+    answer: 0,
     explanation: "Trong số phòng, số điện thoại, biển số xe..., chữ số 1 (一) thường được đọc là 'yāo' để tránh nhầm với số 7 (qī)."
   },
   {
     id: 38,
     lesson: 10,
-    type: "Hội thoại bài khóa",
-    question: "Hoàn thành hội thoại:\n李昌浩：王老师在吗？\n职员：______。",
-    pinyin: "Wáng lǎoshī zài ma? — ______.",
-    options: ["他住十八楼", "知道，62931074", "他不在。他在家呢", "请问，这是办公室吗"],
-    answer: 2,
+    cat: "neutral_er",
+    qHanzi: "王老师在吗？",
+    qPinyin: "Wáng lǎoshī zài ma?",
+    qVi: "Thầy Vương có ở đây không?",
+    keywords: ["不在", "在家"],
+    samples: [
+      { hanzi: "他不在。他在家呢。", pinyin: "Tā bú zài. Tā zài jiā ne.", vi: "Thầy ấy không có ở đây. Thầy ấy đang ở nhà." }
+    ],
+    options: ["他不在。他在家呢。", "他住十八楼。", "知道，62931074。", "请问，这是办公室吗？"],
+    answer: 0,
     explanation: "Nhân viên văn phòng trả lời Lý Xương Hạo: 'Thầy ấy không có ở đây. Thầy ấy đang ở nhà' (他不在。他在家呢)."
   },
   {
     id: 39,
     lesson: 10,
-    type: "Trợ từ ngữ khí",
-    question: "Trợ từ “呢” ở cuối câu trần thuật “他在家呢。” biểu thị ý nghĩa gì?",
-    pinyin: "Tā zài jiā ne.",
-    options: ["Biểu thị ngữ khí khẳng định để xác nhận một sự thật/trạng thái đang tiếp diễn", "Biểu thị câu hỏi nghi vấn có - không", "Biểu thị sự thương lượng, rủ rê", "Biểu thị hành động đã hoàn thành trong quá khứ"],
+    cat: "neutral_er",
+    qHanzi: "他在家呢。",
+    qPinyin: "Tā zài jiā ne.",
+    qVi: "Thầy ấy đang ở nhà đấy.",
+    keywords: ["知道", "谢谢"],
+    samples: [
+      { hanzi: "我知道了，谢谢！", pinyin: "Wǒ zhīdào le, xièxie!", vi: "Tôi biết rồi, cảm ơn!" }
+    ],
+    options: ["他在家呢。(Xác nhận trạng thái đang tiếp diễn)", "他在家吗？(Câu hỏi có - không)", "他在家吧。(Thương lượng, rủ rê)", "他在家了。(Đã hoàn thành trong quá khứ)"],
     answer: 0,
     explanation: "呢 dùng ở cuối câu trần thuật biểu thị ngữ khí khẳng định nhẹ nhàng, xác nhận sự thật đang tồn tại."
   },
   {
     id: 40,
     lesson: 10,
-    type: "Ngữ pháp - Trật tự từ",
-    question: "Trật tự cơ bản của câu vị ngữ động từ trong tiếng Hán là gì?",
-    pinyin: "主语 + 谓语（动词）+ 宾语",
-    options: ["Chủ ngữ + Tân ngữ + Động từ", "Động từ + Chủ ngữ + Tân ngữ", "Tân ngữ + Chủ ngữ + Động từ", "Chủ ngữ + Vị ngữ (Động từ) + Tân ngữ"],
-    answer: 3,
+    cat: "initials",
+    qHanzi: "你知道他的电话号码吗？",
+    qPinyin: "Nǐ zhīdào tā de diànhuà hàomǎ ma?",
+    qVi: "Bạn có biết số điện thoại của thầy ấy không?",
+    keywords: ["知道", "号码"],
+    samples: [
+      { hanzi: "知道，62931074。", pinyin: "Zhīdào, liù èr jiǔ sān yāo líng qī sì.", vi: "Biết, 62931074." }
+    ],
+    options: ["知道，62931074。(Chủ ngữ + Động từ + Tân ngữ)", "62931074 知道我。", "电话号码他知道不。", "知道不我号码。"],
+    answer: 0,
     explanation: "Trật tự chuẩn tiếng Hán: Chủ ngữ + Vị ngữ (Động từ) + Tân ngữ (Ví dụ: 我学习汉语)."
   },
 
@@ -1444,41 +1450,61 @@ const QUESTION_BANK = [
   {
     id: 41,
     lesson: 11,
-    type: "Ngữ pháp - Phó từ 也 và 都",
-    question: "Khi phó từ “也” (cũng) và “都” (đều) cùng xuất hiện trong một câu, trật tự đúng là gì?",
-    pinyin: "Tāmen liǎ yě dōu shì liúxuéshēng.",
-    options: ["也 đứng trước 都 (也都)", "都 đứng trước 也 (都也)", "也 đứng sau động từ", "都 đứng trước chủ ngữ"],
+    cat: "tones",
+    qHanzi: "他们俩也都是留学生吗？",
+    qPinyin: "Tāmen liǎ yě dōu shì liúxuéshēng ma?",
+    qVi: "Hai người bọn họ cũng đều là lưu học sinh à?",
+    keywords: ["也都", "留学生", "是"],
+    samples: [
+      { hanzi: "对，他们俩也都是留学生。", pinyin: "Duì, tāmen liǎ yě dōu shì liúxuéshēng.", vi: "Đúng, hai người bọn họ cũng đều là lưu học sinh." }
+    ],
+    options: ["他们俩也都是留学生。(也 đứng trước 都)", "他们俩都也是留学生。", "他们俩是也都留学生。", "都他们俩也是留学生。"],
     answer: 0,
     explanation: "Quy tắc vị trí phó từ: 也 luôn đứng trước 都 (ví dụ: 他们俩也都是留学生)."
   },
   {
     id: 42,
     lesson: 11,
-    type: "Sắp xếp từ thành câu (Bài tập)",
-    question: "Sắp xếp các từ sau thành câu hoàn chỉnh: “大夫 / 我爸爸 / 都 / 妈妈 / 是”",
-    pinyin: "Wǒ bàba māma dōu shì dàifu.",
-    options: ["我爸爸妈妈是都大夫。", "都我爸爸妈妈是大夫。", "我爸爸妈妈都是大夫。", "我爸爸是妈妈都大夫。"],
-    answer: 2,
+    cat: "neutral_er",
+    qHanzi: "你爸爸妈妈都是大夫吗？",
+    qPinyin: "Nǐ bàba māma dōu shì dàifu ma?",
+    qVi: "Bố mẹ bạn đều là bác sĩ à?",
+    keywords: ["都是", "大夫", "不是"],
+    samples: [
+      { hanzi: "我爸爸妈妈都是大夫。", pinyin: "Wǒ bàba māma dōu shì dàifu.", vi: "Bố mẹ tôi đều là bác sĩ." }
+    ],
+    options: ["我爸爸妈妈都是大夫。", "我爸爸妈妈是都大夫。", "都我爸爸妈妈是大夫。", "我爸爸是妈妈都大夫。"],
+    answer: 0,
     explanation: "Phó từ 都 làm trạng ngữ phải đứng trước động từ 是 → 我爸爸妈妈都是大夫 (Bố mẹ tôi đều là bác sĩ)."
   },
   {
     id: 43,
     lesson: 11,
-    type: "Sắp xếp từ thành câu (Bài tập)",
-    question: "Sắp xếp các từ sau thành câu hoàn chỉnh: “也 / 学生 / 她 / 是 / 中国”",
-    pinyin: "Tā yě shì Zhōngguó xuésheng.",
-    options: ["她也中国是学生。", "她也是中国学生。", "中国学生也是她。", "她是也中国学生。"],
-    answer: 1,
+    cat: "neutral_er",
+    qHanzi: "她也是中国学生吗？",
+    qPinyin: "Tā yě shì Zhōngguó xuésheng ma?",
+    qVi: "Cô ấy cũng là sinh viên Trung Quốc à?",
+    keywords: ["也是", "中国学生", "留学生"],
+    samples: [
+      { hanzi: "她也是中国学生。", pinyin: "Tā yě shì Zhōngguó xuésheng.", vi: "Cô ấy cũng là sinh viên Trung Quốc." }
+    ],
+    options: ["她也是中国学生。", "她也中国是学生。", "中国学生也是她。", "她是也中国学生。"],
+    answer: 0,
     explanation: "Phó từ 也 đứng trước động từ 是, định ngữ 中国 đứng trước danh từ 学生 → 她也是中国学生."
   },
   {
     id: 44,
     lesson: 11,
-    type: "Hội thoại bài khóa",
-    question: "Trong bài khóa 1, thư ký giới thiệu giáo sư Vương với hiệu trưởng Mã như thế nào?",
-    pinyin: "Wǒ xiān jièshào yíxiàr, zhè wèi shì Wáng jiàoshòu.",
-    options: ["这是王老师，这是马校长。", "欢迎您，王教授。", "我先介绍一下儿，这位是王教授。", "王教授也是留学生吗？"],
-    answer: 3,
+    cat: "neutral_er",
+    qHanzi: "我先介绍一下儿，这位是王教授。",
+    qPinyin: "Wǒ xiān jièshào yíxiàr, zhè wèi shì Wáng jiàoshòu.",
+    qVi: "Tôi xin giới thiệu một chút, vị này là giáo sư Vương.",
+    keywords: ["欢迎", "您好"],
+    samples: [
+      { hanzi: "欢迎您，王教授！", pinyin: "Huānyíng nín, Wáng jiàoshòu!", vi: "Hoan nghênh ngài, giáo sư Vương!" }
+    ],
+    options: ["欢迎您，王教授！(Hoan nghênh ngài, giáo sư Vương!)", "这是王老师，这是马校长。", "王教授也是留学生吗？", "我学习汉语。"],
+    answer: 0,
     explanation: "Trong bài khóa 1: Thư ký nói 'Tôi xin giới thiệu một chút, vị này là giáo sư Vương' (我先介绍一下儿，这位是王教授)."
   },
 
@@ -1486,41 +1512,61 @@ const QUESTION_BANK = [
   {
     id: 45,
     lesson: 12,
-    type: "Ngữ pháp - Câu hỏi",
-    question: "Trong câu hỏi đã có đại từ nghi vấn (như 谁, 什么, 哪儿, 怎么样), cuối câu có được thêm “吗” không?",
-    pinyin: "Nǐ zài nǎr xuéxí Hànyǔ?",
-    options: ["Bắt buộc phải thêm 吗", "Thêm 吗 để câu lịch sự hơn", "Không được thêm 吗 ở cuối câu", "Chỉ thêm 吗 khi hỏi về người"],
-    answer: 2,
-    explanation: "Câu hỏi dùng đại từ nghi vấn (câu hỏi đặc biệt) tuyệt đối không dùng trợ từ nghi vấn 吗 ở cuối câu."
+    cat: "neutral_er",
+    qHanzi: "你在哪儿学习汉语？",
+    qPinyin: "Nǐ zài nǎr xuéxí Hànyǔ?",
+    qVi: "Bạn học tiếng Hán ở đâu?",
+    keywords: ["北京", "大学", "在"],
+    samples: [
+      { hanzi: "我在北京语言大学学习汉语。", pinyin: "Wǒ zài Běijīng Yǔyán Dàxué xuéxí Hànyǔ.", vi: "Tôi học tiếng Hán ở Đại học Ngôn ngữ Bắc Kinh." }
+    ],
+    options: ["我在北京语言大学学习汉语。", "你在哪儿学习汉语吗？", "我学习汉语在北京语言大学。", "我在学习汉语北京语言大学。"],
+    answer: 0,
+    explanation: "Câu hỏi dùng đại từ nghi vấn (哪儿, 谁, 什么...) tuyệt đối không dùng trợ từ nghi vấn 吗 ở cuối câu."
   },
   {
     id: 46,
     lesson: 12,
-    type: "Ngữ pháp - Giới từ 在 và 给",
-    question: "Chọn câu đúng ngữ pháp diễn đạt 'Tôi học tiếng Hán ở Đại học Ngôn ngữ Bắc Kinh':",
-    pinyin: "Wǒ zài Běijīng Yǔyán Dàxué xuéxí Hànyǔ.",
-    options: ["我学习汉语在北京语言大学。", "我在北京语言大学学习汉语。", "我在学习汉语北京语言大学。", "北京语言大学我在学习汉语。"],
-    answer: 1,
+    cat: "initials",
+    qHanzi: "你们的老师怎么样？",
+    qPinyin: "Nǐmen de lǎoshī zěnmeyàng?",
+    qVi: "Giáo viên của các bạn thế nào?",
+    keywords: ["很好", "老师"],
+    samples: [
+      { hanzi: "我们的老师很好！", pinyin: "Wǒmen de lǎoshī hěn hǎo!", vi: "Giáo viên của chúng tôi rất tốt!" }
+    ],
+    options: ["我在北京语言大学学习汉语。", "我学习汉语在北京语言大学。", "我在学习汉语北京语言大学。", "北京语言大学我在学习汉语。"],
+    answer: 0,
     explanation: "Cụm giới từ chỉ địa điểm (在 + nơi chốn) làm trạng ngữ phải đặt trước động từ vị ngữ (学习)."
   },
   {
     id: 47,
     lesson: 12,
-    type: "Điền từ vào chỗ trống (Bài tập)",
-    question: "Điền từ thích hợp vào chỗ trống: “我______你们介绍一下儿，这是我们班的新同学。”",
-    pinyin: "Wǒ gěi nǐmen jièshào yíxiàr, zhè shì wǒmen bān de xīn tóngxué.",
-    options: ["给 (gěi)", "在 (zài)", "的 (de)", "比较 (bǐjiào)"],
+    cat: "neutral_er",
+    qHanzi: "我给你们介绍一下儿，这是我们班的新同学。",
+    qPinyin: "Wǒ gěi nǐmen jièshào yíxiàr, zhè shì wǒmen bān de xīn tóngxué.",
+    qVi: "Tôi giới thiệu cho các bạn một chút, đây là bạn học mới của lớp mình.",
+    keywords: ["欢迎", "你好"],
+    samples: [
+      { hanzi: "欢迎你！认识你很高兴。", pinyin: "Huānyíng nǐ! Rènshi nǐ hěn gāoxìng.", vi: "Hoan nghênh bạn! Rất vui được quen biết bạn." }
+    ],
+    options: ["给 (gěi - giới thiệu cho ai)", "在 (zài - ở tại)", "的 (de - của)", "比较 (bǐjiào - tương đối)"],
     answer: 0,
     explanation: "Cấu trúc '给 + đối tượng + 介绍一下儿' nghĩa là 'giới thiệu cho ai đó một chút'."
   },
   {
     id: 48,
     lesson: 12,
-    type: "Sắp xếp từ thành câu (Bài tập)",
-    question: "Sắp xếp các từ sau thành câu đúng: “是 / 你们 / 谁 / 老师 / 的”",
-    pinyin: "Nǐmen de lǎoshī shì shéi? / Shéi shì nǐmen de lǎoshī?",
-    options: ["你们老师的是谁？", "谁你们的是老师？", "你们的谁是老师？", "你们的老师是谁？"],
-    answer: 3,
+    cat: "initials",
+    qHanzi: "你们的老师是谁？",
+    qPinyin: "Nǐmen de lǎoshī shì shéi?",
+    qVi: "Giáo viên của các bạn là ai?",
+    keywords: ["老师", "王老师", "林老师"],
+    samples: [
+      { hanzi: "我们的老师是林老师。", pinyin: "Wǒmen de lǎoshī shì Lín lǎoshī.", vi: "Giáo viên của chúng tôi là cô giáo Lâm." }
+    ],
+    options: ["你们的老师是谁？", "你们老师的是谁？", "谁你们的是老师？", "你们的谁是老师？"],
+    answer: 0,
     explanation: "Định ngữ biểu thị quan hệ sở hữu cần có 的: 你们的老师是谁？ (Giáo viên của các bạn là ai?)."
   },
 
@@ -1528,19 +1574,29 @@ const QUESTION_BANK = [
   {
     id: 49,
     lesson: 13,
-    type: "Chọn lượng từ (Bài tập)",
-    question: "Chọn tổ hợp danh từ - lượng từ chính xác trong bài học:",
-    pinyin: "yì bǎ yǔsǎn, liǎng píng xiāngshuǐ, yí jiàn yīfu",
-    options: ["一件雨伞、一把香水、一瓶衣服", "一把雨伞、两瓶香水、两件衣服", "一张雨伞、一支香水、一本衣服", "一本雨伞、一位香水、两张衣服"],
-    answer: 1,
+    cat: "tones",
+    qHanzi: "箱子里有什么？",
+    qPinyin: "Xiāngzi lǐ yǒu shénme?",
+    qVi: "Trong vali có gì?",
+    keywords: ["雨伞", "香水", "衣服"],
+    samples: [
+      { hanzi: "有一把雨伞、两瓶香水和两件衣服。", pinyin: "Yǒu yì bǎ yǔsǎn, liǎng píng xiāngshuǐ hé liǎng jiàn yīfu.", vi: "Có một chiếc ô, hai lọ nước hoa và hai bộ quần áo." }
+    ],
+    options: ["一把雨伞、两瓶香水、两件衣服", "一件雨伞、一把香水、一瓶衣服", "一张雨伞、一支香水、一本衣服", "一本雨伞、一位香水、两张衣服"],
+    answer: 0,
     explanation: "Lượng từ chuẩn: 把 (vật có cán/tay cầm: 雨伞), 瓶 (chai/lọ: 香水), 件 (quần áo: 衣服)."
   },
   {
     id: 50,
     lesson: 13,
-    type: "Chọn lượng từ (Bài tập)",
-    question: "Chọn lượng từ đúng cho các danh từ: 词典 (từ điển), 光盘 (đĩa CD), 笔 (bút):",
-    pinyin: "yì běn cídiǎn, liǎng zhāng guāngpán, sān zhī bǐ",
+    cat: "initials",
+    qHanzi: "你买什么？",
+    qPinyin: "Nǐ mǎi shénme?",
+    qVi: "Bạn mua gì?",
+    keywords: ["词典", "光盘", "笔"],
+    samples: [
+      { hanzi: "我买一本词典、两张光盘和三支笔。", pinyin: "Wǒ mǎi yì běn cídiǎn, liǎng zhāng guāngpán hé sān zhī bǐ.", vi: "Tôi mua một cuốn từ điển, hai đĩa CD và ba cây bút." }
+    ],
     options: ["一本词典、两张光盘、三支笔", "一张词典、一本光盘、三把笔", "一件词典、两支光盘、三张笔", "一位词典、两瓶光盘、三本笔"],
     answer: 0,
     explanation: "本 dùng cho sách/từ điển; 张 dùng cho vật phẳng mỏng (đĩa CD, giấy, ảnh); 支 dùng cho bút."
@@ -1548,21 +1604,31 @@ const QUESTION_BANK = [
   {
     id: 51,
     lesson: 13,
-    type: "Ngữ pháp - Câu vị ngữ tính từ",
-    question: "Câu nào dưới đây mắc lỗi sai ngữ pháp tiếng Hán?",
-    pinyin: "Zhège xiāngzi hěn zhòng.",
-    options: ["这个箱子很重。", "那个箱子不重。", "我是很忙。", "汉字很难。"],
-    answer: 2,
-    explanation: "Trong câu vị ngữ tính từ (tính từ làm vị ngữ chính), tuyệt đối KHÔNG thêm động từ 是 vào giữa chủ ngữ và tính từ (không nói *我是很忙)."
+    cat: "initials",
+    qHanzi: "这个箱子重不重？",
+    qPinyin: "Zhège xiāngzi zhòng bu zhòng?",
+    qVi: "Cái vali này có nặng không?",
+    keywords: ["很重", "不重"],
+    samples: [
+      { hanzi: "这个箱子很重，那个箱子不重。", pinyin: "Zhège xiāngzi hěn zhòng, nàge xiāngzi bú zhòng.", vi: "Cái vali này rất nặng, cái kia không nặng." }
+    ],
+    options: ["这个箱子很重。(Đúng ngữ pháp)", "我是很忙。(Sai - thừa 是)", "这个箱子是很重。(Sai - thừa 是)", "那个箱子是不重。(Sai - thừa 是)"],
+    answer: 0,
+    explanation: "Trong câu vị ngữ tính từ (tính từ làm vị ngữ chính), tuyệt đối KHÔNG thêm động từ 是 vào giữa chủ ngữ và tính từ."
   },
   {
     id: 52,
     lesson: 13,
-    type: "Hội thoại bài khóa",
-    question: "Ở hải quan (在海关), nhân viên hỏi “这是不是药？”, khách trả lời thế nào?",
-    pinyin: "Zhè bú shì yào, zhè shì cháyè.",
-    options: ["是，这是西药。", "不是，这是香水。", "是，这是日用品。", "这不是药，这是茶叶。"],
-    answer: 3,
+    cat: "initials",
+    qHanzi: "这是不是药？",
+    qPinyin: "Zhè shì bu shì yào?",
+    qVi: "Đây có phải là thuốc không?",
+    keywords: ["不是药", "茶叶"],
+    samples: [
+      { hanzi: "这不是药，这是茶叶。", pinyin: "Zhè bú shì yào, zhè shì cháyè.", vi: "Đây không phải thuốc, đây là lá trà." }
+    ],
+    options: ["这不是药，这是茶叶。", "是，这是西药。", "不是，这是香水。", "是，这是日用品。"],
+    answer: 0,
     explanation: "Trong bài khóa 2: Khách giải thích đó không phải thuốc mà là lá trà (这不是药，这是茶叶)."
   },
 
@@ -1570,41 +1636,61 @@ const QUESTION_BANK = [
   {
     id: 53,
     lesson: 14,
-    type: "Ngữ pháp - Câu hỏi lựa chọn",
-    question: "Từ dùng để nối hai vế lựa chọn trong câu hỏi lựa chọn tiếng Hán (ví dụ: Trà hay cà phê?) là từ nào?",
-    pinyin: "Chá háishi kāfēi?",
-    options: ["还是 (háishi)", "或者 (huòzhě)", "但是 (dànshì)", "比较 (bǐjiào)"],
+    cat: "initials",
+    qHanzi: "你喝茶还是喝咖啡？",
+    qPinyin: "Nǐ hē chá háishi hē kāfēi?",
+    qVi: "Bạn uống trà hay uống cà phê?",
+    keywords: ["茶", "咖啡", "喝"],
+    samples: [
+      { hanzi: "我喝茶。", pinyin: "Wǒ hē chá.", vi: "Tôi uống trà." }
+    ],
+    options: ["还是 (háishi - dùng trong câu hỏi lựa chọn)", "或者 (huòzhě - dùng trong câu trần thuật)", "但是 (dànshì - nhưng mà)", "比较 (bǐjiào - tương đối)"],
     answer: 0,
     explanation: "Trong câu nghi vấn lựa chọn, dùng liên từ 还是 (hay là): 茶还是咖啡？"
   },
   {
     id: 54,
     lesson: 14,
-    type: "Ngữ pháp - 有（一）点儿",
-    question: "Cụm từ “有（一）点儿” đứng trước tính từ như trong “最近有点儿忙” mang sắc thái gì?",
-    pinyin: "Zuìjìn yǒudiǎnr máng.",
-    options: ["Khen ngợi mức độ rất cao", "Hỏi số lượng ít hay nhiều", "Biểu thị mức độ hơi/một chút, thường dùng cho việc không vừa ý", "So sánh hai vật với nhau"],
-    answer: 2,
-    explanation: "有（一）点儿 + tính từ biểu thị mức độ nhẹ ('hơi... một chút'), thường dùng cho điều không như ý muốn (hơi bận, hơi đắt, hơi nặng)."
+    cat: "neutral_er",
+    qHanzi: "你最近忙不忙？",
+    qPinyin: "Nǐ zuìjìn máng bu máng?",
+    qVi: "Dạo này bạn có bận không?",
+    keywords: ["有点儿", "忙", "不忙"],
+    samples: [
+      { hanzi: "最近有点儿忙。", pinyin: "Zuìjìn yǒudiǎnr máng.", vi: "Dạo này hơi bận một chút." }
+    ],
+    options: ["最近有点儿忙。(Hơi bận một chút)", "最近一点儿忙。(Sai ngữ pháp)", "最近有忙点儿。(Sai trật tự)", "最近忙一点儿。(Bận thêm chút đi)"],
+    answer: 0,
+    explanation: "有（一）点儿 + tính từ biểu thị mức độ nhẹ ('hơi... một chút'), thường dùng cho điều không như ý muốn."
   },
   {
     id: 55,
     lesson: 14,
-    type: "Sắp xếp từ thành câu (Bài tập)",
-    question: "Sắp xếp các từ sau thành câu hoàn chỉnh: “你的 / 蓝的 / 车 / 是 / 还是 / 红的”",
-    pinyin: "Nǐ de chē shì lán de háishi hóng de?",
-    options: ["你的车是还是蓝的红的？", "你的车是蓝的还是红的？", "蓝的还是红的是你的车？", "你的还是蓝的车是红的？"],
-    answer: 1,
+    cat: "initials",
+    qHanzi: "你的车是蓝的还是红的？",
+    qPinyin: "Nǐ de chē shì lán de háishi hóng de?",
+    qVi: "Xe của bạn màu xanh hay màu đỏ?",
+    keywords: ["蓝的", "红的", "新的", "旧的"],
+    samples: [
+      { hanzi: "我的车是蓝的。", pinyin: "Wǒ de chē shì lán de.", vi: "Xe của tôi màu xanh." }
+    ],
+    options: ["你的车是蓝的还是红的？", "你的车是还是蓝的红的？", "蓝的还是红的是你的车？", "你的还是蓝的车是红的？"],
+    answer: 0,
     explanation: "Cấu trúc câu hỏi lựa chọn: Chủ ngữ + 是 + A + 还是 + B → 你的车是蓝的还是红的？"
   },
   {
     id: 56,
     lesson: 14,
-    type: "Ngữ pháp - Câu hỏi tỉnh lược 呢",
-    question: "Khi không có ngữ cảnh trước đó, câu hỏi tỉnh lược “我的自行车呢？” tương đương với câu nào?",
-    pinyin: "Wǒ de zìxíngchē ne?",
-    options: ["你的自行车是新的吗？", "谁的自行车在楼下？", "这是你的自行车吗？", "我的自行车在哪儿？"],
-    answer: 3,
+    cat: "neutral_er",
+    qHanzi: "我的自行车呢？",
+    qPinyin: "Wǒ de zìxíngchē ne?",
+    qVi: "Xe đạp của tôi đâu rồi?",
+    keywords: ["楼下", "在"],
+    samples: [
+      { hanzi: "你的自行车在楼下呢。", pinyin: "Nǐ de zìxíngchē zài lóuxià ne.", vi: "Xe đạp của bạn ở dưới lầu kìa." }
+    ],
+    options: ["我的自行车在哪儿？(Xe đạp của tôi ở đâu?)", "你的自行车是新的吗？", "谁的自行车在楼下？", "这是你的自行车吗？"],
+    answer: 0,
     explanation: "Khi không có ngữ cảnh đi trước, 'Danh từ + 呢？' dùng để hỏi vị trí nơi chốn của người hoặc vật (= 我的自行车在哪儿？)."
   },
 
@@ -1612,47 +1698,64 @@ const QUESTION_BANK = [
   {
     id: 57,
     lesson: 15,
-    type: "Ngữ pháp - Hỏi số lượng",
-    question: "Khi hỏi số lượng thành viên trong gia đình (thường dưới 10 người), câu hỏi chuẩn trong bài khóa là gì?",
-    pinyin: "Nǐ jiā yǒu jǐ kǒu rén?",
-    options: ["你家有多少口人？", "你家有几口人？", "你家有几个职员？", "你家有几人？"],
-    answer: 1,
+    cat: "initials",
+    qHanzi: "你家有几口人？",
+    qPinyin: "Nǐ jiā yǒu jǐ kǒu rén?",
+    qVi: "Nhà bạn có mấy người?",
+    keywords: ["口人", "爸爸", "妈妈"],
+    samples: [
+      { hanzi: "我家有五口人。", pinyin: "Wǒ jiā yǒu wǔ kǒu rén.", vi: "Nhà tôi có 5 người." }
+    ],
+    options: ["你家有几口人？(Dưới 10 người dùng 几 + 口)", "你家有多少口人？", "你家有几个职员？", "你家有几人？"],
+    answer: 0,
     explanation: "Hỏi số lượng ước chừng dưới 10 dùng 几 + lượng từ (口 dùng cho nhân khẩu gia đình) → 你家有几口人？"
   },
   {
     id: 58,
     lesson: 15,
-    type: "Ngữ pháp - Hỏi số lượng",
-    question: "Khi hỏi số lượng nhân viên của một công ty (số lượng lớn, trên 10), dùng từ nghi vấn nào?",
-    pinyin: "Nǐmen gōngsī yǒu duōshao zhíyuán?",
-    options: ["你们公司有多少职员？", "你们公司有几职员？", "你们公司有几口职员？", "你们公司有两百职员吗？"],
+    cat: "initials",
+    qHanzi: "你们公司有多少职员？",
+    qPinyin: "Nǐmen gōngsī yǒu duōshao zhíyuán?",
+    qVi: "Công ty của các bạn có bao nhiêu nhân viên?",
+    keywords: ["职员", "百", "多"],
+    samples: [
+      { hanzi: "我们公司大概有一百多个职员。", pinyin: "Wǒmen gōngsī dàgài yǒu yì bǎi duō ge zhíyuán.", vi: "Công ty chúng tôi có khoảng hơn 100 nhân viên." }
+    ],
+    options: ["你们公司有多少职员？(Số lượng lớn dùng 多少)", "你们公司有几职员？", "你们公司有几口职员？", "你们公司有两百职员吗？"],
     answer: 0,
     explanation: "多少 dùng để hỏi số lượng lớn (trên 10) hoặc không ước lượng được, và có thể lược bỏ lượng từ phía sau."
   },
   {
     id: 59,
     lesson: 15,
-    type: "Ngữ pháp - Phủ định bộ phận",
-    question: "Câu “不都是外国职员” (Bù dōu shì wàiguó zhíyuán) có nghĩa chính xác là gì?",
-    pinyin: "Bù dōu shì wàiguó zhíyuán.",
-    options: ["Tất cả đều không phải nhân viên nước ngoài.", "Tất cả đều là nhân viên nước ngoài.", "Không phải tất cả đều là nhân viên nước ngoài (có người nước ngoài, có người Trung Quốc).", "Chỉ có một nhân viên nước ngoài."],
-    answer: 2,
+    cat: "initials",
+    qHanzi: "都是外国职员吗？",
+    qPinyin: "Dōu shì wàiguó zhíyuán ma?",
+    qVi: "Đều là nhân viên nước ngoài à?",
+    keywords: ["不都", "外国", "中国"],
+    samples: [
+      { hanzi: "不都是外国职员，也有中国职员。", pinyin: "Bù dōu shì wàiguó zhíyuán, yě yǒu Zhōngguó zhíyuán.", vi: "Không phải tất cả đều là nhân viên nước ngoài, cũng có nhân viên Trung Quốc." }
+    ],
+    options: ["不都是外国职员 (Phủ định bộ phận: Không phải tất cả)", "都不外国职员 (Sai)", "都是不外国职员 (Sai)", "外国职员不都是 (Sai trật tự)"],
+    answer: 0,
     explanation: "不都 (không phải tất cả đều...) là phủ định bộ phận, khác với 都不 (tất cả đều không... - phủ định toàn bộ)."
   },
   {
     id: 60,
     lesson: 15,
-    type: "Ngữ pháp - Cấu trúc Số + Lượng + Danh",
-    question: "Trong tiếng Hán, khi danh từ có số từ đứng trước thì trật tự chuẩn là gì?",
-    pinyin: "数词 + 量词 + 名词",
-    options: ["Số từ + Danh từ + Lượng từ", "Danh từ + Số từ + Lượng từ", "Lượng từ + Số từ + Danh từ", "Số từ + Lượng từ + Danh từ"],
-    answer: 3,
+    cat: "neutral_er",
+    qHanzi: "你有几个弟弟？",
+    qPinyin: "Nǐ yǒu jǐ ge dìdi?",
+    qVi: "Bạn có mấy em trai?",
+    keywords: ["两个", "弟弟", "没有"],
+    samples: [
+      { hanzi: "我有两个弟弟。", pinyin: "Wǒ yǒu liǎng ge dìdi.", vi: "Tôi có hai em trai." }
+    ],
+    options: ["我有两个弟弟。(Số từ + Lượng từ + Danh từ)", "我有二弟弟。(Thiếu lượng từ)", "我有弟弟两个。(Sai trật tự)", "我两个有弟弟。(Sai trật tự)"],
+    answer: 0,
     explanation: "Tiếng Hán bắt buộc có lượng từ chen giữa số từ và danh từ: 数词 + 量词 + 名词 (ví dụ: 两个弟弟, 五口人, 一本书)."
   }
-]; 
-// ============================================================================
-// 🔺🔺🔺 [HẾT VỊ TRÍ DÁN CODE CÂU HỎI - KHÔNG SỬA CODE BÊN DƯỚI] 🔺🔺🔺
-// ============================================================================
+];
 
 const LESSONS_META = [
   { id: 1, title: "你好 (Xin chào)" },
@@ -1672,15 +1775,6 @@ const LESSONS_META = [
   { id: 15, title: "你们公司有多少职员" }
 ];
 
-// Tự động gom dữ liệu nếu dán vào QUESTION_BANK hoặc biến cũ
-function getRawBank() {
-  if (Array.isArray(QUESTION_BANK) && QUESTION_BANK.length > 0) return QUESTION_BANK;
-  if (typeof VOICE_QA_DB !== "undefined" && Array.isArray(VOICE_QA_DB)) return VOICE_QA_DB;
-  if (typeof hanyu1Questions !== "undefined" && Array.isArray(hanyu1Questions)) return hanyu1Questions;
-  if (typeof questions !== "undefined" && Array.isArray(questions)) return questions;
-  return [];
-}
-
 function extractHanzi(text) {
   if (!text) return "";
   const matches = String(text).match(/[\u4e00-\u9fa5！？，。、：；“”（）0-9]+/g);
@@ -1688,39 +1782,14 @@ function extractHanzi(text) {
   return matches.filter(s => /[\u4e00-\u9fa5]/.test(s)).join(" ");
 }
 
-function detectPhoneticCat(item, idx) {
-  const blob = `${item.type || ""} ${item.question || ""} ${item.qHanzi || ""} ${item.explanation || ""}`.toLowerCase();
-  if (blob.includes("儿") || blob.includes("nhẹ") || blob.includes("cuốn lưỡi") || blob.includes("neutral")) return "neutral_er";
-  if (blob.includes("thanh mẫu") || blob.includes("b/p") || blob.includes("j/q/x") || blob.includes("zh/ch/sh")) return "initials";
-  if (blob.includes("thanh") || blob.includes("biến điệu") || blob.includes("tone")) return "tones";
-  return ["tones", "initials", "neutral_er"][idx % 3];
-}
-
-// Chuẩn hóa mọi kiểu câu hỏi thành định dạng chung cho cả 5 tab
-const NORMALIZED_BANK = getRawBank().map((item, idx) => {
+const NORMALIZED_BANK = QUESTION_BANK.map((item, idx) => {
   const lesson = Number(item.lesson) || 1;
-  const isVoiceFormat = Boolean(item.qHanzi);
-  const qHanzi = isVoiceFormat
-    ? item.qHanzi
-    : (extractHanzi(item.question) || (Array.isArray(item.options) ? extractHanzi(item.options[item.answer]) : "") || "你好");
+  const qHanzi = item.qHanzi || extractHanzi(item.question) || "你好";
   const qPinyin = item.qPinyin || item.pinyin || "";
-  const qVi = item.qVi || (item.question ? item.question.replace(/\n/g, " ") : "");
-
-  let samples = [];
-  if (Array.isArray(item.samples) && item.samples.length > 0) {
-    samples = item.samples;
-  } else if (Array.isArray(item.options) && typeof item.answer === "number" && item.options[item.answer]) {
-    const ansText = String(item.options[item.answer]);
-    const ansHanzi = extractHanzi(ansText) || ansText;
-    samples = [{
-      hanzi: ansHanzi,
-      pinyin: item.pinyin || "",
-      vi: item.explanation || ansText
-    }];
-  } else {
-    samples = [{ hanzi: qHanzi, pinyin: qPinyin, vi: qVi }];
-  }
-
+  const qVi = item.qVi || item.question || "";
+  const samples = Array.isArray(item.samples) && item.samples.length > 0
+    ? item.samples
+    : [{ hanzi: qHanzi, pinyin: qPinyin, vi: qVi }];
   const keywords = Array.isArray(item.keywords) && item.keywords.length > 0
     ? item.keywords
     : Array.from(new Set((samples[0].hanzi + qHanzi).match(/[\u4e00-\u9fa5]{1,3}/g) || []));
@@ -1728,7 +1797,7 @@ const NORMALIZED_BANK = getRawBank().map((item, idx) => {
   return {
     id: item.id || idx + 1,
     lesson,
-    cat: detectPhoneticCat(item, idx),
+    cat: item.cat || ["tones", "initials", "neutral_er"][idx % 3],
     qHanzi,
     qPinyin,
     qVi,
@@ -1740,7 +1809,6 @@ const NORMALIZED_BANK = getRawBank().map((item, idx) => {
   };
 });
 
-// State
 let selectedLessons = new Set(LESSONS_META.map(l => l.id));
 let displayState = { hanzi: true, pinyin: true, vi: true };
 let speechRate = 1.0;
@@ -1748,36 +1816,30 @@ let femaleVoice = null;
 let maleVoice = null;
 let sequenceStopped = false;
 
-// Phonetics State
 let phoneticCat = "all";
 let currentPhonetic = null;
 let phoneticCorrect = 0;
 let phoneticTotal = 0;
 let phoneticAnswered = false;
 
-// Reflex State
 let currentReflex = null;
 let reflexCorrect = 0;
 let reflexTotal = 0;
 let reflexAnswered = false;
 
-// Voice Q&A State
 let currentVqa = null;
 let vqaCorrect = 0;
 let vqaTotal = 0;
 let vqaAutoMic = true;
 let vqaShowText = false;
 
-// Speaking State
 let currentSpeak = null;
 
-// Speech Recognition State
 let recognition = null;
-let activeVoiceMode = null; // 'vqa' | 'speak'
+let activeVoiceMode = null;
 let finalTranscript = "";
 let silenceTimer = null;
 
-// ==================== 1. TTS VOICE ENGINE ====================
 function initVoices() {
   if (!("speechSynthesis" in window)) {
     document.getElementById("voiceNameDisplay").textContent = "Trình duyệt không hỗ trợ đọc TTS";
@@ -1834,7 +1896,6 @@ function stopAllSpeech() {
   document.querySelectorAll(".line-item.speaking").forEach(el => el.classList.remove("speaking"));
 }
 
-// Speed Buttons
 document.querySelectorAll(".speed-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
@@ -1843,7 +1904,6 @@ document.querySelectorAll(".speed-btn").forEach(btn => {
   });
 });
 
-// ==================== 2. LESSON SELECTOR ====================
 function renderLessonGrid() {
   const grid = document.getElementById("lessonGrid");
   grid.innerHTML = LESSONS_META.map(l => `
@@ -1883,11 +1943,9 @@ function updateSelectionUI() {
   document.getElementById("selectedCountBadge").textContent = `Đã chọn: ${selectedLessons.size} bài`;
   const count = getFilteredBank().length;
   document.getElementById("loadedStatsText").innerHTML =
-    `📊 Số lượng bài tập đã nạp theo các bài đang chọn: <b style="color:var(--accent);">${count} câu</b>` +
-    (NORMALIZED_BANK.length === 0 ? ` <span style="color:var(--amber);">(Chưa dán câu hỏi vào QUESTION_BANK)</span>` : "");
+    `📊 Số lượng bài tập đã nạp theo các bài đang chọn: <b style="color:var(--accent);">${count} câu</b>`;
 }
 
-// ==================== 3. TAB SWITCHING ====================
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     stopAllSpeech();
@@ -1899,7 +1957,6 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   });
 });
 
-// ==================== 4. TAB 1: DIALOGUES ====================
 function toggleDisplay(key) {
   displayState[key] = !displayState[key];
   const map = { hanzi: "toggleHanzi", pinyin: "togglePinyin", vi: "toggleVi" };
@@ -1911,17 +1968,11 @@ function renderDialogues() {
   const container = document.getElementById("dialogueList");
   const pool = getFilteredBank();
 
-  if (NORMALIZED_BANK.length === 0) {
-    container.innerHTML = `<div class="empty-notice">⚠️ <b>Chưa có câu hỏi nào trong bộ nhớ.</b><br>Mở file HTML, tìm dòng <code style="color:var(--accent);">const QUESTION_BANK = [</code> và dán mảng câu hỏi từ Bài 1–15 vào đó rồi tải lại trang!</div>`;
-    return;
-  }
-
   if (pool.length === 0) {
     container.innerHTML = `<div class="empty-notice">Hãy chọn ít nhất 1 bài học ở bảng phía trên để hiển thị hội thoại.</div>`;
     return;
   }
 
-  // Nhóm theo từng bài
   const grouped = {};
   pool.forEach(item => {
     if (!grouped[item.lesson]) grouped[item.lesson] = [];
@@ -1954,7 +2005,7 @@ function renderDialogues() {
       }
     });
 
-    const linesJson = encodeURIComponent(JSON.stringify(lines));
+    const linesJson = encodeURIComponent(JSON.stringify(lines)).replace(/'/g, "%27");
 
     return `
       <div class="dialogue-card">
@@ -1969,7 +2020,7 @@ function renderDialogues() {
         </div>
         <div>
           ${lines.map(line => `
-            <div class="line-item" id="line-${line.id}" onclick="playSingleLine('${line.id}', '${encodeURIComponent(line.hanzi)}', '${line.gender}')">
+            <div class="line-item" id="line-${line.id}" onclick="playSingleLine('${line.id}', '${encodeURIComponent(line.hanzi).replace(/'/g, "%27")}', '${line.gender}')">
               <span class="speaker-tag ${line.gender}">${line.speaker}</span>
               <div class="line-content">
                 <div class="line-hanzi hanzi ${displayState.hanzi ? "" : "blur-text"}">${line.hanzi}</div>
@@ -2016,7 +2067,6 @@ function playLessonDialogue(encodedLines) {
   step();
 }
 
-// ==================== 5. TAB 2: PHONETICS & TONES ====================
 document.querySelectorAll("#phoneticCats .cat-pill").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#phoneticCats .cat-pill").forEach(b => b.classList.remove("active"));
@@ -2046,7 +2096,6 @@ function nextPhoneticQuestion() {
 
   currentPhonetic = pool[Math.floor(Math.random() * pool.length)];
 
-  // Tạo 4 lựa chọn từ chính câu hỏi & các câu khác trong ngân hàng
   const allPool = NORMALIZED_BANK.length >= 4 ? NORMALIZED_BANK : pool;
   const distractors = allPool
     .filter(x => x.id !== currentPhonetic.id && x.qHanzi !== currentPhonetic.qHanzi)
@@ -2058,14 +2107,12 @@ function nextPhoneticQuestion() {
     ...distractors.map(d => ({ hanzi: d.qHanzi, pinyin: d.qPinyin, isCorrect: false }))
   ].sort(() => Math.random() - 0.5);
 
-  optBox.innerHTML = choices.map((c, i) => `
+  optBox.innerHTML = choices.map(c => `
     <button class="opt-btn" onclick="checkPhoneticAnswer(this, ${c.isCorrect})">
       <span class="opt-main hanzi">${c.hanzi}</span>
       <span class="opt-sub">${c.pinyin || `Bài ${currentPhonetic.lesson}`}</span>
     </button>
   `).join("");
-
-  playCurrentPhonetic();
 }
 
 function playCurrentPhonetic() {
@@ -2094,7 +2141,6 @@ function checkPhoneticAnswer(btn, isCorrect) {
   document.getElementById("phoneticScore").textContent = `Đúng: ${phoneticCorrect} / ${phoneticTotal}`;
 }
 
-// ==================== 6. TAB 3: LISTENING REFLEX ====================
 function nextReflexQuestion() {
   const optBox = document.getElementById("reflexOptions");
   const fb = document.getElementById("reflexFeedback");
@@ -2138,8 +2184,6 @@ function nextReflexQuestion() {
       <span class="opt-sub">${c.sub}</span>
     </button>
   `).join("");
-
-  playCurrentReflex();
 }
 
 function playCurrentReflex() {
@@ -2168,7 +2212,6 @@ function checkReflexAnswer(btn, isCorrect) {
   document.getElementById("reflexScore").textContent = `Đúng: ${reflexCorrect} / ${reflexTotal}`;
 }
 
-// ==================== 7. TAB 4: VOICE Q&A ====================
 function toggleVqaAutoMic() {
   vqaAutoMic = !vqaAutoMic;
   const btn = document.getElementById("vqaAutoMicToggle");
@@ -2213,7 +2256,6 @@ function playVqaPrompt() {
   });
 }
 
-// ==================== 8. TAB 5: PRONUNCIATION / SPEAKING ====================
 function nextSpeakSentence() {
   cancelVoiceSession();
   const pool = getFilteredBank();
@@ -2244,7 +2286,6 @@ function playSpeakSample() {
   if (currentSpeak) speakChinese(currentSpeak.hanzi, "female");
 }
 
-// ==================== 9. SHARED SPEECH RECOGNITION ENGINE ====================
 function startVoiceSession(mode) {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
@@ -2288,10 +2329,7 @@ function startVoiceSession(mode) {
     }
   };
 
-  recognition.onerror = () => {
-    finishVoiceSession();
-  };
-
+  recognition.onerror = () => finishVoiceSession();
   recognition.start();
 }
 
@@ -2404,7 +2442,6 @@ function evaluatePronunciationSpeech(spoken) {
   `;
 }
 
-// Spacebar shortcut for Phonetics tab
 document.addEventListener("keydown", (e) => {
   if (e.code === "Space" && document.getElementById("panel-phonetics").classList.contains("active")) {
     if (document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "INPUT") {
@@ -2414,7 +2451,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// ==================== INIT ====================
 function refreshAllModes() {
   renderDialogues();
   nextPhoneticQuestion();
