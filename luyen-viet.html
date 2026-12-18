@@ -73,6 +73,7 @@
             <option value="review">Cần ôn lại</option>
             <option value="done">Đã thuộc</option>
           </select>
+          <input id="charSearchInput" type="text" oninput="applyFilters()" placeholder="Tìm chữ / pinyin..." class="w-36 sm:w-44 rounded-xl border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-3 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-cinnabar-500/40" />
           <button onclick="shuffleList()" class="px-3 py-2 rounded-xl bg-paper-100 dark:bg-stone-800 hover:bg-paper-200 dark:hover:bg-stone-700 text-xs font-semibold transition">🔀 Xáo trộn</button>
         </div>
 
@@ -207,191 +208,26 @@
 
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 px-4 py-2 rounded-2xl bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-xs font-semibold shadow-xl"></div>
 
+  <script src="vocab-data.js"></script>
   <script>
     // =========================================================================
-    // DỮ LIỆU CHỮ HÁN BÀI 1 – 15 (KÈM MẸO NHỚ & BỘ THỦ)
+    // DỮ LIỆU CHỮ HÁN BÀI 1 – 15 ĐỒNG BỘ TỪ vocab-data.js
     // =========================================================================
-    const CHAR_DATA = [
-      // Bài 1
-      { l: 1, c: '你', py: 'nǐ', vi: 'bạn, cậu', w: '你好 (xin chào)', hint: 'Bộ Nhân đứng (亻) + 尔 (nhĩ): người đối diện là bạn. (7 nét)' },
-      { l: 1, c: '好', py: 'hǎo', vi: 'tốt, khỏe', w: '你好 (xin chào)', hint: 'Bộ Nữ (女) + Tử (子): có con gái, con trai cạnh nhau là tốt đẹp. (6 nét)' },
-      { l: 1, c: '您', py: 'nín', vi: 'ngài, ông/bà', w: '您好 (chào ngài)', hint: 'Chữ 你 đặt trên bộ Tâm (心): để bạn ở trong tim là kính trọng. (11 nét)' },
-      { l: 1, c: '不', py: 'bù', vi: 'không', w: '不好 (không tốt)', hint: '4 nét: ngang, phẩy, sổ, chấm. Biến thành bú trước thanh 4.' },
-      { l: 1, c: '大', py: 'dà', vi: 'to, lớn', w: '不大 (không lớn)', hint: 'Hình người dang rộng hai tay hai chân: rất to lớn. (3 nét)' },
-      { l: 1, c: '口', py: 'kǒu', vi: 'miệng, nhân khẩu', w: '几口人 (mấy người)', hint: 'Hình cái miệng vuông. Viết sổ, ngang gập, ngang đáy đóng lại. (3 nét)' },
-      { l: 1, c: '白', py: 'bái', vi: 'trắng', w: '白色 (màu trắng)', hint: 'Chữ 日 thêm một nét phẩy ở trên đầu giống tia sáng trắng. (5 nét)' },
-      { l: 1, c: '女', py: 'nǚ', vi: 'nữ, con gái', w: '女孩 (cô gái)', hint: '3 nét: phẩy chấm, phẩy, ngang. Viết nét ngang sau cùng.' },
-      { l: 1, c: '马', py: 'mǎ', vi: 'con ngựa', w: '马马虎虎 (tạm tạm)', hint: 'Hình con ngựa có bờm và 4 chân gộp thành 1 nét ngang. (3 nét)' },
-      // Bài 2
-      { l: 2, c: '忙', py: 'máng', vi: 'bận rộn', w: '很忙 (rất bận)', hint: 'Bộ Tâm đứng (忄) + 亡 (mất): bận đến đánh mất cả tâm trí. (6 nét)' },
-      { l: 2, c: '吗', py: 'ma', vi: 'không? (nghi vấn)', w: '好吗 (khỏe không?)', hint: 'Bộ Khẩu (口) + 马 (mǎ): thêm miệng hỏi đặt cuối câu. (6 nét)' },
-      { l: 2, c: '很', py: 'hěn', vi: 'rất', w: '很好 (rất tốt)', hint: 'Bộ Xích (彳) + 艮 (cấn): phó từ chỉ mức độ rất hay dùng. (9 nét)' },
-      { l: 2, c: '汉', py: 'Hàn', vi: 'Hán (tiếng Hán)', w: '汉语 (tiếng Hán)', hint: 'Bộ Thủy (氵) + 又 (hựu): sông Hán ngày xưa. (5 nét)' },
-      { l: 2, c: '语', py: 'yǔ', vi: 'ngôn ngữ', w: '汉语 (tiếng Hán)', hint: 'Bộ Ngôn (讠) + 吾 (tôi): lời nói của mình. (9 nét)' },
-      { l: 2, c: '难', py: 'nán', vi: 'khó', w: '不太难 (không khó lắm)', hint: 'Chữ 又 bên trái + bộ Chuy (隹) con chim đuôi ngắn. (10 nét)' },
-      { l: 2, c: '太', py: 'tài', vi: 'quá, lắm', w: '太好了 (tốt quá)', hint: 'Chữ 大 (lớn) thêm một dấu chấm dưới: quá lớn. (4 nét)' },
-      { l: 2, c: '他', py: 'tā', vi: 'anh ấy, ông ấy', w: '他们 (họ)', hint: 'Bộ Nhân đứng (亻) + 也 (dã): người khác phái nam. (5 nét)' },
-      { l: 2, c: '她', py: 'tā', vi: 'cô ấy, bà ấy', w: '她们 (các cô ấy)', hint: 'Bộ Nữ (女) + 也 (dã): người phụ nữ kia. (6 nét)' },
-      // Bài 3
-      { l: 3, c: '明', py: 'míng', vi: 'sáng, mai', w: '明天 (ngày mai)', hint: 'Bộ Nhật (日) + Nguyệt (月): mặt trời và mặt trăng cùng sáng. (8 nét)' },
-      { l: 3, c: '天', py: 'tiān', vi: 'trời, ngày', w: '今天 (hôm nay)', hint: 'Trên chữ 大 (người) có nét ngang: bầu trời trên đầu. (4 nét)' },
-      { l: 3, c: '见', py: 'jiàn', vi: 'gặp, thấy', w: '明天见 (mai gặp)', hint: 'Mắt (目 giản thể) có hai chân đi gặp gỡ. (4 nét)' },
-      { l: 3, c: '学', py: 'xué', vi: 'học', w: '学习 (học tập)', hint: 'Đứa trẻ (子) ngồi dưới mái nhà học bài. (8 nét)' },
-      { l: 3, c: '去', py: 'qù', vi: 'đi', w: '去银行 (đi ngân hàng)', hint: 'Bộ Thổ (土) trên + nét gập chấm dưới. (5 nét)' },
-      { l: 3, c: '信', py: 'xìn', vi: 'thư, tin tưởng', w: '寄信 (gửi thư)', hint: 'Bộ Nhân đứng (亻) + Ngôn (言): lời nói đáng tin. (9 nét)' },
-      { l: 3, c: '钱', py: 'qián', vi: 'tiền', w: '取钱 (rút tiền)', hint: 'Bộ Kim (钅) kim loại + phần 戋 bên phải. (10 nét)' },
-      // Bài 4
-      { l: 4, c: '今', py: 'jīn', vi: 'nay, hiện tại', w: '今天 (hôm nay)', hint: 'Mái nhà 人 che chấm bên trong, dưới là ngang gập. (4 nét)' },
-      { l: 4, c: '哪', py: 'nǎ', vi: 'nào, đâu', w: '哪儿 (ở đâu)', hint: 'Bộ Khẩu (口) + 那 (đó): mở miệng hỏi ở chỗ nào. (9 nét)' },
-      { l: 4, c: '我', py: 'wǒ', vi: 'tôi, mình', w: '我们 (chúng tôi)', hint: '7 nét: phẩy, ngang, sổ móc, hất, nghiêng móc, phẩy, chấm.' },
-      { l: 4, c: '回', py: 'huí', vi: 'về, quay lại', w: '回学校 (về trường)', hint: 'Ô vuông 口 nhỏ lồng trong ô vuông lớn (vào trước đóng sau). (6 nét)' },
-      { l: 4, c: '再', py: 'zài', vi: 'lại, lần nữa', w: '再见 (tạm biệt)', hint: 'Hẹn gặp lại lần nữa. Chú ý viết khung rồi nét sổ giữa, ngang dài cuối. (6 nét)' },
-      { l: 4, c: '校', py: 'xiào', vi: 'trường học', w: '学校 (trường học)', hint: 'Bộ Mộc (木) + 交 (giao): nơi cây tri thức giao thoa. (10 nét)' },
-      // Bài 5
-      { l: 5, c: '这', py: 'zhè', vi: 'này, đây', w: '这是 (đây là)', hint: 'Bộ Văn (文) trước, bộ Quai xước (辶) viết sau cùng. (7 nét)' },
-      { l: 5, c: '是', py: 'shì', vi: 'là, đúng', w: '不是 (không phải)', hint: 'Trên là 日 (mặt trời), dưới là 疋 biến thể. (9 nét)' },
-      { l: 5, c: '老', py: 'lǎo', vi: 'già, lâu, thầy', w: '老师 (thầy giáo)', hint: 'Bộ Lão (老): có nét phẩy chéo dài qua. (6 nét)' },
-      { l: 5, c: '师', py: 'shī', vi: 'thầy, sư phụ', w: '老师 (thầy giáo)', hint: 'Bên trái sổ+phẩy, bên phải chữ 币. (6 nét)' },
-      { l: 5, c: '请', py: 'qǐng', vi: 'mời, xin', w: '请进 (mời vào)', hint: 'Bộ Ngôn (讠) + 青 (qīng): nói lời mời lịch sự. (10 nét)' },
-      { l: 5, c: '坐', py: 'zuò', vi: 'ngồi', w: '请坐 (mời ngồi)', hint: 'Hai người (人人) cùng ngồi trên nền đất (土). (7 nét)' },
-      { l: 5, c: '喝', py: 'hē', vi: 'uống', w: '喝茶 (uống trà)', hint: 'Bộ Khẩu (口) + 曷: dùng miệng để uống. (12 nét)' },
-      { l: 5, c: '茶', py: 'chá', vi: 'trà', w: '绿茶 (trà xanh)', hint: 'Bộ Thảo (艹) cỏ + 人 (người) + 木 (cây): cây lá pha trà. (9 nét)' },
-      { l: 5, c: '谢', py: 'xiè', vi: 'cảm ơn', w: '谢谢 (cảm ơn)', hint: 'Bộ Ngôn (讠) + 身 (thân) + 寸 (tấc): cúi mình cảm ơn. (12 nét)' },
-      // Bài 6
-      { l: 6, c: '问', py: 'wèn', vi: 'hỏi', w: '请问 (xin hỏi)', hint: 'Cái miệng (口) thò vào cánh cửa (门) để hỏi. (6 nét)' },
-      { l: 6, c: '贵', py: 'guì', vi: 'quý, đắt', w: '贵姓 (quý danh)', hint: 'Trên 中 + một ngang + dưới 贝 (vỏ sò/tiền). (9 nét)' },
-      { l: 6, c: '叫', py: 'jiào', vi: 'gọi, tên là', w: '叫什么 (tên gì)', hint: 'Bộ Khẩu (口) + 丩. (5 nét)' },
-      { l: 6, c: '名', py: 'míng', vi: 'tên, danh', w: '名字 (tên)', hint: 'Chữ 夕 (chiều tối) + 口 (miệng): tối phải xưng tên. (6 nét)' },
-      { l: 6, c: '国', py: 'guó', vi: 'nước, quốc gia', w: '中国 (Trung Quốc)', hint: 'Viên ngọc (玉) được bảo vệ trong đường biên giới (口). (8 nét)' },
-      { l: 6, c: '中', py: 'Zhōng', vi: 'giữa, Trung', w: '中国 (Trung Quốc)', hint: 'Khung 口 rồi 1 nét sổ thẳng xuyên chính giữa. (4 nét)' },
-      { l: 6, c: '人', py: 'rén', vi: 'người', w: '中国人 (người TQ)', hint: '2 nét: phẩy trước, mác sau tựa vào nhau.' },
-      { l: 6, c: '书', py: 'shū', vi: 'sách', w: '看书 (đọc sách)', hint: '4 nét: ngang gập, ngang gập móc, sổ thẳng, chấm trên.' },
-      { l: 6, c: '谁', py: 'shéi', vi: 'ai', w: '他是谁 (anh ấy là ai)', hint: 'Bộ Ngôn (讠) + 隹 (chim). (10 nét)' },
-      { l: 6, c: '朋', py: 'péng', vi: 'bạn bè', w: '朋友 (bạn bè)', hint: 'Hai chữ 月 đứng cạnh nhau như hai người bạn kề vai. (8 nét)' },
-      // Bài 7
-      { l: 7, c: '午', py: 'wǔ', vi: 'buổi trưa', w: '中午 (buổi trưa)', hint: '4 nét: phẩy, ngang, ngang, sổ (sổ không thò lên trên).' },
-      { l: 7, c: '吃', py: 'chī', vi: 'ăn', w: '吃饭 (ăn cơm)', hint: 'Bộ Khẩu (口) + 乞. (6 nét)' },
-      { l: 7, c: '饭', py: 'fàn', vi: 'cơm, bữa ăn', w: '米饭 (cơm)', hint: 'Bộ Thực (饣) đồ ăn + 反 (fǎn). (7 nét)' },
-      { l: 7, c: '米', py: 'mǐ', vi: 'gạo', w: '米饭 (cơm trắng)', hint: 'Chấm phẩy trên + 木 (cây lúa): hạt gạo rơi quanh. (6 nét)' },
-      { l: 7, c: '要', py: 'yào', vi: 'muốn, cần', w: '你要什么 (bạn cần gì)', hint: 'Trên giống bộ Tây (西 biến thể), dưới là Nữ (女). (9 nét)' },
-      { l: 7, c: '个', py: 'gè', vi: 'cái (lượng từ)', w: '一个人 (1 người)', hint: 'Hình mái tre: phẩy, mác, sổ ở giữa. (3 nét)' },
-      { l: 7, c: '碗', py: 'wǎn', vi: 'cái bát', w: '一碗汤 (1 bát canh)', hint: 'Bộ Thạch (石) đá/sứ + 宛: cái bát sứ. (13 nét)' },
-      { l: 7, c: '汤', py: 'tāng', vi: 'canh, súp', w: '鸡蛋汤 (canh trứng)', hint: 'Bộ Thủy (氵) nước nóng + 扬 (bỏ 扌). (6 nét)' },
-      // Bài 8
-      { l: 8, c: '买', py: 'mǎi', vi: 'mua', w: '买水果 (mua hoa quả)', hint: 'Trên chữ 乛 + 大 (hai chấm): mua đồ về nhà. (6 nét)' },
-      { l: 8, c: '卖', py: 'mài', vi: 'bán', w: '怎么卖 (bán thế nào)', hint: 'Chữ 买 (mua) đội thêm dấu thập 十 ở trên: mua rồi bán có lãi! (8 nét)' },
-      { l: 8, c: '水', py: 'shuǐ', vi: 'nước', w: '水果 (hoa quả)', hint: '4 nét: sổ móc giữa, ngang gập phẩy, phẩy, mác.' },
-      { l: 8, c: '果', py: 'guǒ', vi: 'quả', w: '苹果 (quả táo)', hint: 'Trên 日 (quả tròn), dưới 木 (cành cây). (8 nét)' },
-      { l: 8, c: '斤', py: 'jīn', vi: 'cân (500g)', w: '一斤苹果 (1 cân táo)', hint: '4 nét: phẩy ngắn, phẩy dài, ngang, sổ.' },
-      { l: 8, c: '多', py: 'duō', vi: 'nhiều', w: '多少 (bao nhiêu)', hint: 'Hai chữ 夕 chồng lên nhau: nhiều buổi tối. (6 nét)' },
-      { l: 8, c: '少', py: 'shǎo', vi: 'ít', w: '多少钱 (bao nhiêu tiền)', hint: 'Chữ 小 + nét phẩy dài cắt dưới. (4 nét)' },
-      { l: 8, c: '给', py: 'gěi', vi: 'cho, đưa cho', w: '给你 (gửi bạn)', hint: 'Bộ Mịch (纟) sợi chỉ + 合 (hợp). (9 nét)' },
-      { l: 8, c: '两', py: 'liǎng', vi: 'hai (trước lượng từ)', w: '两斤 (2 cân)', hint: 'Một khung vuông có hai chữ 人 nhỏ bên trong. (7 nét)' },
-      // Bài 9
-      { l: 9, c: '下', py: 'xià', vi: 'dưới, chiều', w: '下午 (buổi chiều)', hint: '3 nét: ngang, sổ, chấm.' },
-      { l: 9, c: '上', py: 'shàng', vi: 'trên, sáng', w: '上午 (buổi sáng)', hint: '3 nét: sổ, ngang ngắn, ngang đáy.' },
-      { l: 9, c: '换', py: 'huàn', vi: 'đổi', w: '换钱 (đổi tiền)', hint: 'Bộ Tài gẩy (扌) dùng tay đổi + 奂. (10 nét)' },
-      { l: 9, c: '民', py: 'mín', vi: 'dân, nhân dân', w: '人民币 (NDT)', hint: '5 nét: chú ý nét nghiêng móc kéo dài bên phải.' },
-      { l: 9, c: '百', py: 'bǎi', vi: 'trăm', w: '一百 (một trăm)', hint: 'Chữ 一 (một) trên chữ 白 (trắng). (6 nét)' },
-      { l: 9, c: '千', py: 'qiān', vi: 'nghìn', w: '一千 (một nghìn)', hint: 'Chữ 十 có thêm nét phẩy trên đầu. (3 nét)' },
-      { l: 9, c: '万', py: 'wàn', vi: 'vạn (10.000)', w: '一万 (mười nghìn)', hint: '3 nét: ngang, ngang gập móc, phẩy.' },
-      { l: 9, c: '等', py: 'děng', vi: 'đợi, chờ', w: '等一会儿 (đợi chút)', hint: 'Bộ Trúc (⺮) + 寺 (chùa). (12 nét)' },
-      // Bài 10
-      { l: 10, c: '办', py: 'bàn', vi: 'làm, xử lý', w: '办公室 (văn phòng)', hint: 'Chữ 力 (sức) có hai chấm hai bên. (4 nét)' },
-      { l: 10, c: '公', py: 'gōng', vi: 'công, chung', w: '公司 (công ty)', hint: '八 (bát) chia đều ở trên + 厶 ở dưới. (4 nét)' },
-      { l: 10, c: '在', py: 'zài', vi: 'ở, đang', w: '在家 (ở nhà)', hint: 'Viết ngang, phẩy, sổ trước, bên trong là 土. (6 nét)' },
-      { l: 10, c: '家', py: 'jiā', vi: 'nhà, gia đình', w: '你家 (nhà bạn)', hint: 'Dưới mái nhà (宀) có con lợn (豕): ấm no đủ đầy. (10 nét)' },
-      { l: 10, c: '住', py: 'zhù', vi: 'sống, cư trú', w: '住哪儿 (sống ở đâu)', hint: 'Bộ Nhân đứng (亻) + 主 (chủ nhà). (7 nét)' },
-      { l: 10, c: '楼', py: 'lóu', vi: 'tòa nhà, lầu', w: '十号楼 (tòa số 10)', hint: 'Bộ Mộc (木) + 米 + 女. (13 nét)' },
-      { l: 10, c: '门', py: 'mén', vi: 'cửa', w: '一门 (cổng 1)', hint: '3 nét: chấm, sổ, ngang gập móc.' },
-      { l: 10, c: '号', py: 'hào', vi: 'số, ngày', w: '号码 (mã số)', hint: 'Miệng (口) ở trên + 丂 bên dưới. (5 nét)' },
-      { l: 10, c: '电', py: 'diàn', vi: 'điện', w: '电话 (điện thoại)', hint: 'Chữ 日 thêm nét sổ cong móc từ giữa ra. (5 nét)' },
-      // Bài 11
-      { l: 11, c: '先', py: 'xiān', vi: 'trước', w: '先介绍 (giới thiệu trước)', hint: 'Trên 牛 (biến thể), dưới 儿 (chân). (6 nét)' },
-      { l: 11, c: '介', py: 'jiè', vi: 'giới thiệu', w: '介绍 (giới thiệu)', hint: 'Mái nhà 人 che hai nét phẩy và sổ. (4 nét)' },
-      { l: 11, c: '位', py: 'wèi', vi: 'vị (lượng từ)', w: '这位 (vị này)', hint: 'Bộ Nhân đứng (亻) + 立 (đứng). (7 nét)' },
-      { l: 11, c: '都', py: 'dōu', vi: 'đều', w: '都是 (đều là)', hint: 'Trái 者 + phải 阝 (Ấp). (10 nét)' },
-      { l: 11, c: '留', py: 'liú', vi: 'lưu, ở lại', w: '留学生 (du học sinh)', hint: 'Dưới là 田 (ruộng). (10 nét)' },
-      { l: 11, c: '生', py: 'shēng', vi: 'sinh, học sinh', w: '学生 (học sinh)', hint: '5 nét: phẩy, ngang, ngang, sổ, ngang đáy.' },
-      { l: 11, c: '们', py: 'men', vi: 'các (số nhiều)', w: '我们 (chúng tôi)', hint: 'Bộ Nhân đứng (亻) + 门 (mén - mượn âm). (5 nét)' },
-      // Bài 12
-      { l: 12, c: '听', py: 'tīng', vi: 'nghe', w: '听写 (nghe viết)', hint: 'Bộ Khẩu (口) + 斤 (cái rìu). (7 nét)' },
-      { l: 12, c: '说', py: 'shuō', vi: 'nói', w: '说话 (nói chuyện)', hint: 'Bộ Ngôn (讠) + 兑. (9 nét)' },
-      { l: 12, c: '读', py: 'dú', vi: 'đọc', w: '读书 (đọc sách)', hint: 'Bộ Ngôn (讠) + 卖 (mài). (10 nét)' },
-      { l: 12, c: '写', py: 'xiě', vi: 'viết', w: '写汉字 (viết chữ Hán)', hint: 'Bộ Mịch (冖) mái che + 与. (5 nét)' },
-      { l: 12, c: '法', py: 'fǎ', vi: 'phương pháp, luật', w: '语法 (ngữ pháp)', hint: 'Bộ Thủy (氵) + 去 (qù). (8 nét)' },
-      { l: 12, c: '容', py: 'róng', vi: 'dễ, chứa', w: '容易 (dễ dàng)', hint: 'Mái nhà (宀) + 谷 (thung lũng). (10 nét)' },
-      { l: 12, c: '但', py: 'dàn', vi: 'nhưng', w: '但是 (nhưng mà)', hint: 'Bộ Nhân đứng (亻) + 旦 (bình minh). (7 nét)' },
-      { l: 12, c: '同', py: 'tóng', vi: 'cùng, đồng', w: '同学 (bạn cùng lớp)', hint: 'Khung 冂 + ngang + 口 ở giữa. (6 nét)' },
-      { l: 12, c: '新', py: 'xīn', vi: 'mới', w: '新同学 (bạn mới)', hint: '亲 (thân) + 斤 (rìu). (13 nét)' },
-      // Bài 13
-      { l: 13, c: '有', py: 'yǒu', vi: 'có', w: '没有 (không có)', hint: 'Ngang, phẩy (như bàn tay) + 月 (miếng thịt). (6 nét)' },
-      { l: 13, c: '没', py: 'méi', vi: 'không (có)', w: '没有 (không có)', hint: 'Bộ Thủy (氵) + 几 + 又. (7 nét)' },
-      { l: 13, c: '重', py: 'zhòng', vi: 'nặng', w: '很重 (rất nặng)', hint: 'Nét phẩy trên + ngang + 日/田 xuyên sổ + 2 ngang đáy. (9 nét)' },
-      { l: 13, c: '轻', py: 'qīng', vi: 'nhẹ', w: '很轻 (rất nhẹ)', hint: 'Bộ Xa (车) xe + 圣. (9 nét)' },
-      { l: 13, c: '红', py: 'hóng', vi: 'màu đỏ', w: '红茶 (hồng trà)', hint: 'Bộ Mịch (纟) + 工 (công). (6 nét)' },
-      { l: 13, c: '黑', py: 'hēi', vi: 'màu đen', w: '黑箱子 (vali đen)', hint: '12 nét, dưới cùng có bộ Hỏa 4 chấm (灬).' },
-      { l: 13, c: '药', py: 'yào', vi: 'thuốc', w: '中药 (thuốc Đông y)', hint: 'Bộ Thảo (艹) thảo mộc + 约. (9 nét)' },
-      { l: 13, c: '本', py: 'běn', vi: 'quyển, cuốn', w: '一本书 (1 quyển sách)', hint: 'Chữ 木 (cây) đánh dấu gốc rễ bằng 1 nét ngang ở dưới. (5 nét)' },
-      { l: 13, c: '支', py: 'zhī', vi: 'chiếc (bút)', w: '一支笔 (1 cây bút)', hint: 'Chữ 十 trên chữ 又. (4 nét)' },
-      { l: 13, c: '笔', py: 'bǐ', vi: 'cây bút', w: '毛笔 (bút lông)', hint: 'Bộ Trúc (⺮) thân trúc + 毛 (lông). (10 nét)' },
-      // Bài 14
-      { l: 14, c: '还', py: 'hái', vi: 'vẫn, hay là', w: '还是 (hay là)', hint: 'Chữ 不 ở trong, bộ Quai xước (辶) bao ngoài. (7 nét)' },
-      { l: 14, c: '旧', py: 'jiù', vi: 'cũ', w: '旧车 (xe cũ)', hint: 'Một nét sổ đứng cạnh chữ 日. (5 nét)' },
-      { l: 14, c: '车', py: 'chē', vi: 'xe', w: '自行车 (xe đạp)', hint: '4 nét: ngang, phẩy gập, ngang, sổ thẳng.' },
-      { l: 14, c: '自', py: 'zì', vi: 'tự, bản thân', w: '自行车 (xe đạp)', hint: 'Chữ 目 (mắt) thêm nét phẩy trên (cái mũi chỉ chính mình). (6 nét)' },
-      { l: 14, c: '色', py: 'sè', vi: 'màu sắc', w: '颜色 (màu sắc)', hint: 'Trên ⺈, dưới 巴. (6 nét)' },
-      { l: 14, c: '蓝', py: 'lán', vi: 'màu xanh lam', w: '蓝色 (xanh dương)', hint: 'Bộ Thảo (艹) + 监. (13 nét)' },
-      { l: 14, c: '辆', py: 'liàng', vi: 'chiếc (xe)', w: '一辆车 (1 chiếc xe)', hint: 'Bộ Xa (车) + 两 (hai). (11 nét)' },
-      // Bài 15
-      { l: 15, c: '全', py: 'quán', vi: 'cả, toàn bộ', w: '全家 (cả nhà)', hint: 'Mái nhà 人 che chữ 王 (vua): đầy đủ trọn vẹn. (6 nét)' },
-      { l: 15, c: '看', py: 'kàn', vi: 'nhìn, xem', w: '看照片 (xem ảnh)', hint: 'Bàn tay (手 biến thể) đặt trên mắt (目) che nắng nhìn xa. (9 nét)' },
-      { l: 15, c: '姐', py: 'jiě', vi: 'chị gái', w: '姐姐 (chị gái)', hint: 'Bộ Nữ (女) + 且. (8 nét)' },
-      { l: 15, c: '只', py: 'zhī', vi: 'con (lượng từ) / chỉ', w: '一只猫 (1 con mèo)', hint: 'Miệng (口) trên hai chân (八). (5 nét)' },
-      { l: 15, c: '做', py: 'zuò', vi: 'làm', w: '做什么 (làm gì)', hint: 'Bộ Nhân đứng (亻) + 故. (11 nét)' },
-      { l: 15, c: '医', py: 'yī', vi: 'y tế, bác sĩ', w: '医院 (bệnh viện)', hint: 'Khung 匚 chứa mũi tên 矢 (lấy mũi tên chữa vết thương). (7 nét)' },
-      { l: 15, c: '小', py: 'xiǎo', vi: 'nhỏ, bé', w: '小狗 (chó con)', hint: '3 nét: sổ móc ở giữa, chấm trái, chấm phải.' },
-      { l: 15, c: '几', py: 'jǐ', vi: 'mấy', w: '几口人 (mấy người)', hint: '2 nét: phẩy, ngang cong móc.' },
-      { l: 15, c: '爱', py: 'ài', vi: 'yêu, thích', w: '爱人 (bạn đời)', hint: 'Trên có móng vuốt che mái nhà, dưới là 友 (bạn bè). (10 nét)' },
-    ];
-
-    const LESSON_TITLES = [
-      '', '你好！ (Xin chào)', '汉语不太难', '明天见', '你去哪儿？', '这是王老师',
-      '我学习汉语', '你吃什么？', '苹果一斤多少钱？', '我换人民币', '他住哪儿？',
-      '我们都是留学生', '你在哪儿学习汉语？', '这是不是中药？', '你的车是新的还是旧的？', '你家有几口人？'
-    ];
+    const U = window.HTTB_UTILS;
+    const CHAR_DATA = window.HTTB_CHARS || [];
+    const LESSON_TITLES = window.HTTB_LESSONS || [''];
 
     // =========================================================================
     // TRẠNG THÁI & TIẾN ĐỘ
     // =========================================================================
-    const PROGRESS_KEY = 'httb_progress';
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
     function loadProgress() {
-      try {
-        const raw = localStorage.getItem(PROGRESS_KEY);
-        const base = { writtenChars: [], learnedWords: [], listeningDone: [], examHistory: [], gameBest: { match: 0, speed: 0, drop: 0 }, streak: { count: 1, lastDate: getTodayStr() }, xp: 0, dailyGoal: { date: getTodayStr(), count: 0, target: 20 } };
-        if (!raw) return base;
-        const p = { ...base, ...JSON.parse(raw) };
-        if (!p.reviewChars) p.reviewChars = [];
-        return p;
-      } catch (e) {
-        return { writtenChars: [], reviewChars: [], learnedWords: [], listeningDone: [], examHistory: [], gameBest: {}, streak: { count: 1, lastDate: getTodayStr() }, xp: 0, dailyGoal: { date: getTodayStr(), count: 0, target: 20 } };
-      }
+      return U ? U.loadProgress() : { writtenChars: [], reviewChars: [], learnedWords: [], listeningDone: [], examHistory: [], gameBest: {}, streak: { count: 1 }, xp: 0, dailyGoal: { date: '', count: 0, target: 20 } };
     }
     function saveProgress(p) {
-      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) {}
-      try { window.parent?.postMessage({ type: 'HTTB_PROGRESS_UPDATED' }, '*'); } catch (e) {}
+      if (U) U.saveProgress(p);
     }
     function addActivity(xpGain = 5) {
-      const p = loadProgress();
-      const today = getTodayStr();
-      if (p.dailyGoal.date !== today) p.dailyGoal = { date: today, count: 0, target: p.dailyGoal.target || 20 };
-      p.dailyGoal.count += 1;
-      p.xp = (p.xp || 0) + xpGain;
-      saveProgress(p);
+      if (U) U.addActivity(xpGain);
     }
 
     let filteredList = [...CHAR_DATA];
@@ -417,26 +253,27 @@
     function initLessonSelect() {
       const sel = document.getElementById('lessonSelect');
       for (let i = 1; i <= 15; i++) {
+        const count = CHAR_DATA.filter(x => x.l === i).length;
         const opt = document.createElement('option');
         opt.value = i;
-        opt.textContent = `Bài ${i}: ${LESSON_TITLES[i]}`;
+        opt.textContent = `Bài ${i}: ${LESSON_TITLES[i] || ''} (${count} chữ)`;
         sel.appendChild(opt);
       }
-      // Nếu có query ?char= từ trang chủ
       const params = new URLSearchParams(window.location.search);
       const qChar = params.get('char');
       if (qChar) {
         const foundIdx = CHAR_DATA.findIndex(x => x.c === qChar);
-        if (foundIdx >= 0) {
-          sel.value = CHAR_DATA[foundIdx].l;
-        }
+        if (foundIdx >= 0) sel.value = CHAR_DATA[foundIdx].l;
       }
     }
 
     function applyFilters(jumpChar = null) {
       const l = document.getElementById('lessonSelect').value;
       const st = document.getElementById('statusSelect').value;
+      const q = (document.getElementById('charSearchInput')?.value || '').trim();
+      const nq = U ? U.norm(q) : q.toLowerCase();
       const p = loadProgress();
+
       filteredList = CHAR_DATA.filter(item => {
         if (l !== 'all' && item.l !== Number(l)) return false;
         const isDone = (p.writtenChars || []).includes(item.c);
@@ -444,13 +281,24 @@
         if (st === 'todo' && isDone) return false;
         if (st === 'done' && !isDone) return false;
         if (st === 'review' && !isRev) return false;
+        if (q) {
+          const hit = item.c.includes(q)
+            || (U ? U.norm(item.py).includes(nq) : item.py.toLowerCase().includes(nq))
+            || (U ? U.norm(item.vi).includes(nq) : item.vi.toLowerCase().includes(nq))
+            || item.w.includes(q);
+          if (!hit) return false;
+        }
         return true;
       });
+
       if (!filteredList.length) {
         filteredList = [...CHAR_DATA.filter(x => l === 'all' || x.l === Number(l))];
-        showToast('Không có chữ khớp bộ lọc này, đang hiển thị lại danh sách bài.');
+        if (!filteredList.length) filteredList = [...CHAR_DATA];
+        showToast('Không có chữ khớp bộ lọc, đang hiển thị lại danh sách bài.');
       }
       currentIdx = jumpChar ? Math.max(0, filteredList.findIndex(x => x.c === jumpChar)) : 0;
+      strokes = [];
+      redoStack = [];
       renderCharStrip();
       renderCurrent();
       updateCounters();
@@ -663,7 +511,7 @@
     }
 
     function drawGhostChar(w, h) {
-      if (!showGhost && mode !== 'trace') return;
+      if (!showGhost) return;
       const item = filteredList[currentIdx];
       if (!item) return;
       ctx.save();
@@ -793,16 +641,7 @@
     function speakCurrent(rate = 0.85) {
       const item = filteredList[currentIdx];
       if (!item) return;
-      try {
-        if (!('speechSynthesis' in window)) return showToast('Trình duyệt không hỗ trợ đọc.');
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(item.c);
-        u.lang = 'zh-CN';
-        u.rate = rate;
-        const zh = window.speechSynthesis.getVoices().find(v => v.lang?.toLowerCase().startsWith('zh'));
-        if (zh) u.voice = zh;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+      if (U) U.speakZh(item.c, rate);
     }
 
     async function playSfx(type) {
@@ -849,10 +688,12 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      // Ẩn nút Trang chủ dư thừa nếu đang mở bên trong iframe index.html
       if (window.self !== window.top) {
         document.getElementById('backHomeBtn').classList.add('hidden');
         document.getElementById('standaloneThemeBtn').classList.add('hidden');
+      }
+      if (!window.HTTB_CHARS) {
+        showToast('Thiếu file vocab-data.js cùng thư mục!');
       }
       initLessonSelect();
       const qChar = new URLSearchParams(window.location.search).get('char');
