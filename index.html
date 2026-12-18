@@ -1,619 +1,784 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>汉语 1 · Học Tiếng Trung Cùng Trần Bình</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-main: #0b1120;
-      --bg-card: #131c31;
-      --bg-card-hover: #1a2642;
-      --bg-elevated: #1e293b;
-      --border-color: rgba(148, 163, 184, 0.16);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --accent-red: #e11d48;
-      --accent-red-glow: rgba(225, 29, 72, 0.25);
-      --accent-gold: #f59e0b;
-      --accent-emerald: #10b981;
-      --accent-sky: #38bdf8;
-      --accent-purple: #a855f7;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-    }
-
-    body.light-mode {
-      --bg-main: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-card-hover: #f8fafc;
-      --bg-elevated: #e2e8f0;
-      --border-color: rgba(15, 23, 42, 0.1);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --shadow-card: 0 10px 25px -8px rgba(15, 23, 42, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Be Vietnam Pro', sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .hanzi {
-      font-family: 'Noto Sans SC', sans-serif;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 17, 32, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 14px 24px;
-    }
-
-    body.light-mode header {
-      background: rgba(255, 255, 255, 0.88);
-    }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-red), #9f1239);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.25rem;
-      box-shadow: 0 4px 15px var(--accent-red-glow);
-    }
-
-    .brand-info h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-info p {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .clock-pill {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      background: var(--bg-card-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent-red);
-      border-color: var(--accent-red);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: #be123c;
-    }
-
-    main {
-      flex: 1;
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 24px 48px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.14), rgba(245, 158, 11, 0.08));
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 26px 28px;
-      margin-bottom: 28px;
-    }
-
-    .hero-text h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .hero-text p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      max-width: 760px;
-      line-height: 1.6;
-    }
-
-    .section-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
-    .modules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-    }
-
-    .module-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
-    }
-
-    .module-card:hover {
-      transform: translateY(-4px);
-      background: var(--bg-card-hover);
-      border-color: var(--card-accent, var(--accent-red));
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.4rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--card-accent, var(--accent-red));
-      border: 1px solid var(--border-color);
-    }
-
-    .card-top h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .card-body p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      margin-top: 12px;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-color);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--card-accent, var(--accent-red));
-    }
-
-    #workspace-view {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    #workspace-view.active {
-      display: flex;
-    }
-
-    .workspace-toolbar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .workspace-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .frame-wrapper {
-      position: relative;
-      width: 100%;
-      height: 82vh;
-      min-height: 600px;
-      background: #0f172a;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .frame-wrapper.fullscreen {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 100;
-      border-radius: 0;
-    }
-
-    iframe#branch-frame {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: #0f172a;
-    }
-
-    .loader-overlay {
-      position: absolute;
-      inset: 0;
-      background: var(--bg-card);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      gap: 14px;
-      z-index: 10;
-    }
-
-    .loader-overlay.hidden {
-      display: none;
-    }
-
-    .spinner {
-      width: 38px;
-      height: 38px;
-      border: 3px solid var(--border-color);
-      border-top-color: var(--accent-red);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    footer {
-      text-align: center;
-      padding: 18px;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border-color);
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        padding: 20px;
-      }
-      .frame-wrapper {
-        height: 84vh;
-        min-height: 540px;
-      }
-    }
-  </style>
+  <!-- Google Fonts: Inter + Noto Sans SC + Noto Serif SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            zh: ['"Noto Sans SC"', 'Inter', 'sans-serif'],
+            seal: ['"Noto Serif SC"', 'serif'],
+          },
+          colors: {
+            paper: { 50: '#FAF7F2', 100: '#F3EDE3', 200: '#E8E1D5', 800: '#1E1B18', 900: '#141210' },
+            cinnabar: { 500: '#DC2626', 600: '#B91C1C', 700: '#991B1B' },
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    // Áp dụng theme ngay trước khi render để tránh nhấp nháy màn hình
+    (function () {
+      try {
+        const saved = localStorage.getItem('httb_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body>
+<body class="bg-paper-50 text-stone-900 dark:bg-paper-900 dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200 overflow-x-hidden">
 
-  <header>
-    <div class="nav-container">
-      <div class="brand" onclick="goHome()">
-        <div class="brand-logo hanzi">汉</div>
-        <div class="brand-info">
-          <h1>HỌC TIẾNG TRUNG CÙNG TRẦN BÌNH</h1>
-          <p>Trần Văn Bình · K62ĐKT.K07 (TNUT)</p>
+  <!-- ================= HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-paper-800/85 backdrop-blur-md border-b border-paper-200 dark:border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo & Thương hiệu -->
+      <button onclick="closeModule()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-cinnabar-600 dark:bg-cinnabar-500 text-white font-seal text-2xl font-bold flex items-center justify-center shadow-md shadow-red-900/20 group-hover:scale-105 transition-transform">
+          汉
         </div>
-      </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight text-stone-900 dark:text-white">
+            HỌC TIẾNG TRUNG CÙNG TRẦN BÌNH
+          </h1>
+          <p class="text-xs text-stone-500 dark:text-stone-400">
+            Trần Văn Bình · K62ĐKT.K07 (TNUT)
+          </p>
+        </div>
+      </button>
 
-      <div class="nav-actions">
-        <span class="clock-pill" id="live-clock">--:--:--</span>
-        <button class="btn" onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối">🌓 Giao diện</button>
+      <!-- Đồng hồ & Công cụ phải -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="liveClock" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-800/80 text-xs font-medium text-stone-600 dark:text-stone-300 tabular-nums border border-paper-200 dark:border-stone-700">
+          --:--:-- · --/--/----
+        </div>
+        <button id="progressModalBtn" onclick="openBackupModal()" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-paper-100 hover:bg-paper-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-xs font-semibold text-stone-700 dark:text-stone-200 border border-paper-200 dark:border-stone-700 transition-colors flex items-center gap-1.5" title="Sao lưu & cài đặt tiến độ">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+          <span class="hidden md:inline">Tiến độ</span>
+        </button>
+        <button id="themeToggle" onclick="toggleTheme()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-stone-900 text-white dark:bg-amber-400 dark:text-stone-950 text-xs font-semibold shadow-sm hover:opacity-90 transition flex items-center gap-1.5" title="Đổi giao diện Sáng / Tối">
+          <span id="themeIcon">🌓</span>
+          <span class="hidden sm:inline">Giao diện</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <div id="home-view">
-      <section class="hero">
-        <div class="hero-text">
-          <h2>Hệ thống ôn tập Giáo trình Hán ngữ 1 (Thượng)</h2>
-          <p>
-            Không gian học tập tổng hợp từ vựng, luyện nhớ & viết chữ Hán, luyện nghe, thi thử và mini-game ôn bài bám sát học phần Tiếng Trung Quốc 1. Chọn một phân mục bên dưới để bắt đầu.
-          </p>
-        </div>
-      </section>
+  <!-- ================= MAIN: TRANG CHỦ ================= -->
+  <main id="homeView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
 
-      <div class="section-title">Các phân mục học tập</div>
-      <section class="modules-grid" id="modules-grid"></section>
-    </div>
-
-    <div id="workspace-view">
-      <div class="workspace-toolbar">
-        <div class="workspace-info">
-          <button class="btn" onclick="goHome()">← Trang chủ</button>
-          <strong id="active-module-title">Đang tải...</strong>
-        </div>
-        <div class="nav-actions">
-          <button class="btn" onclick="reloadCurrentModule()">↻ Tải lại</button>
-          <button class="btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
-        </div>
+    <!-- Hero & Tiến độ cá nhân -->
+    <section class="relative overflow-hidden rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 shadow-sm p-6 sm:p-8">
+      <!-- Họa tiết chữ Hán mờ nền -->
+      <div class="pointer-events-none select-none absolute -right-6 -bottom-10 font-seal text-[180px] sm:text-[230px] leading-none text-stone-900/[0.03] dark:text-white/[0.03]">
+        汉语
       </div>
 
-      <div class="frame-wrapper" id="frame-wrapper">
-        <div class="loader-overlay" id="loader-overlay">
-          <div class="spinner" id="loader-spinner"></div>
-          <div id="loader-message" style="max-width: 440px; line-height: 1.5;">
-            Đang tải nội dung bài học...
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Giới thiệu -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-cinnabar-600 dark:text-red-400 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-cinnabar-500 animate-pulse"></span>
+            Giáo trình Hán ngữ 1 (Thượng) · Phiên bản nâng cấp v2.0
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug text-stone-900 dark:text-white">
+            Hệ thống ôn tập <span class="text-cinnabar-600 dark:text-red-400">Tiếng Trung Quốc 1</span> toàn diện
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed max-w-2xl">
+            Không gian học tập tích hợp đầy đủ: luyện viết chữ Hán trên ô Mễ tự, Flashcard &amp; ngữ pháp Bài 1–15, bảng Pinyin tương tác &amp; nghe hội thoại, ngân hàng đề thi thử TNUT và mini-game phản xạ từ vựng.
+          </p>
+
+          <!-- Thanh tìm kiếm nhanh từ vựng -->
+          <div class="relative max-w-xl pt-1">
+            <div class="flex items-center bg-paper-50 dark:bg-stone-900 border border-paper-200 dark:border-stone-700 rounded-2xl px-4 py-2.5 focus-within:ring-2 focus-within:ring-cinnabar-500/40 focus-within:border-cinnabar-500 transition">
+              <svg class="w-5 h-5 text-stone-400 shrink-0 mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input id="quickSearchInput" type="text" oninput="handleQuickSearch(this.value)" placeholder="Tra nhanh từ vựng Bài 1–15 (vd: 你好, xie, cảm ơn, táo)..." class="w-full bg-transparent outline-none text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400" />
+              <button id="clearSearchBtn" onclick="clearQuickSearch()" class="hidden text-xs text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 px-2">Xóa</button>
+            </div>
+            <!-- Kết quả tra nhanh -->
+            <div id="quickSearchResults" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-stone-900 border border-paper-200 dark:border-stone-700 rounded-2xl shadow-xl overflow-hidden z-30 max-h-72 overflow-y-auto divide-y divide-paper-100 dark:divide-stone-800"></div>
           </div>
         </div>
-        <iframe id="branch-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+
+        <!-- Thẻ thống kê tiến độ -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="rounded-2xl p-4 bg-paper-50 dark:bg-stone-900/70 border border-paper-200 dark:border-stone-800">
+            <div class="text-xs font-medium text-stone-500 dark:text-stone-400">Chuỗi học tập</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span id="statStreak" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">1</span>
+              <span class="text-xs font-semibold text-stone-500">ngày 🔥</span>
+            </div>
+            <div class="mt-2 text-[11px] text-stone-500 dark:text-stone-400">XP tích lũy: <strong id="statXP" class="text-stone-800 dark:text-stone-200">0</strong></div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-paper-50 dark:bg-stone-900/70 border border-paper-200 dark:border-stone-800">
+            <div class="text-xs font-medium text-stone-500 dark:text-stone-400">Chữ đã viết</div>
+            <div class="mt-1 flex items-baseline gap-1">
+              <span id="statWritten" class="text-2xl font-extrabold text-cinnabar-600 dark:text-red-400 tabular-nums">0</span>
+              <span class="text-xs text-stone-500">/ 150+</span>
+            </div>
+            <div class="mt-2 w-full bg-paper-200 dark:bg-stone-800 h-1.5 rounded-full overflow-hidden">
+              <div id="barWritten" class="bg-cinnabar-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-paper-50 dark:bg-stone-900/70 border border-paper-200 dark:border-stone-800">
+            <div class="text-xs font-medium text-stone-500 dark:text-stone-400">Từ đã thuộc</div>
+            <div class="mt-1 flex items-baseline gap-1">
+              <span id="statWords" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">0</span>
+              <span class="text-xs text-stone-500">/ 180+</span>
+            </div>
+            <div class="mt-2 w-full bg-paper-200 dark:bg-stone-800 h-1.5 rounded-full overflow-hidden">
+              <div id="barWords" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-paper-50 dark:bg-stone-900/70 border border-paper-200 dark:border-stone-800">
+            <div class="text-xs font-medium text-stone-500 dark:text-stone-400">Điểm thi cao nhất</div>
+            <div class="mt-1 flex items-baseline gap-1">
+              <span id="statBestExam" class="text-2xl font-extrabold text-sky-600 dark:text-sky-400 tabular-nums">--</span>
+              <span class="text-xs text-stone-500">/ 10</span>
+            </div>
+            <div class="mt-2 text-[11px] text-stone-500 dark:text-stone-400">Kỷ lục Game: <strong id="statBestGame" class="text-stone-800 dark:text-stone-200">0</strong></div>
+          </div>
+
+          <!-- Mục tiêu ngày -->
+          <div class="col-span-2 rounded-2xl p-4 bg-gradient-to-r from-red-50 to-amber-50 dark:from-red-950/30 dark:to-amber-950/20 border border-red-200/70 dark:border-red-900/40">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-stone-700 dark:text-stone-200">🎯 Mục tiêu hôm nay</span>
+              <span id="dailyGoalText" class="text-cinnabar-600 dark:text-red-400 tabular-nums">0 / 20 hoạt động</span>
+            </div>
+            <div class="w-full bg-white/80 dark:bg-stone-800 h-2.5 rounded-full overflow-hidden border border-paper-200/60 dark:border-stone-700">
+              <div id="dailyGoalBar" class="h-full bg-gradient-to-r from-cinnabar-600 to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Các phân mục học tập -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-white">Các phân mục học tập</h3>
+          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">Chọn một nhánh bên dưới để vào học trực tiếp (tự động đồng bộ tiến độ)</p>
+        </div>
+        <button onclick="openRandomTip()" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 transition">
+          💡 Mẹo nhớ hôm nay
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 1. Luyện Nhớ & Viết -->
+        <button onclick="openModule('luyen-viet.html', 'Luyện Nhớ & Viết Chữ Hán', '写')" class="group text-left rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 hover:border-cinnabar-500/70 dark:hover:border-red-500/70 p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-100 dark:border-red-900/50 text-cinnabar-600 dark:text-red-400 font-seal text-3xl font-bold flex items-center justify-center group-hover:bg-cinnabar-600 group-hover:text-white transition-colors">
+                写
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-paper-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Bài 1 – 15</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-bold text-stone-900 dark:text-white group-hover:text-cinnabar-600 dark:group-hover:text-red-400 transition-colors">
+              Luyện Nhớ &amp; Viết Chữ Hán
+            </h4>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              Ô giấy Mễ tự/Điền tự responsive, bút lông &amp; bút bi, chọn màu mực, ẩn chữ Hán để tự nhớ &amp; viết, gợi ý bộ thủ và tải ảnh PNG.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-paper-100 dark:border-stone-800 flex items-center justify-between text-xs font-bold text-cinnabar-600 dark:text-red-400">
+            <span id="badgeViet">Chế độ tô nét &amp; tự chấm</span>
+            <span class="group-hover:translate-x-1 transition-transform">Vào học ngay →</span>
+          </div>
+        </button>
+
+        <!-- 2. Luyện Tập Từ Vựng & Ngữ Pháp -->
+        <button onclick="openModule('luyen-tap.html', 'Luyện Tập Từ Vựng & Ngữ Pháp', '练')" class="group text-left rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 hover:border-emerald-500/70 dark:hover:border-emerald-500/70 p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-100 dark:border-emerald-900/50 text-emerald-700 dark:text-emerald-400 font-seal text-3xl font-bold flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                练
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-paper-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Flashcard &amp; BT</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-bold text-stone-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+              Luyện Tập Từ Vựng &amp; Ngữ Pháp
+            </h4>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              Từ mới chuẩn giáo trình Bài 1–15, Flashcard 3D lật thẻ, tóm tắt ngữ pháp kèm ví dụ, sắp xếp câu và trắc nghiệm tức thì.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-paper-100 dark:border-stone-800 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
+            <span id="badgeTap">Đầy đủ 15 bài học</span>
+            <span class="group-hover:translate-x-1 transition-transform">Vào học ngay →</span>
+          </div>
+        </button>
+
+        <!-- 3. Luyện Nghe & Phát Âm -->
+        <button onclick="openModule('luyen-nghe.html', 'Luyện Nghe & Phát Âm', '听')" class="group text-left rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 hover:border-sky-500/70 dark:hover:border-sky-500/70 p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-100 dark:border-sky-900/50 text-sky-700 dark:text-sky-400 font-seal text-3xl font-bold flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition-colors">
+                听
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-paper-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Pinyin &amp; Audio</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-bold text-stone-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+              Luyện Nghe &amp; Phát Âm
+            </h4>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              Bảng Pinyin tương tác (23 thanh mẫu, 36 vận mẫu, 4 thanh điệu SVG), hội thoại Bài 1–15 tự đọc, phân biệt âm khó và chép chính tả.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-paper-100 dark:border-stone-800 flex items-center justify-between text-xs font-bold text-sky-600 dark:text-sky-400">
+            <span>Tốc độ 0.65x – 1.2x</span>
+            <span class="group-hover:translate-x-1 transition-transform">Vào học ngay →</span>
+          </div>
+        </button>
+
+        <!-- 4. Thi Thử & Ngân Hàng Đề (MỚI) -->
+        <button onclick="openModule('thi-thu.html', 'Thi Thử & Ngân Hàng Đề TNUT', '考')" class="group text-left rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 hover:border-amber-500/70 dark:hover:border-amber-500/70 p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-100 dark:border-amber-900/50 text-amber-700 dark:text-amber-400 font-seal text-3xl font-bold flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                考
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">MỚI ✨</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-bold text-stone-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+              Thi Thử &amp; Ngân Hàng Đề
+            </h4>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              Đề thi thử bám sát học phần Tiếng Trung Quốc 1 tại TNUT: đếm ngược giờ, chấm thang 10 &amp; 100, giải thích đáp án và lưu lịch sử thi.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-paper-100 dark:border-stone-800 flex items-center justify-between text-xs font-bold text-amber-600 dark:text-amber-400">
+            <span id="badgeExam">Giữa kỳ · Cuối kỳ · Tự chọn</span>
+            <span class="group-hover:translate-x-1 transition-transform">Vào thi ngay →</span>
+          </div>
+        </button>
+
+        <!-- 5. Giải Trí & Mini-Game (MỚI) -->
+        <button onclick="openModule('mini-game.html', 'Giải Trí & Mini-Game Ôn Từ', '玩')" class="group text-left rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 hover:border-purple-500/70 dark:hover:border-purple-500/70 p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-purple-50 dark:bg-purple-950/60 border border-purple-100 dark:border-purple-900/50 text-purple-700 dark:text-purple-400 font-seal text-3xl font-bold flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                玩
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-300">MỚI ✨</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-bold text-stone-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+              Giải Trí &amp; Mini-Game
+            </h4>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              3 trò chơi vui nhộn: Ghép thẻ thần tốc, Phản xạ 60 giây và Mưa chữ Hán rơi kèm âm thanh Tone.js &amp; bảng kỷ lục cá nhân.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-paper-100 dark:border-stone-800 flex items-center justify-between text-xs font-bold text-purple-600 dark:text-purple-400">
+            <span id="badgeGame">3 mini-game hấp dẫn</span>
+            <span class="group-hover:translate-x-1 transition-transform">Chơi ngay →</span>
+          </div>
+        </button>
+
+        <!-- 6. Thẻ Lộ trình 15 bài học nhanh -->
+        <div class="rounded-3xl bg-gradient-to-br from-stone-900 to-stone-800 dark:from-stone-800 dark:to-paper-900 text-white p-6 shadow-sm flex flex-col justify-between border border-stone-700">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Lộ trình gợi ý</span>
+              <span class="text-lg">📚</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-bold mb-3">Giáo trình Hán ngữ 1 (Thượng)</h4>
+            <ul class="space-y-2 text-xs text-stone-300">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span><strong>Bài 1–3:</strong> Pinyin, chào hỏi, thanh điệu</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span><strong>Bài 4–7:</strong> Ngày tháng, giới thiệu, ăn uống</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span><strong>Bài 8–11:</strong> Mua bán, đổi tiền, nơi ở, chức danh</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span><span><strong>Bài 12–15:</strong> Học tập, đồ vật, miêu tả, gia đình</span></li>
+            </ul>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/10 text-[11px] text-stone-400 flex items-center justify-between">
+            <span>Phiên bản tự học TNUT</span>
+            <button onclick="openModule('luyen-tap.html', 'Luyện Tập Từ Vựng & Ngữ Pháp', '练')" class="text-amber-400 hover:text-amber-300 font-semibold">Xem từ mới →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Góc mẹo học nhanh -->
+    <section id="tipBanner" class="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 p-4 sm:p-5 flex items-start gap-3">
+      <span class="text-xl shrink-0">💡</span>
+      <div class="flex-1 text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed">
+        <strong class="font-bold">Mẹo học chữ Hán hiệu quả:</strong>
+        <span id="tipText">Khi gặp hai thanh 3 đứng cạnh nhau (ví dụ 你好 nǐ hǎo), thanh 3 đầu tiên tự động biến đổi đọc thành thanh 2 (ní hǎo).</span>
+      </div>
+      <button onclick="openRandomTip()" class="text-xs font-semibold text-amber-700 dark:text-amber-300 hover:underline shrink-0">Mẹo khác</button>
+    </section>
   </main>
 
-  <footer>
+  <!-- ================= IFRAME MODULE VIEWER ================= -->
+  <section id="moduleView" class="hidden flex-1 flex flex-col w-full bg-white dark:bg-paper-900">
+    <!-- Thanh điều khiển module -->
+    <div class="bg-paper-100 dark:bg-paper-800 border-b border-paper-200 dark:border-stone-800 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button onclick="closeModule()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-stone-800 hover:bg-cinnabar-600 hover:text-white dark:hover:bg-cinnabar-500 text-xs font-bold border border-paper-200 dark:border-stone-700 transition flex items-center gap-1.5 shrink-0">
+          ← Trang chủ
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="moduleIcon" class="w-6 h-6 rounded-lg bg-cinnabar-600 text-white font-seal text-xs font-bold flex items-center justify-center shrink-0">汉</span>
+          <span id="moduleTitle" class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-100 truncate">Đang tải...</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="reloadModule()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-stone-800 hover:bg-paper-200 dark:hover:bg-stone-700 text-xs font-semibold border border-paper-200 dark:border-stone-700 transition" title="Tải lại trang con">↻ Tải lại</button>
+        <a id="moduleOpenTab" href="#" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-stone-800 hover:bg-paper-200 dark:hover:bg-stone-700 text-xs font-semibold border border-paper-200 dark:border-stone-700 transition hidden sm:inline-block" title="Mở trong tab mới">↗ Tab mới</a>
+        <button onclick="toggleFullscreen()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-stone-800 hover:bg-paper-200 dark:hover:bg-stone-700 text-xs font-semibold border border-paper-200 dark:border-stone-700 transition" title="Toàn màn hình">⛶ Toàn màn hình</button>
+      </div>
+    </div>
+
+    <!-- Vùng chứa iframe -->
+    <div id="iframeWrapper" class="relative flex-1 min-h-[75vh] w-full">
+      <div id="moduleLoading" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-paper-50/95 dark:bg-paper-900/95 text-stone-600 dark:text-stone-300">
+        <div class="w-10 h-10 border-4 border-cinnabar-600/25 border-t-cinnabar-600 rounded-full animate-spin"></div>
+        <p class="text-sm font-semibold">Đang tải nội dung bài học...</p>
+      </div>
+      <iframe id="moduleIframe" class="w-full h-full min-h-[78vh] border-0 bg-paper-50 dark:bg-paper-900" title="Nội dung bài học"></iframe>
+    </div>
+  </section>
+
+  <!-- ================= MODAL SAO LƯU / CÀI ĐẶT TIẾN ĐỘ ================= -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-700 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Quản lý tiến độ học tập</h3>
+        <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full hover:bg-paper-100 dark:hover:bg-stone-700 flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+        Dữ liệu học tập được lưu tự động trên trình duyệt này. Bạn có thể sao chép mã sao lưu để chuyển sang điện thoại hoặc máy tính khác.
+      </p>
+      <textarea id="backupJsonArea" rows="4" placeholder="Mã sao lưu JSON sẽ xuất hiện ở đây hoặc dán mã cũ vào để khôi phục..." class="w-full rounded-2xl border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 p-3 text-xs font-mono outline-none focus:ring-2 focus:ring-cinnabar-500/40"></textarea>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="exportProgress()" class="py-2.5 rounded-xl bg-cinnabar-600 hover:bg-cinnabar-700 text-white text-xs font-bold transition">Sao chép mã sao lưu</button>
+        <button onclick="importProgress()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Khôi phục dữ liệu</button>
+      </div>
+      <div class="pt-2 border-t border-paper-200 dark:border-stone-700 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs">
+          <label for="goalInput" class="text-stone-500">Mục tiêu/ngày:</label>
+          <input id="goalInput" type="number" min="5" max="200" value="20" class="w-16 rounded-lg border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-2 py-1 text-center font-bold" />
+          <button onclick="saveDailyTarget()" class="text-sky-600 dark:text-sky-400 font-bold hover:underline">Lưu</button>
+        </div>
+        <button onclick="askResetProgress()" class="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">Đặt lại</button>
+      </div>
+      <div id="resetConfirmBox" class="hidden rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 p-3 flex items-center justify-between gap-2 text-xs">
+        <span class="text-red-700 dark:text-red-300 font-medium">Xóa toàn bộ tiến độ?</span>
+        <div class="flex gap-2">
+          <button onclick="confirmResetProgress()" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold">Xóa ngay</button>
+          <button onclick="cancelResetProgress()" class="px-2.5 py-1 rounded-lg bg-stone-200 dark:bg-stone-700 font-semibold">Hủy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Thông Báo -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 px-4 py-2.5 rounded-2xl bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-xs font-semibold shadow-xl"></div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-paper-200 dark:border-stone-800 bg-white dark:bg-paper-800/60 py-5 px-4 text-center text-xs text-stone-500 dark:text-stone-400">
     Học Tiếng Trung Cùng Trần Bình · Học phần Tiếng Trung Quốc 1 · Đại học Kỹ thuật Công nghiệp Thái Nguyên (TNUT)
   </footer>
 
   <script>
-    // Cấu hình kết nối ngầm tới các nhánh dữ liệu
-    const REPO_CONFIG = {
-      username: "k265520216450-spec",
-      repo: "Hoc-Tieng-Trung-Cung-Tran-Binh-",
-      branches: {
-        practice: "luyen-tap",
-        writing: "luyen-viet",
-        listening: "luyen-nghe",
-        exam: "thi-thu",
-        game: "giai-tri"
-      }
-    };
-
-    const MODULES = [
-      {
-        id: "writing",
-        title: "Luyện Nhớ & Viết Chữ Hán",
-        hanzi: "写",
-        accent: "#e11d48",
-        desc: "Nhìn Pinyin và nghĩa tiếng Việt, tự viết chữ Hán lên ô giấy trắng có chọn màu mực & nét bút, tự chấm đáp án từ Bài 1 – Bài 15."
-      },
-      {
-        id: "practice",
-        title: "Luyện Tập Từ Vựng & Ngữ Pháp",
-        hanzi: "练",
-        accent: "#38bdf8",
-        desc: "Hệ thống từ mới Bài 1 – Bài 15, phiên âm Pinyin, nghĩa tiếng Việt và bài tập sắp xếp câu."
-      },
-      {
-        id: "listening",
-        title: "Luyện Nghe & Phát Âm",
-        hanzi: "听",
-        accent: "#10b981",
-        desc: "Nghe hội thoại giáo trình Hán ngữ, luyện phân biệt thanh mẫu, vận mẫu, thanh điệu và phản xạ nghe."
-      },
-      {
-        id: "exam",
-        title: "Thi Thử & Ngân Hàng Đề",
-        hanzi: "考",
-        accent: "#f59e0b",
-        desc: "Đề thi thử bám sát cấu trúc đề Tiếng Trung Quốc 1 tại TNUT, chấm điểm tự động và giải thích đáp án."
-      },
-      {
-        id: "game",
-        title: "Giải Trí & Mini-Game",
-        hanzi: "玩",
-        accent: "#a855f7",
-        desc: "Ghép thẻ Pinyin - Chữ Hán, thử thách phản xạ nhanh và trò chơi ôn từ vựng chống nhàm chán."
-      }
+    // =========================================================================
+    // DỮ LIỆU TRA CỨU NHANH TỪ VỰNG (ĐỒNG BỘ VỚI CÁC NHÁNH BÀI HỌC)
+    // =========================================================================
+    const QUICK_VOCAB = [
+      { l: 1, hz: '你好', py: 'nǐ hǎo', vi: 'xin chào' }, { l: 1, hz: '您', py: 'nín', vi: 'ngài, ông/bà (kính trọng)' },
+      { l: 1, hz: '对不起', py: 'duìbuqǐ', vi: 'xin lỗi' }, { l: 1, hz: '没关系', py: 'méi guānxi', vi: 'không có gì' },
+      { l: 1, hz: '不', py: 'bù', vi: 'không' }, { l: 1, hz: '大', py: 'dà', vi: 'to, lớn' },
+      { l: 1, hz: '口', py: 'kǒu', vi: 'miệng, nhân khẩu' }, { l: 1, hz: '马', py: 'mǎ', vi: 'con ngựa' },
+      { l: 2, hz: '汉语', py: 'Hànyǔ', vi: 'tiếng Hán' }, { l: 2, hz: '难', py: 'nán', vi: 'khó' },
+      { l: 2, hz: '忙', py: 'máng', vi: 'bận' }, { l: 2, hz: '很', py: 'hěn', vi: 'rất' },
+      { l: 2, hz: '太', py: 'tài', vi: 'quá, lắm' }, { l: 2, hz: '爸爸', py: 'bàba', vi: 'bố, ba' },
+      { l: 2, hz: '妈妈', py: 'māma', vi: 'mẹ' }, { l: 2, hz: '哥哥', py: 'gēge', vi: 'anh trai' },
+      { l: 3, hz: '明天', py: 'míngtiān', vi: 'ngày mai' }, { l: 3, hz: '见', py: 'jiàn', vi: 'gặp' },
+      { l: 3, hz: '去', py: 'qù', vi: 'đi' }, { l: 3, hz: '邮局', py: 'yóujú', vi: 'bưu điện' },
+      { l: 3, hz: '寄信', py: 'jì xìn', vi: 'gửi thư' }, { l: 3, hz: '银行', py: 'yínháng', vi: 'ngân hàng' },
+      { l: 3, hz: '取钱', py: 'qǔ qián', vi: 'rút tiền' }, { l: 3, hz: '英语', py: 'Yīngyǔ', vi: 'tiếng Anh' },
+      { l: 4, hz: '今天', py: 'jīntiān', vi: 'hôm nay' }, { l: 4, hz: '昨天', py: 'zuótiān', vi: 'hôm qua' },
+      { l: 4, hz: '星期', py: 'xīngqī', vi: 'tuần, thứ' }, { l: 4, hz: '哪儿', py: 'nǎr', vi: 'ở đâu' },
+      { l: 4, hz: '学校', py: 'xuéxiào', vi: 'trường học' }, { l: 4, hz: '回', py: 'huí', vi: 'về, quay lại' },
+      { l: 4, hz: '再见', py: 'zàijiàn', vi: 'tạm biệt' },
+      { l: 5, hz: '这', py: 'zhè', vi: 'này, đây' }, { l: 5, hz: '老师', py: 'lǎoshī', vi: 'thầy/cô giáo' },
+      { l: 5, hz: '请进', py: 'qǐng jìn', vi: 'mời vào' }, { l: 5, hz: '请坐', py: 'qǐng zuò', vi: 'mời ngồi' },
+      { l: 5, hz: '喝茶', py: 'hē chá', vi: 'uống trà' }, { l: 5, hz: '谢谢', py: 'xièxie', vi: 'cảm ơn' },
+      { l: 5, hz: '不客气', py: 'bú kèqi', vi: 'đừng khách sáo' }, { l: 5, hz: '身体', py: 'shēntǐ', vi: 'sức khỏe, cơ thể' },
+      { l: 6, hz: '请问', py: 'qǐngwèn', vi: 'xin hỏi' }, { l: 6, hz: '贵姓', py: 'guìxìng', vi: 'quý danh (họ)' },
+      { l: 6, hz: '叫', py: 'jiào', vi: 'tên là, gọi' }, { l: 6, hz: '名字', py: 'míngzi', vi: 'tên' },
+      { l: 6, hz: '中国', py: 'Zhōngguó', vi: 'Trung Quốc' }, { l: 6, hz: '学习', py: 'xuéxí', vi: 'học tập' },
+      { l: 6, hz: '汉字', py: 'Hànzì', vi: 'chữ Hán' }, { l: 6, hz: '朋友', py: 'péngyou', vi: 'bạn bè' },
+      { l: 7, hz: '中午', py: 'zhōngwǔ', vi: 'buổi trưa' }, { l: 7, hz: '吃饭', py: 'chī fàn', vi: 'ăn cơm' },
+      { l: 7, hz: '食堂', py: 'shítáng', vi: 'nhà ăn, căn tin' }, { l: 7, hz: '米饭', py: 'mǐfàn', vi: 'cơm' },
+      { l: 7, hz: '鸡蛋汤', py: 'jīdàn tāng', vi: 'canh trứng gà' }, { l: 7, hz: '啤酒', py: 'píjiǔ', vi: 'bia' },
+      { l: 7, hz: '饺子', py: 'jiǎozi', vi: 'sủi cảo' }, { l: 7, hz: '面条', py: 'miàntiáo', vi: 'mì sợi' },
+      { l: 8, hz: '水果', py: 'shuǐguǒ', vi: 'hoa quả' }, { l: 8, hz: '苹果', py: 'píngguǒ', vi: 'quả táo' },
+      { l: 8, hz: '多少钱', py: 'duōshao qián', vi: 'bao nhiêu tiền' }, { l: 8, hz: '斤', py: 'jīn', vi: 'cân (500g)' },
+      { l: 8, hz: '贵', py: 'guì', vi: 'đắt' }, { l: 8, hz: '橘子', py: 'júzi', vi: 'quả quýt' },
+      { l: 8, hz: '一共', py: 'yígòng', vi: 'tổng cộng' }, { l: 8, hz: '块', py: 'kuài', vi: 'đồng (tệ)' },
+      { l: 9, hz: '下午', py: 'xiàwǔ', vi: 'buổi chiều' }, { l: 9, hz: '图书馆', py: 'túshūguǎn', vi: 'thư viện' },
+      { l: 9, hz: '换', py: 'huàn', vi: 'đổi' }, { l: 9, hz: '人民币', py: 'Rénmínbì', vi: 'Nhân dân tệ' },
+      { l: 9, hz: '美元', py: 'Měiyuán', vi: 'Đô la Mỹ' }, { l: 9, hz: '一会儿', py: 'yíhuìr', vi: 'một lát' },
+      { l: 10, hz: '办公室', py: 'bàngōngshì', vi: 'văn phòng' }, { l: 10, hz: '住', py: 'zhù', vi: 'sống, cư trú' },
+      { l: 10, hz: '房间', py: 'fángjiān', vi: 'phòng' }, { l: 10, hz: '电话号码', py: 'diànhuà hàomǎ', vi: 'số điện thoại' },
+      { l: 10, hz: '知道', py: 'zhīdào', vi: 'biết' }, { l: 10, hz: '手机', py: 'shǒujī', vi: 'điện thoại di động' },
+      { l: 11, hz: '介绍', py: 'jièshào', vi: 'giới thiệu' }, { l: 11, hz: '留学生', py: 'liúxuéshēng', vi: 'lưu học sinh' },
+      { l: 11, hz: '教授', py: 'jiàoshòu', vi: 'giáo sư' }, { l: 11, hz: '欢迎', py: 'huānyíng', vi: 'hoan nghênh' },
+      { l: 11, hz: '我们', py: 'wǒmen', vi: 'chúng tôi' }, { l: 11, hz: '都', py: 'dōu', vi: 'đều' },
+      { l: 12, hz: '语言', py: 'yǔyán', vi: 'ngôn ngữ' }, { l: 12, hz: '大学', py: 'dàxué', vi: 'đại học' },
+      { l: 12, hz: '觉得', py: 'juéde', vi: 'cảm thấy' }, { l: 12, hz: '语法', py: 'yǔfǎ', vi: 'ngữ pháp' },
+      { l: 12, hz: '容易', py: 'róngyì', vi: 'dễ dàng' }, { l: 12, hz: '但是', py: 'dànshì', vi: 'nhưng' },
+      { l: 13, hz: '箱子', py: 'xiāngzi', vi: 'vali, hòm' }, { l: 13, hz: '重', py: 'zhòng', vi: 'nặng' },
+      { l: 13, hz: '中药', py: 'zhōngyào', vi: 'thuốc Đông y' }, { l: 13, hz: '衣服', py: 'yīfu', vi: 'quần áo' },
+      { l: 13, hz: '雨伞', py: 'yǔsǎn', vi: 'ô, dù' }, { l: 13, hz: '词典', py: 'cídiǎn', vi: 'từ điển' },
+      { l: 14, hz: '经理', py: 'jīnglǐ', vi: 'giám đốc' }, { l: 14, hz: '最近', py: 'zuìjìn', vi: 'gần đây' },
+      { l: 14, hz: '还是', py: 'háishi', vi: 'hay là' }, { l: 14, hz: '自行车', py: 'zìxíngchē', vi: 'xe đạp' },
+      { l: 14, hz: '颜色', py: 'yánsè', vi: 'màu sắc' }, { l: 14, hz: '旧', py: 'jiù', vi: 'cũ' },
+      { l: 15, hz: '照片', py: 'zhàopiàn', vi: 'ảnh, bức ảnh' }, { l: 15, hz: '律师', py: 'lǜshī', vi: 'luật sư' },
+      { l: 15, hz: '医院', py: 'yīyuàn', vi: 'bệnh viện' }, { l: 15, hz: '大夫', py: 'dàifu', vi: 'bác sĩ' },
+      { l: 15, hz: '公司', py: 'gōngsī', vi: 'công ty' }, { l: 15, hz: '大概', py: 'dàgài', vi: 'khoảng, đại khái' },
     ];
 
-    let currentModuleId = null;
+    const TIPS = [
+      'Khi gặp hai thanh 3 đứng cạnh nhau (ví dụ 你好 nǐ hǎo), thanh 3 đầu tiên đọc biến thành thanh 2 (ní hǎo).',
+      'Chữ 不 (bù) đứng trước thanh 4 sẽ biến điệu thành thanh 2: 不是 (bú shì), 不去 (bú qù), 不客气 (bú kèqi).',
+      'Chữ 一 (yī) đứng trước thanh 4 đọc là yí (一共 yígòng), đứng trước thanh 1/2/3 đọc là yì (一杯 yì bēi).',
+      'Quy tắc viết chữ Hán cơ bản: Ngang trước sổ sau, phẩy trước mác sau, trên trước dưới sau, trái trước phải sau, vào trước đóng sau.',
+      'Phân biệt cặp âm dễ nhầm: j, q, x luôn đi với ü (nhưng bỏ dấu hai chấm viết thành ju, qu, xu).',
+      'Trong tiếng Trung, trạng từ chỉ thời gian (今天, 明天, 下午) thường đứng TRƯỚC động từ hoặc trước chủ ngữ.',
+      'Khi nói "2" đứng trước lượng từ phải dùng 两 (liǎng), ví dụ: 两斤苹果 (2 cân táo), 两个人 (2 người).',
+    ];
 
+    // =========================================================================
+    // QUẢN LÝ TIẾN ĐỘ (localStorage)
+    // =========================================================================
+    const PROGRESS_KEY = 'httb_progress';
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function defaultProgress() {
+      return {
+        writtenChars: [],
+        learnedWords: [],
+        listeningDone: [],
+        examHistory: [],
+        gameBest: { match: 0, speed: 0, drop: 0 },
+        streak: { count: 1, lastDate: getTodayStr() },
+        xp: 0,
+        dailyGoal: { date: getTodayStr(), count: 0, target: 20 },
+      };
+    }
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (!raw) return defaultProgress();
+        const data = { ...defaultProgress(), ...JSON.parse(raw) };
+        const today = getTodayStr();
+        if (!data.dailyGoal || data.dailyGoal.date !== today) {
+          data.dailyGoal = { date: today, count: 0, target: data.dailyGoal?.target || 20 };
+        }
+        return data;
+      } catch (e) {
+        return defaultProgress();
+      }
+    }
+    function saveProgress(data) {
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function refreshStatsUI() {
+      const p = loadProgress();
+      document.getElementById('statStreak').textContent = p.streak?.count || 1;
+      document.getElementById('statXP').textContent = p.xp || 0;
+      const wCount = p.writtenChars?.length || 0;
+      const vCount = p.learnedWords?.length || 0;
+      document.getElementById('statWritten').textContent = wCount;
+      document.getElementById('statWords').textContent = vCount;
+      document.getElementById('barWritten').style.width = Math.min(100, (wCount / 150) * 100) + '%';
+      document.getElementById('barWords').style.width = Math.min(100, (vCount / 180) * 100) + '%';
+
+      const bestExam = p.examHistory?.length ? Math.max(...p.examHistory.map(e => Number(e.score10 || 0))).toFixed(1) : '--';
+      document.getElementById('statBestExam').textContent = bestExam;
+
+      const gb = p.gameBest || {};
+      const maxGame = Math.max(gb.match || 0, gb.speed || 0, gb.drop || 0);
+      document.getElementById('statBestGame').textContent = maxGame;
+
+      const dCount = p.dailyGoal?.count || 0;
+      const dTarget = p.dailyGoal?.target || 20;
+      document.getElementById('dailyGoalText').textContent = `${dCount} / ${dTarget} hoạt động`;
+      document.getElementById('dailyGoalBar').style.width = Math.min(100, (dCount / dTarget) * 100) + '%';
+      document.getElementById('goalInput').value = dTarget;
+
+      if (wCount > 0) document.getElementById('badgeViet').textContent = `Đã luyện ${wCount} chữ`;
+      if (vCount > 0) document.getElementById('badgeTap').textContent = `Đã thuộc ${vCount} từ`;
+      if (p.examHistory?.length) document.getElementById('badgeExam').textContent = `Đã thi ${p.examHistory.length} lần`;
+      if (maxGame > 0) document.getElementById('badgeGame').textContent = `Cao nhất: ${maxGame} điểm`;
+    }
+
+    // =========================================================================
+    // ĐỒNG HỒ & GIAO DIỆN
+    // =========================================================================
     function updateClock() {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString("vi-VN", { hour12: false });
-      const dateStr = now.toLocaleDateString("vi-VN");
-      document.getElementById("live-clock").textContent = `${timeStr} · ${dateStr}`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function renderModules() {
-      const grid = document.getElementById("modules-grid");
-      grid.innerHTML = MODULES.map(m => `
-        <article class="module-card" style="--card-accent: ${m.accent}" onclick="openModule('${m.id}')">
-          <div>
-            <div class="card-top">
-              <div class="card-icon hanzi">${m.hanzi}</div>
-              <h3>${m.title}</h3>
-            </div>
-            <div class="card-body">
-              <p>${m.desc}</p>
-            </div>
-          </div>
-          <div class="card-footer">
-            <span>Vào học ngay</span>
-            <span>→</span>
-          </div>
-        </article>
-      `).join("");
+      const time = now.toLocaleTimeString('vi-VN', { hour12: false });
+      const date = now.toLocaleDateString('vi-VN');
+      const el = document.getElementById('liveClock');
+      if (el) el.textContent = `${time} · ${date}`;
     }
 
-    async function fetchBranchHtml(branch) {
-      const base = `https://raw.githubusercontent.com/${REPO_CONFIG.username}/${REPO_CONFIG.repo}`;
-      const cacheBust = `?t=${Date.now()}`;
-      // Tự động dò index.html trên nhánh con, dự phòng thêm tên file trùng tên nhánh
-      const candidateUrls = [
-        { url: `${base}/${branch}/index.html${cacheBust}`, baseHref: `${base}/${branch}/` },
-        { url: `${base}/${branch}/${branch}.html${cacheBust}`, baseHref: `${base}/${branch}/` },
-        { url: `${base}/main/${branch}.html${cacheBust}`, baseHref: `${base}/main/` }
-      ];
-
-      for (const item of candidateUrls) {
-        try {
-          const res = await fetch(item.url, { cache: "no-store" });
-          if (res.ok) {
-            const text = await res.text();
-            // Đảm bảo không nạp nhầm chính file trang chủ nếu nhánh mới chưa sửa index.html
-            if (!text.includes("id=\"modules-grid\"")) {
-              return { html: text, baseHref: item.baseHref };
-            }
-          }
-        } catch (e) {}
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      if (theme === 'dark') html.classList.add('dark');
+      else html.classList.remove('dark');
+      document.getElementById('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+      try { localStorage.setItem('httb_theme', theme); } catch (e) {}
+      // Đồng bộ theme sang iframe đang mở
+      const frame = document.getElementById('moduleIframe');
+      if (frame && frame.contentWindow) {
+        try { frame.contentWindow.postMessage({ type: 'HTTB_THEME', theme }, '*'); } catch (e) {}
       }
-      throw new Error("NOT_FOUND");
-    }
-
-    async function openModule(moduleId) {
-      currentModuleId = moduleId;
-      const mod = MODULES.find(m => m.id === moduleId);
-      const branch = REPO_CONFIG.branches[moduleId];
-
-      document.getElementById("home-view").style.display = "none";
-      document.getElementById("workspace-view").classList.add("active");
-      document.getElementById("active-module-title").textContent = mod.title;
-
-      const overlay = document.getElementById("loader-overlay");
-      const spinner = document.getElementById("loader-spinner");
-      const msg = document.getElementById("loader-message");
-      const iframe = document.getElementById("branch-frame");
-
-      overlay.classList.remove("hidden");
-      spinner.style.display = "block";
-      msg.textContent = "Đang tải nội dung bài học...";
-
-      try {
-        const { html, baseHref } = await fetchBranchHtml(branch);
-        let htmlContent = html;
-
-        const baseTag = `<base href="${baseHref}">`;
-        if (htmlContent.includes("<head>")) {
-          htmlContent = htmlContent.replace("<head>", `<head>\n  ${baseTag}`);
-        } else {
-          htmlContent = `${baseTag}\n${htmlContent}`;
-        }
-
-        iframe.srcdoc = htmlContent;
-        overlay.classList.add("hidden");
-      } catch (err) {
-        spinner.style.display = "none";
-        msg.innerHTML = `
-          <h3 style="margin-bottom:8px; color: var(--accent-gold);">Nội dung đang được cập nhật</h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
-            Phân mục <b>${mod.title}</b> hiện chưa có dữ liệu hoặc vừa mới cập nhật (chờ khoảng 30 giây rồi bấm Tải lại).
-          </p>
-          <div style="display:flex; gap:10px; justify-content:center;">
-            <button class="btn" onclick="goHome()">← Quay lại</button>
-            <button class="btn btn-primary" onclick="reloadCurrentModule()">↻ Tải lại</button>
-          </div>
-        `;
-      }
-    }
-
-    function reloadCurrentModule() {
-      if (currentModuleId) openModule(currentModuleId);
-    }
-
-    function goHome() {
-      currentModuleId = null;
-      document.getElementById("frame-wrapper").classList.remove("fullscreen");
-      document.getElementById("workspace-view").classList.remove("active");
-      document.getElementById("home-view").style.display = "block";
-      document.getElementById("branch-frame").srcdoc = "";
-    }
-
-    function toggleFullscreen() {
-      document.getElementById("frame-wrapper").classList.toggle("fullscreen");
     }
 
     function toggleTheme() {
-      document.body.classList.toggle("light-mode");
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
     }
 
-    renderModules();
+    // =========================================================================
+    // TÌM KIẾM NHANH TỪ VỰNG
+    // =========================================================================
+    function normalizeText(str) {
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    function speakZh(text) {
+      try {
+        if (!('speechSynthesis' in window)) return showToast('Trình duyệt chưa hỗ trợ đọc âm thanh.');
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN';
+        u.rate = 0.85;
+        const voices = window.speechSynthesis.getVoices();
+        const zh = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+        if (zh) u.voice = zh;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function handleQuickSearch(q) {
+      const box = document.getElementById('quickSearchResults');
+      const clr = document.getElementById('clearSearchBtn');
+      const val = q.trim();
+      clr.classList.toggle('hidden', !val);
+      if (!val) {
+        box.classList.add('hidden');
+        return;
+      }
+      const nVal = normalizeText(val);
+      const matches = QUICK_VOCAB.filter(w =>
+        w.hz.includes(val) || normalizeText(w.py).includes(nVal) || normalizeText(w.vi).includes(nVal)
+      ).slice(0, 12);
+
+      if (!matches.length) {
+        box.innerHTML = `<div class="p-4 text-xs text-stone-500 text-center">Không tìm thấy "${val.replace(/</g, '&lt;')}" trong danh sách nhanh. Hãy mở mục Luyện Tập để tra đầy đủ!</div>`;
+      } else {
+        box.innerHTML = matches.map(w => `
+          <div class="px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-paper-50 dark:hover:bg-stone-800/80 transition">
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span class="font-zh text-lg font-bold text-stone-900 dark:text-white">${w.hz}</span>
+                <span class="text-xs font-semibold text-cinnabar-600 dark:text-red-400">${w.py}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800 text-stone-500">Bài ${w.l}</span>
+              </div>
+              <div class="text-xs text-stone-600 dark:text-stone-300">${w.vi}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="speakZh('${w.hz}')" class="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 hover:bg-sky-100 text-xs" title="Nghe phát âm">🔊</button>
+              <button onclick="openModule('luyen-viet.html?char=${encodeURIComponent(w.hz[0])}', 'Luyện Nhớ & Viết Chữ Hán', '写')" class="px-2 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 text-cinnabar-600 dark:text-red-400 hover:bg-red-100 text-[11px] font-bold" title="Viết chữ này">Viết</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      box.classList.remove('hidden');
+    }
+
+    function clearQuickSearch() {
+      document.getElementById('quickSearchInput').value = '';
+      document.getElementById('quickSearchResults').classList.add('hidden');
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+    }
+
+    // Đóng dropdown khi bấm ra ngoài
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#quickSearchInput') && !e.target.closest('#quickSearchResults')) {
+        document.getElementById('quickSearchResults').classList.add('hidden');
+      }
+    });
+
+    // =========================================================================
+    // ĐIỀU HƯỚNG IFRAME MODULE
+    // =========================================================================
+    let currentModuleUrl = '';
+    function openModule(url, title, icon) {
+      currentModuleUrl = url;
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('moduleView').classList.remove('hidden');
+      document.getElementById('moduleTitle').textContent = title;
+      document.getElementById('moduleIcon').textContent = icon;
+      document.getElementById('moduleOpenTab').href = url;
+      document.getElementById('moduleLoading').classList.remove('hidden');
+      const frame = document.getElementById('moduleIframe');
+      frame.src = url;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeModule() {
+      document.getElementById('moduleView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('moduleIframe').src = 'about:blank';
+      currentModuleUrl = '';
+      refreshStatsUI();
+    }
+
+    function reloadModule() {
+      if (!currentModuleUrl) return;
+      document.getElementById('moduleLoading').classList.remove('hidden');
+      document.getElementById('moduleIframe').src = currentModuleUrl;
+    }
+
+    function toggleFullscreen() {
+      const el = document.getElementById('iframeWrapper');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen?.().catch(() => showToast('Không thể bật toàn màn hình trên thiết bị này.'));
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    document.getElementById('moduleIframe').addEventListener('load', () => {
+      document.getElementById('moduleLoading').classList.add('hidden');
+      // Đồng bộ theme ngay khi iframe load xong
+      const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      try {
+        document.getElementById('moduleIframe').contentWindow.postMessage({ type: 'HTTB_THEME', theme }, '*');
+      } catch (e) {}
+    });
+
+    // Lắng nghe sự kiện từ các trang con (điều hướng về trang chủ, cập nhật stats)
+    window.addEventListener('message', (e) => {
+      if (!e.data) return;
+      if (e.data.type === 'HTTB_HOME') closeModule();
+      if (e.data.type === 'HTTB_PROGRESS_UPDATED') refreshStatsUI();
+      if (e.data.type === 'HTTB_OPEN_MODULE') openModule(e.data.url, e.data.title, e.data.icon);
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key === PROGRESS_KEY) refreshStatsUI();
+      if (e.key === 'httb_theme') applyTheme(e.newValue === 'dark' ? 'dark' : 'light');
+    });
+
+    // =========================================================================
+    // SAO LƯU / KHÔI PHỤC / MẸO HỌC
+    // =========================================================================
+    let tipIdx = 0;
+    function openRandomTip() {
+      tipIdx = (tipIdx + 1) % TIPS.length;
+      document.getElementById('tipText').textContent = TIPS[tipIdx];
+    }
+
+    function openBackupModal() {
+      document.getElementById('backupJsonArea').value = JSON.stringify(loadProgress());
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+      document.getElementById('backupModal').classList.remove('hidden');
+    }
+    function closeBackupModal() {
+      document.getElementById('backupModal').classList.add('hidden');
+    }
+
+    function exportProgress() {
+      const area = document.getElementById('backupJsonArea');
+      area.value = JSON.stringify(loadProgress());
+      area.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép mã sao lưu vào bộ nhớ tạm!');
+      } catch (e) {
+        showToast('Hãy tự sao chép đoạn mã trong ô.');
+      }
+    }
+
+    function importProgress() {
+      const val = document.getElementById('backupJsonArea').value.trim();
+      try {
+        const parsed = JSON.parse(val);
+        if (typeof parsed !== 'object' || !parsed) throw new Error();
+        saveProgress({ ...defaultProgress(), ...parsed });
+        refreshStatsUI();
+        showToast('Khôi phục tiến độ thành công!');
+        closeBackupModal();
+      } catch (e) {
+        showToast('Mã JSON không hợp lệ. Vui lòng kiểm tra lại.');
+      }
+    }
+
+    function saveDailyTarget() {
+      const v = Math.max(5, Math.min(200, parseInt(document.getElementById('goalInput').value, 10) || 20));
+      const p = loadProgress();
+      p.dailyGoal.target = v;
+      saveProgress(p);
+      refreshStatsUI();
+      showToast(`Đã đặt mục tiêu ${v} hoạt động/ngày.`);
+    }
+
+    function askResetProgress() {
+      document.getElementById('resetConfirmBox').classList.remove('hidden');
+    }
+    function cancelResetProgress() {
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+    }
+    function confirmResetProgress() {
+      saveProgress(defaultProgress());
+      refreshStatsUI();
+      closeBackupModal();
+      showToast('Đã đặt lại toàn bộ tiến độ.');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3'), 2600);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateClock();
+      setInterval(updateClock, 1000);
+      applyTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      refreshStatsUI();
+    });
   </script>
 </body>
 </html>
