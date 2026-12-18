@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giải Trí &amp; Mini-Game · Học Tiếng Trung Cùng Trần Bình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], zh: ['"Noto Sans SC"', 'sans-serif'] },
+          colors: {
+            paper: { 50: '#FAF7F2', 100: '#F3EDE3', 200: '#E8E1D5', 800: '#1E1B18', 900: '#141210' },
+          },
+        },
+      },
+    };
+    (function () {
+      try {
+        const s = localStorage.getItem('httb_theme');
+        if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    @keyframes popIn { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .pop-in { animation: popIn 0.25s ease-out; }
+    .card-matched { opacity: 0.35; transform: scale(0.95); pointer-events: none; }
+    .drop-stage {
+      background-image: radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.14), transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(239, 68, 68, 0.12), transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-paper-50 text-stone-900 dark:bg-paper-900 dark:text-stone-100 font-sans antialiased min-h-screen overflow-x-hidden transition-colors">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-paper-800/90 backdrop-blur border-b border-paper-200 dark:border-stone-800 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button id="backHomeBtn" onclick="goHome()" class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-800 hover:bg-purple-600 hover:text-white text-xs font-bold transition">← Trang chủ</button>
+        <h1 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-purple-600 text-white font-zh flex items-center justify-center text-sm">玩</span>
+          <span>Giải Trí &amp; Mini-Game</span>
+        </h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="scopeSelect" class="rounded-xl border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-2.5 py-1.5 text-xs font-bold outline-none">
+          <option value="all">Bài 1 – 15</option>
+          <option value="1-5">Bài 1 – 5</option>
+          <option value="6-10">Bài 6 – 10</option>
+          <option value="11-15">Bài 11 – 15</option>
+        </select>
+        <button onclick="toggleSound()" id="soundBtn" class="px-2.5 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-800 border border-paper-200 dark:border-stone-700 text-xs font-bold">🔊 Âm</button>
+        <button id="standaloneThemeBtn" onclick="toggleLocalTheme()" class="p-2 rounded-xl bg-paper-100 dark:bg-stone-800 border border-paper-200 dark:border-stone-700 text-xs">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- ============ SẢNH CHỌN GAME ============ -->
+    <section id="lobbyView" class="space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Game 1: Ghép thẻ -->
+        <div class="rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950/60 text-2xl flex items-center justify-center">🃏</div>
+            <h2 class="text-lg font-extrabold">Ghép Thẻ Thần Tốc</h2>
+            <p class="text-xs text-stone-500 leading-relaxed">Ghép đúng cặp <strong>Chữ Hán ↔ Pinyin + Nghĩa</strong> nhanh nhất với ít lượt chọn nhất.</p>
+            <div class="text-xs font-bold text-purple-600 dark:text-purple-400">🏆 Kỷ lục: <span id="bestMatch">0</span> điểm</div>
+          </div>
+          <button onclick="openMatchGame()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-sm font-bold shadow-md hover:opacity-95 transition">Chơi Ghép Thẻ →</button>
+        </div>
+
+        <!-- Game 2: Phản xạ 60s -->
+        <div class="rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-2xl flex items-center justify-center">⚡</div>
+            <h2 class="text-lg font-extrabold">Phản Xạ 60 Giây</h2>
+            <p class="text-xs text-stone-500 leading-relaxed">3 trái tim ❤️, chọn nhanh nghĩa đúng để giữ chuỗi combo x2/x3/x4 và cộng thêm giờ!</p>
+            <div class="text-xs font-bold text-amber-600 dark:text-amber-400">🏆 Kỷ lục: <span id="bestSpeed">0</span> điểm</div>
+          </div>
+          <button onclick="openSpeedGame()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-sm font-bold shadow-md hover:opacity-95 transition">Chơi Phản Xạ →</button>
+        </div>
+
+        <!-- Game 3: Mưa chữ Hán -->
+        <div class="rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950/60 text-2xl flex items-center justify-center">☄️</div>
+            <h2 class="text-lg font-extrabold">Mưa Chữ Hán Rơi</h2>
+            <p class="text-xs text-stone-500 leading-relaxed">Chọn đúng nghĩa trước khi chữ Hán chạm đáy! Có thể bấm phím 1–4 siêu nhanh.</p>
+            <div class="text-xs font-bold text-sky-600 dark:text-sky-400">🏆 Kỷ lục: <span id="bestDrop">0</span> điểm</div>
+          </div>
+          <button onclick="openDropGame()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white text-sm font-bold shadow-md hover:opacity-95 transition">Chơi Mưa Chữ →</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span class="text-stone-600 dark:text-stone-300">🎮 Điểm kỷ lục được tự động lưu &amp; đồng bộ về Trang chủ!</span>
+        <button onclick="shareScores()" class="px-3.5 py-2 rounded-xl bg-paper-100 dark:bg-stone-800 font-bold hover:bg-purple-100 dark:hover:bg-purple-950 transition">📋 Sao chép bảng điểm</button>
+      </div>
+    </section>
+
+    <!-- ============ GAME 1: GHÉP THẺ THẦN TỐC ============ -->
+    <section id="matchView" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button onclick="backToLobby()" class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-800 text-xs font-bold">← Chọn game khác</button>
+        <div class="flex items-center gap-3 text-xs font-bold tabular-nums">
+          <span>⏱ <span id="mTime">0</span>s</span>
+          <span>Lượt: <span id="mMoves">0</span></span>
+          <span class="text-purple-600">Cặp: <span id="mPairs">0</span>/8</span>
+        </div>
+        <button onclick="openMatchGame()" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold">↻ Chơi lại</button>
+      </div>
+      <div id="matchBoard" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <div id="matchWin" class="hidden rounded-3xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white p-6 text-center space-y-3 pop-in">
+        <div class="text-3xl">🎉</div>
+        <h3 class="text-xl font-extrabold">Hoàn thành xuất sắc!</h3>
+        <p id="matchWinText" class="text-sm font-medium"></p>
+        <button onclick="openMatchGame()" class="px-6 py-2.5 rounded-2xl bg-white text-purple-700 text-xs font-extrabold shadow">Chơi ván mới</button>
+      </div>
+    </section>
+
+    <!-- ============ GAME 2: PHẢN XẠ 60 GIÂY ============ -->
+    <section id="speedView" class="hidden max-w-xl mx-auto space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="backToLobby()" class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-800 text-xs font-bold">← Sảnh game</button>
+        <div class="flex items-center gap-3 text-xs font-extrabold tabular-nums">
+          <span id="sLives">❤️❤️❤️</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">⏱ <span id="sTime">60</span>s</span>
+          <span class="px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">x<span id="sCombo">1</span></span>
+          <span class="text-emerald-600">Điểm: <span id="sScore">0</span></span>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 p-6 sm:p-8 shadow-md text-center space-y-5">
+        <div id="sPlayArea" class="space-y-4">
+          <div class="space-y-1">
+            <div id="sHz" class="font-zh text-6xl font-bold text-stone-900 dark:text-white pop-in">你好</div>
+            <div id="sPy" class="text-lg font-bold text-amber-600 dark:text-amber-400">nǐ hǎo</div>
+          </div>
+          <div id="sOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+        <div id="sOverArea" class="hidden space-y-3 py-4">
+          <div class="text-4xl">🏁</div>
+          <h3 class="text-2xl font-extrabold">Hết lượt!</h3>
+          <div class="text-3xl font-extrabold text-amber-500"><span id="sFinalScore">0</span> điểm</div>
+          <button onclick="openSpeedGame()" class="px-6 py-3 rounded-2xl bg-amber-500 text-white text-sm font-bold shadow">↻ Chơi lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GAME 3: MƯA CHỮ HÁN RƠI ============ -->
+    <section id="dropView" class="hidden max-w-xl mx-auto space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="backToLobby()" class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-800 text-xs font-bold">← Sảnh game</button>
+        <div class="flex items-center gap-3 text-xs font-extrabold tabular-nums">
+          <span id="dLives">❤️❤️❤️</span>
+          <span>Lv.<span id="dLevel">1</span></span>
+          <span class="text-sky-600">Điểm: <span id="dScore">0</span></span>
+        </div>
+      </div>
+
+      <!-- Sân rơi chữ -->
+      <div id="dropStage" class="drop-stage relative w-full h-72 sm:h-80 rounded-3xl bg-stone-900 text-white overflow-hidden border-2 border-purple-500/40 shadow-lg">
+        <!-- Vạch nguy hiểm đáy -->
+        <div class="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-red-500 via-amber-400 to-red-500"></div>
+        <!-- Chữ rơi -->
+        <div id="dropWord" class="absolute left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-2xl bg-white/95 text-stone-900 shadow-2xl text-center pointer-events-none" style="top: 8px;">
+          <div id="dHz" class="font-zh text-3xl sm:text-4xl font-bold leading-none">你好</div>
+          <div id="dPy" class="text-xs font-bold text-purple-600 mt-1">nǐ hǎo</div>
+        </div>
+        <!-- Overlay Game Over -->
+        <div id="dOverOverlay" class="hidden absolute inset-0 bg-stone-950/90 flex flex-col items-center justify-center gap-3 p-4 text-center">
+          <div class="text-4xl">💥</div>
+          <h3 class="text-2xl font-extrabold">Chữ đã chạm đất!</h3>
+          <div class="text-2xl font-bold text-amber-400"><span id="dFinalScore">0</span> điểm</div>
+          <button onclick="openDropGame()" class="px-6 py-2.5 rounded-2xl bg-sky-600 text-white text-sm font-bold shadow">↻ Chơi lại</button>
+        </div>
+      </div>
+
+      <!-- 4 nút chọn phía ngoài sân game -->
+      <div id="dOptions" class="grid grid-cols-2 gap-3"></div>
+      <p class="text-center text-[11px] text-stone-400">Mẹo: Nhấn phím <kbd class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800">1</kbd> <kbd class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800">2</kbd> <kbd class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800">3</kbd> <kbd class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800">4</kbd> trên bàn phím để bắn chữ nhanh hơn!</p>
+    </section>
+  </main>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 px-4 py-2 rounded-2xl bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-xs font-semibold shadow-xl"></div>
+
+  <script>
+    const WORDS = [
+      { l: 1, hz: '你好', py: 'nǐ hǎo', vi: 'xin chào' }, { l: 1, hz: '对不起', py: 'duìbuqǐ', vi: 'xin lỗi' },
+      { l: 1, hz: '没关系', py: 'méi guānxi', vi: 'không có gì' }, { l: 1, hz: '大', py: 'dà', vi: 'to, lớn' },
+      { l: 1, hz: '口', py: 'kǒu', vi: 'miệng / khẩu' }, { l: 1, hz: '白', py: 'bái', vi: 'màu trắng' },
+      { l: 2, hz: '汉语', py: 'Hànyǔ', vi: 'tiếng Hán' }, { l: 2, hz: '难', py: 'nán', vi: 'khó' },
+      { l: 2, hz: '忙', py: 'máng', vi: 'bận rộn' }, { l: 2, hz: '妈妈', py: 'māma', vi: 'mẹ' },
+      { l: 2, hz: '爸爸', py: 'bàba', vi: 'bố' }, { l: 3, hz: '明天', py: 'míngtiān', vi: 'ngày mai' },
+      { l: 3, hz: '邮局', py: 'yóujú', vi: 'bưu điện' }, { l: 3, hz: '银行', py: 'yínháng', vi: 'ngân hàng' },
+      { l: 3, hz: '取钱', py: 'qǔ qián', vi: 'rút tiền' }, { l: 4, hz: '今天', py: 'jīntiān', vi: 'hôm nay' },
+      { l: 4, hz: '学校', py: 'xuéxiào', vi: 'trường học' }, { l: 4, hz: '再见', py: 'zàijiàn', vi: 'tạm biệt' },
+      { l: 5, hz: '老师', py: 'lǎoshī', vi: 'giáo viên' }, { l: 5, hz: '喝茶', py: 'hē chá', vi: 'uống trà' },
+      { l: 5, hz: '谢谢', py: 'xièxie', vi: 'cảm ơn' }, { l: 5, hz: '身体', py: 'shēntǐ', vi: 'sức khỏe' },
+      { l: 6, hz: '请问', py: 'qǐngwèn', vi: 'xin hỏi' }, { l: 6, hz: '中国', py: 'Zhōngguó', vi: 'Trung Quốc' },
+      { l: 6, hz: '越南', py: 'Yuènán', vi: 'Việt Nam' }, { l: 6, hz: '学习', py: 'xuéxí', vi: 'học tập' },
+      { l: 6, hz: '朋友', py: 'péngyou', vi: 'bạn bè' }, { l: 7, hz: '食堂', py: 'shítáng', vi: 'nhà ăn' },
+      { l: 7, hz: '米饭', py: 'mǐfàn', vi: 'cơm' }, { l: 7, hz: '饺子', py: 'jiǎozi', vi: 'sủi cảo' },
+      { l: 7, hz: '啤酒', py: 'píjiǔ', vi: 'bia' }, { l: 7, hz: '面条', py: 'miàntiáo', vi: 'mì sợi' },
+      { l: 8, hz: '苹果', py: 'píngguǒ', vi: 'quả táo' }, { l: 8, hz: '橘子', py: 'júzi', vi: 'quả quýt' },
+      { l: 8, hz: '水果', py: 'shuǐguǒ', vi: 'hoa quả' }, { l: 8, hz: '贵', py: 'guì', vi: 'đắt' },
+      { l: 8, hz: '一共', py: 'yígòng', vi: 'tổng cộng' }, { l: 9, hz: '图书馆', py: 'túshūguǎn', vi: 'thư viện' },
+      { l: 9, hz: '人民币', py: 'Rénmínbì', vi: 'Nhân dân tệ' }, { l: 9, hz: '换', py: 'huàn', vi: 'đổi tiền' },
+      { l: 10, hz: '办公室', py: 'bàngōngshì', vi: 'văn phòng' }, { l: 10, hz: '电话', py: 'diànhuà', vi: 'điện thoại' },
+      { l: 10, hz: '知道', py: 'zhīdào', vi: 'biết' }, { l: 11, hz: '介绍', py: 'jièshào', vi: 'giới thiệu' },
+      { l: 11, hz: '留学生', py: 'liúxuéshēng', vi: 'lưu học sinh' }, { l: 11, hz: '欢迎', py: 'huānyíng', vi: 'hoan nghênh' },
+      { l: 12, hz: '大学', py: 'dàxué', vi: 'đại học' }, { l: 12, hz: '语法', py: 'yǔfǎ', vi: 'ngữ pháp' },
+      { l: 12, hz: '容易', py: 'róngyì', vi: 'dễ dàng' }, { l: 12, hz: '但是', py: 'dànshì', vi: 'nhưng' },
+      { l: 13, hz: '箱子', py: 'xiāngzi', vi: 'vali, rương' }, { l: 13, hz: '中药', py: 'zhōngyào', vi: 'thuốc Đông y' },
+      { l: 13, hz: '雨伞', py: 'yǔsǎn', vi: 'cái ô' }, { l: 13, hz: '词典', py: 'cídiǎn', vi: 'từ điển' },
+      { l: 14, hz: '经理', py: 'jīnglǐ', vi: 'giám đốc' }, { l: 14, hz: '自行车', py: 'zìxíngchē', vi: 'xe đạp' },
+      { l: 14, hz: '颜色', py: 'yánsè', vi: 'màu sắc' }, { l: 14, hz: '还是', py: 'háishi', vi: 'hay là' },
+      { l: 15, hz: '照片', py: 'zhàopiàn', vi: 'bức ảnh' }, { l: 15, hz: '律师', py: 'lǜshī', vi: 'luật sư' },
+      { l: 15, hz: '医院', py: 'yīyuàn', vi: 'bệnh viện' }, { l: 15, hz: '大夫', py: 'dàifu', vi: 'bác sĩ' },
+      { l: 15, hz: '公司', py: 'gōngsī', vi: 'công ty' },
+    ];
+
+    const PROGRESS_KEY = 'httb_progress';
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        const base = { writtenChars: [], learnedWords: [], listeningDone: [], examHistory: [], gameBest: { match: 0, speed: 0, drop: 0 }, streak: { count: 1 }, xp: 0, dailyGoal: { date: '', count: 0, target: 20 } };
+        const p = raw ? { ...base, ...JSON.parse(raw) } : base;
+        if (!p.gameBest) p.gameBest = { match: 0, speed: 0, drop: 0 };
+        return p;
+      } catch (e) { return { gameBest: { match: 0, speed: 0, drop: 0 }, xp: 0 }; }
+    }
+    function saveBest(key, score) {
+      const p = loadProgress();
+      p.gameBest = p.gameBest || { match: 0, speed: 0, drop: 0 };
+      if (score > (p.gameBest[key] || 0)) p.gameBest[key] = score;
+      p.xp = (p.xp || 0) + Math.min(40, Math.round(score / 10));
+      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) {}
+      try { window.parent?.postMessage({ type: 'HTTB_PROGRESS_UPDATED' }, '*'); } catch (e) {}
+      renderBestScores();
+    }
+    function renderBestScores() {
+      const gb = loadProgress().gameBest || {};
+      document.getElementById('bestMatch').textContent = gb.match || 0;
+      document.getElementById('bestSpeed').textContent = gb.speed || 0;
+      document.getElementById('bestDrop').textContent = gb.drop || 0;
+    }
+
+    let soundOn = true;
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊 Âm' : '🔇 Tắt';
+    }
+    async function playSfx(type) {
+      if (!soundOn || typeof Tone === 'undefined') return;
+      try {
+        await Tone.start();
+        const s = new Tone.Synth({ oscillator: { type: 'triangle' }, envelope: { attack: 0.01, decay: 0.1, sustain: 0, release: 0.12 } }).toDestination();
+        if (type === 'good') { s.triggerAttackRelease('C5', '16n'); setTimeout(() => s.triggerAttackRelease('G5', '16n'), 60); }
+        else if (type === 'win') { ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => setTimeout(() => s.triggerAttackRelease(n, '16n'), i * 80)); }
+        else if (type === 'bad') s.triggerAttackRelease('A2', '10n');
+        else s.triggerAttackRelease('E4', '32n');
+      } catch (e) {}
+    }
+
+    function getPool() {
+      const sc = document.getElementById('scopeSelect').value;
+      if (sc === '1-5') return WORDS.filter(w => w.l <= 5);
+      if (sc === '6-10') return WORDS.filter(w => w.l >= 6 && w.l <= 10);
+      if (sc === '11-15') return WORDS.filter(w => w.l >= 11);
+      return WORDS;
+    }
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+    let mTimer = null, sTimer = null, dRaf = null, activeGame = null;
+    function stopAllLoops() {
+      clearInterval(mTimer); clearInterval(sTimer); cancelAnimationFrame(dRaf);
+      activeGame = null;
+    }
+    function showView(id) {
+      stopAllLoops();
+      ['lobbyView', 'matchView', 'speedView', 'dropView'].forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
+    }
+    function backToLobby() { showView('lobbyView'); renderBestScores(); }
+
+    // ============ GAME 1: GHÉP THẺ THẦN TỐC ============
+    let mPicked = null, mMatched = 0, mMoves = 0, mSec = 0, mLock = false;
+    function openMatchGame() {
+      showView('matchView');
+      activeGame = 'match';
+      const chosen = shuffle(getPool()).slice(0, 8);
+      const tiles = [];
+      chosen.forEach((w, i) => {
+        tiles.push({ pair: i, side: 'hz', text: w.hz, sub: '' });
+        tiles.push({ pair: i, side: 'vi', text: w.vi, sub: w.py });
+      });
+      const deck = shuffle(tiles);
+      mPicked = null; mMatched = 0; mMoves = 0; mSec = 0; mLock = false;
+      document.getElementById('mTime').textContent = 0;
+      document.getElementById('mMoves').textContent = 0;
+      document.getElementById('mPairs').textContent = 0;
+      document.getElementById('matchWin').classList.add('hidden');
+      const board = document.getElementById('matchBoard');
+      board.classList.remove('hidden');
+      board.innerHTML = deck.map((t, idx) => `
+        <button data-idx="${idx}" data-pair="${t.pair}" data-side="${t.side}" onclick="pickTile(this)" class="match-tile min-h-[88px] rounded-2xl border-2 border-paper-200 dark:border-stone-700 bg-white dark:bg-paper-800 hover:border-purple-400 p-3 shadow-sm transition flex flex-col items-center justify-center text-center">
+          <span class="${t.side === 'hz' ? 'font-zh text-2xl sm:text-3xl font-bold' : 'text-sm font-bold'}">${t.text}</span>
+          ${t.sub ? `<span class="text-[11px] font-semibold text-purple-600 dark:text-purple-400 mt-1">${t.sub}</span>` : ''}
+        </button>
+      `).join('');
+      mTimer = setInterval(() => { mSec++; document.getElementById('mTime').textContent = mSec; }, 1000);
+    }
+
+    function pickTile(el) {
+      if (mLock || el.classList.contains('card-matched') || el === mPicked) return;
+      playSfx('tap');
+      el.classList.add('border-purple-600', 'bg-purple-50', 'dark:bg-purple-950/60', 'ring-2', 'ring-purple-400/50');
+      if (!mPicked) { mPicked = el; return; }
+      mMoves++;
+      document.getElementById('mMoves').textContent = mMoves;
+      const first = mPicked; mPicked = null;
+      if (first.dataset.pair === el.dataset.pair && first.dataset.side !== el.dataset.side) {
+        mMatched++;
+        document.getElementById('mPairs').textContent = mMatched;
+        first.classList.add('card-matched');
+        el.classList.add('card-matched');
+        playSfx('good');
+        if (mMatched === 8) {
+          clearInterval(mTimer);
+          const score = Math.max(50, 350 - mSec * 3 - (mMoves - 8) * 10);
+          saveBest('match', score);
+          playSfx('win');
+          document.getElementById('matchWinText').textContent = `Hoàn thành trong ${mSec}s với ${mMoves} lượt — Đạt ${score} điểm!`;
+          document.getElementById('matchWin').classList.remove('hidden');
+        }
+      } else {
+        mLock = true;
+        playSfx('bad');
+        setTimeout(() => {
+          [first, el].forEach(x => x.classList.remove('border-purple-600', 'bg-purple-50', 'dark:bg-purple-950/60', 'ring-2', 'ring-purple-400/50'));
+          mLock = false;
+        }, 420);
+      }
+    }
+
+    // ============ GAME 2: PHẢN XẠ 60 GIÂY ============
+    let sScore = 0, sLives = 3, sTime = 60, sCombo = 0, sCur = null;
+    function openSpeedGame() {
+      showView('speedView');
+      activeGame = 'speed';
+      sScore = 0; sLives = 3; sTime = 60; sCombo = 0;
+      document.getElementById('sPlayArea').classList.remove('hidden');
+      document.getElementById('sOverArea').classList.add('hidden');
+      updateSpeedHud();
+      nextSpeedQ();
+      sTimer = setInterval(() => {
+        sTime--;
+        document.getElementById('sTime').textContent = sTime;
+        if (sTime <= 0) endSpeedGame();
+      }, 1000);
+    }
+    function updateSpeedHud() {
+      document.getElementById('sLives').textContent = '❤️'.repeat(sLives) + '🖤'.repeat(Math.max(0, 3 - sLives));
+      document.getElementById('sTime').textContent = sTime;
+      document.getElementById('sCombo').textContent = Math.min(4, 1 + Math.floor(sCombo / 3));
+      document.getElementById('sScore').textContent = sScore;
+    }
+    function nextSpeedQ() {
+      const pool = getPool();
+      sCur = pool[Math.floor(Math.random() * pool.length)];
+      const opts = shuffle([sCur, ...shuffle(WORDS.filter(w => w.hz !== sCur.hz)).slice(0, 3)]);
+      document.getElementById('sHz').textContent = sCur.hz;
+      document.getElementById('sPy').textContent = sCur.py;
+      document.getElementById('sOptions').innerHTML = opts.map(o => `
+        <button onclick="ansSpeed('${o.hz === sCur.hz ? '1' : '0'}')" class="py-3.5 px-4 rounded-2xl border-2 border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 hover:border-amber-500 text-sm font-bold transition">${o.vi}</button>
+      `).join('');
+    }
+    function ansSpeed(ok) {
+      if (activeGame !== 'speed') return;
+      if (ok === '1') {
+        sCombo++;
+        const mult = Math.min(4, 1 + Math.floor(sCombo / 3));
+        sScore += 10 * mult;
+        if (sCombo % 5 === 0) sTime += 3;
+        playSfx('good');
+      } else {
+        sCombo = 0; sLives--;
+        playSfx('bad');
+      }
+      updateSpeedHud();
+      if (sLives <= 0) endSpeedGame();
+      else nextSpeedQ();
+    }
+    function endSpeedGame() {
+      clearInterval(sTimer);
+      activeGame = null;
+      saveBest('speed', sScore);
+      document.getElementById('sPlayArea').classList.add('hidden');
+      document.getElementById('sOverArea').classList.remove('hidden');
+      document.getElementById('sFinalScore').textContent = sScore;
+      playSfx('win');
+    }
+
+    // ============ GAME 3: MƯA CHỮ HÁN RƠI ============
+    let dScore = 0, dLives = 3, dLevel = 1, dY = 8, dSpeed = 42, dCur = null, dOpts = [], dLastT = 0;
+    function openDropGame() {
+      showView('dropView');
+      activeGame = 'drop';
+      dScore = 0; dLives = 3; dLevel = 1; dSpeed = 42;
+      document.getElementById('dOverOverlay').classList.add('hidden');
+      updateDropHud();
+      spawnDropWord();
+      dLastT = performance.now();
+      dRaf = requestAnimationFrame(dropLoop);
+    }
+    function updateDropHud() {
+      document.getElementById('dLives').textContent = '❤️'.repeat(dLives) + '🖤'.repeat(Math.max(0, 3 - dLives));
+      document.getElementById('dLevel').textContent = dLevel;
+      document.getElementById('dScore').textContent = dScore;
+    }
+    function spawnDropWord() {
+      const pool = getPool();
+      dCur = pool[Math.floor(Math.random() * pool.length)];
+      dOpts = shuffle([dCur, ...shuffle(WORDS.filter(w => w.hz !== dCur.hz)).slice(0, 3)]);
+      dY = 8;
+      document.getElementById('dHz').textContent = dCur.hz;
+      document.getElementById('dPy').textContent = dCur.py;
+      document.getElementById('dropWord').style.top = dY + 'px';
+      document.getElementById('dOptions').innerHTML = dOpts.map((o, i) => `
+        <button onclick="ansDrop(${i})" class="py-3.5 px-3 rounded-2xl border-2 border-paper-200 dark:border-stone-700 bg-white dark:bg-paper-800 hover:border-sky-500 text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+          <span class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-900 text-[10px] text-stone-500">${i + 1}</span>
+          <span>${o.vi}</span>
+        </button>
+      `).join('');
+    }
+    function dropLoop(now) {
+      if (activeGame !== 'drop') return;
+      const dt = Math.min(0.05, (now - dLastT) / 1000);
+      dLastT = now;
+      dY += dSpeed * dt;
+      const stageH = document.getElementById('dropStage').clientHeight || 300;
+      document.getElementById('dropWord').style.top = dY + 'px';
+      if (dY + 76 >= stageH) {
+        dLives--;
+        playSfx('bad');
+        updateDropHud();
+        if (dLives <= 0) return endDropGame();
+        spawnDropWord();
+      }
+      dRaf = requestAnimationFrame(dropLoop);
+    }
+    function ansDrop(i) {
+      if (activeGame !== 'drop' || !dOpts[i]) return;
+      if (dOpts[i].hz === dCur.hz) {
+        dScore += 15;
+        dLevel = 1 + Math.floor(dScore / 75);
+        dSpeed = 42 + (dLevel - 1) * 14;
+        playSfx('good');
+        updateDropHud();
+        spawnDropWord();
+      } else {
+        dLives--;
+        playSfx('bad');
+        updateDropHud();
+        if (dLives <= 0) return endDropGame();
+      }
+    }
+    function endDropGame() {
+      activeGame = null;
+      cancelAnimationFrame(dRaf);
+      saveBest('drop', dScore);
+      document.getElementById('dFinalScore').textContent = dScore;
+      document.getElementById('dOverOverlay').classList.remove('hidden');
+      playSfx('win');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (activeGame === 'drop' && ['1', '2', '3', '4'].includes(e.key)) {
+        ansDrop(Number(e.key) - 1);
+      }
+    });
+
+    function shareScores() {
+      const gb = loadProgress().gameBest || {};
+      const txt = `Thành tích Học Tiếng Trung Cùng Trần Bình (TNUT):\n🃏 Ghép thẻ: ${gb.match || 0}\n⚡ Phản xạ 60s: ${gb.speed || 0}\n☄️ Mưa chữ Hán: ${gb.drop || 0}`;
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép bảng điểm!');
+      } catch (e) { showToast('Không thể sao chép tự động.'); }
+      document.body.removeChild(ta);
+    }
+
+    function goHome() {
+      if (window.self !== window.top) window.parent.postMessage({ type: 'HTTB_HOME' }, '*');
+      else window.location.href = 'index.html';
+    }
+    function toggleLocalTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('httb_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+    window.addEventListener('message', (e) => {
+      if (e.data?.type === 'HTTB_THEME') document.documentElement.classList.toggle('dark', e.data.theme === 'dark');
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3'), 2300);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.self !== window.top) {
+        document.getElementById('backHomeBtn').classList.add('hidden');
+        document.getElementById('standaloneThemeBtn').classList.add('hidden');
+      }
+      renderBestScores();
+    });
+  </script>
+</body>
+</html>
