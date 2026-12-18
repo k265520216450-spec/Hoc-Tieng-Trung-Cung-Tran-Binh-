@@ -3,2464 +3,866 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luyện Nghe & Phát Âm - Giáo Trình Hán Ngữ 1 (Bài 1 - 15)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>Luyện Nhớ &amp; Viết Chữ Hán · Bài 1–15</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], zh: ['"Noto Sans SC"', '"Noto Serif SC"', 'serif'] },
+          colors: {
+            paper: { 50: '#FAF7F2', 100: '#F3EDE3', 200: '#E8E1D5', 800: '#1E1B18', 900: '#141210' },
+            cinnabar: { 500: '#DC2626', 600: '#B91C1C' },
+          },
+        },
+      },
+    };
+    (function () {
+      try {
+        const s = localStorage.getItem('httb_theme');
+        if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root {
-      --bg-main: #0b0f19;
-      --bg-card: #131a29;
-      --bg-card-hover: #182236;
-      --bg-input: #0f1522;
-      --border: #1e293b;
-      --border-active: #10b981;
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #10b981;
-      --accent-glow: rgba(16, 185, 129, 0.18);
-      --sky: #38bdf8;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --purple: #a855f7;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.6;
-      min-height: 100vh;
-      padding-bottom: 60px;
-    }
-
-    .hanzi { font-family: 'Noto Sans SC', 'Be Vietnam Pro', sans-serif; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 15, 25, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-    }
-
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 12px; }
-
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: #1a2436;
-      border: 1px solid #26344d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .brand h1 { font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
-    .brand p { font-size: 0.78rem; color: var(--text-sub); }
-
-    .back-btn {
-      text-decoration: none;
-      color: var(--text-sub);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .back-btn:hover { color: var(--accent); border-color: var(--accent); }
-
-    .container { max-width: 1140px; margin: 24px auto 0; padding: 0 18px; }
-
-    .audio-bar {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .voice-status { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
-
-    .dot-live {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      flex-shrink: 0;
-    }
-
-    .audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    select, button { font-family: inherit; cursor: pointer; }
-
-    .control-select {
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.84rem;
-      outline: none;
-    }
-    .control-select:focus { border-color: var(--accent); }
-
-    .speed-group {
-      display: flex;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .speed-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-sub);
-      padding: 7px 11px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: 0.15s;
-    }
-    .speed-btn.active { background: var(--accent); color: #052e16; }
-
-    .lesson-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 22px;
-    }
-
-    .lesson-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .lesson-header h2 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .selected-count {
-      background: var(--accent-glow);
-      color: var(--accent);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .quick-presets { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .preset-btn {
-      background: var(--bg-input);
-      color: var(--text-sub);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .preset-btn:hover { border-color: var(--accent); color: var(--text-main); }
-
-    .lesson-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 9px;
-    }
-
-    .lesson-chip {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 12px;
-      text-align: left;
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      transition: all 0.18s;
-    }
-    .lesson-chip:hover { border-color: #334155; background: #141c2e; }
-    .lesson-chip.active {
-      background: rgba(16, 185, 129, 0.11);
-      border-color: var(--accent);
-      color: var(--text-main);
-    }
-
-    .chip-num {
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: #1e293b;
-      color: var(--text-sub);
-      flex-shrink: 0;
-    }
-    .lesson-chip.active .chip-num { background: var(--accent); color: #052e16; }
-
-    .chip-title {
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .loaded-stats-bar {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-    @media (max-width: 920px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
-
-    .tab-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 10px;
-      color: var(--text-sub);
-      font-weight: 700;
-      font-size: 0.84rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
-      transition: all 0.2s;
-    }
-    .tab-btn:hover { background: var(--bg-card-hover); color: var(--text-main); }
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.05));
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.12);
-    }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .dialogue-toolbar {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .toggle-pill {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-sub);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .toggle-pill.on {
-      border-color: var(--sky);
-      color: var(--sky);
-      background: rgba(56, 189, 248, 0.1);
-    }
-
-    .dialogue-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-    }
-
-    .dialogue-card-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .dialogue-title { font-size: 1rem; font-weight: 700; color: var(--text-main); }
-
-    .dialogue-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-glow);
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-right: 8px;
-    }
-
-    .action-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #052e16;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 16px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.18s;
-    }
-    .btn-primary:hover { filter: brightness(1.08); }
-
-    .btn-secondary {
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.18s;
-    }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-    .btn-danger {
-      background: rgba(244, 63, 94, 0.15);
-      color: var(--rose);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .line-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      transition: 0.15s;
-      cursor: pointer;
-    }
-    .line-item:hover { background: rgba(255, 255, 255, 0.03); border-color: #243044; }
-    .line-item.speaking { background: rgba(16, 185, 129, 0.12); border-color: var(--accent); }
-
-    .speaker-tag {
-      min-width: 58px;
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
-      background: #1e293b;
-      color: var(--sky);
-      margin-top: 3px;
-    }
-    .speaker-tag.female { color: #f472b6; }
-
-    .line-content { flex: 1; }
-    .line-hanzi { font-size: 1.25rem; font-weight: 600; color: var(--text-main); letter-spacing: 0.5px; }
-    .line-pinyin { font-size: 0.9rem; color: var(--sky); margin-top: 2px; }
-    .line-vi { font-size: 0.84rem; color: var(--text-sub); margin-top: 2px; }
-
-    .blur-text { filter: blur(6px); user-select: none; transition: filter 0.2s; }
-    .line-item:hover .blur-text { filter: blur(0); }
-
-    .quiz-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px 24px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .quiz-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      font-size: 0.85rem;
-      color: var(--text-sub);
-    }
-
-    .category-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-
-    .cat-pill {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-sub);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .cat-pill.active {
-      background: var(--accent-glow);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .audio-stage {
-      background: var(--bg-input);
-      border: 1px dashed #2d3b55;
-      border-radius: 16px;
-      padding: 26px 20px;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .big-play-btn {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #052e16;
-      border: none;
-      font-size: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.35);
-      transition: transform 0.15s;
-    }
-    .big-play-btn:hover { transform: scale(1.06); }
-    .big-play-btn:active { transform: scale(0.96); }
-
-    .stage-hint { margin-top: 12px; font-size: 0.86rem; color: var(--text-sub); }
-
-    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
-
-    .opt-btn {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 14px 16px;
-      text-align: left;
-      color: var(--text-main);
-      transition: all 0.18s;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .opt-btn:hover:not(:disabled) { border-color: var(--sky); background: #141d30; }
-    .opt-btn.correct { background: rgba(16, 185, 129, 0.16); border-color: var(--accent); }
-    .opt-btn.wrong { background: rgba(244, 63, 94, 0.15); border-color: var(--rose); }
-
-    .opt-main { font-size: 1.08rem; font-weight: 700; }
-    .opt-sub { font-size: 0.82rem; color: var(--text-sub); }
-
-    .feedback-box {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: #0f172a;
-      border-left: 4px solid var(--accent);
-      font-size: 0.88rem;
-      display: none;
-      text-align: left;
-    }
-    .feedback-box.wrong-fb { border-left-color: var(--rose); }
-
-    .speak-target { font-size: 1.75rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
-    .speak-pinyin { font-size: 1.05rem; color: var(--sky); margin-bottom: 4px; }
-    .speak-vi { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 18px; }
-
-    .mic-btn {
-      background: var(--rose);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 0 22px rgba(244, 63, 94, 0.35);
-    }
-
-    .finish-speak-btn {
-      background: var(--accent);
-      color: #052e16;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.4);
-    }
-
-    .live-transcript-box {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: #0b111e;
-      border: 1px solid #26344d;
-      display: none;
-      text-align: center;
-    }
-
-    .score-meter {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .hidden-question-mask {
-      background: #141d30;
-      border: 1px solid #26344d;
-      border-radius: 12px;
-      padding: 14px;
-      margin: 14px auto;
-      max-width: 540px;
-    }
-
-    .empty-notice {
-      background: var(--bg-card);
-      border: 1px dashed #334155;
-      border-radius: 16px;
-      padding: 32px 20px;
-      text-align: center;
-      color: var(--text-sub);
-    }
+    #writeCanvas { touch-action: none; cursor: crosshair; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
+<body class="bg-paper-50 text-stone-900 dark:bg-paper-900 dark:text-stone-100 font-sans antialiased min-h-screen overflow-x-hidden transition-colors">
 
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <div class="brand-badge hanzi">听</div>
-      <div>
-        <h1>Luyện Nghe & Phát Âm</h1>
-        <p>Giáo trình Hán ngữ 1 (Quyển Thượng • Bài 1 – Bài 15)</p>
+  <!-- Thanh tiêu đề con (tự động gọn khi nhúng trong iframe) -->
+  <header id="subHeader" class="sticky top-0 z-30 bg-white/90 dark:bg-paper-800/90 backdrop-blur border-b border-paper-200 dark:border-stone-800 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button id="backHomeBtn" onclick="goHome()" class="px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-stone-800 hover:bg-cinnabar-600 hover:text-white text-xs font-bold transition">← Trang chủ</button>
+        <h1 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-cinnabar-600 text-white font-zh flex items-center justify-center text-sm">写</span>
+          <span>Luyện Nhớ &amp; Viết Chữ Hán</span>
+        </h1>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-900">
+          Đã thuộc: <span id="masteredCount">0</span>/<span id="totalCount">0</span>
+        </span>
+        <button id="standaloneThemeBtn" onclick="toggleLocalTheme()" class="p-2 rounded-xl bg-paper-100 dark:bg-stone-800 border border-paper-200 dark:border-stone-700">🌓</button>
       </div>
     </div>
-    <a href="index.html" class="back-btn">← Trang chủ</a>
-  </div>
-</header>
+  </header>
 
-<div class="container">
-  <div class="audio-bar">
-    <div class="voice-status">
-      <span class="dot-live"></span>
-      <div>
-        <div style="font-weight:700; font-size:0.88rem;" id="voiceNameDisplay">Đang tải giọng đọc chuẩn Bắc Kinh (zh-CN)...</div>
-        <div style="font-size:0.76rem; color:var(--text-sub);">Ưu tiên giọng Neural tự nhiên & biến điệu chuẩn</div>
-      </div>
-    </div>
+  <main class="max-w-6xl mx-auto px-4 py-5 space-y-5">
 
-    <div class="audio-controls">
-      <select id="voiceGenderSelect" class="control-select" title="Chọn giọng đọc">
-        <option value="auto">Phân vai Nam + Nữ (Tự động)</option>
-        <option value="female">Giọng Nữ (Xiaoxiao / Huihui)</option>
-        <option value="male">Giọng Nam (Yunxi / Kangkang)</option>
-      </select>
+    <!-- Bộ lọc bài & chế độ học -->
+    <section class="rounded-2xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="lessonSelect" onchange="applyFilters()" class="rounded-xl border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-3 py-2 text-xs sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-cinnabar-500/40">
+            <option value="all">Tất cả (Bài 1 – 15)</option>
+          </select>
+          <select id="statusSelect" onchange="applyFilters()" class="rounded-xl border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-3 py-2 text-xs sm:text-sm font-medium outline-none">
+            <option value="all">Mọi trạng thái</option>
+            <option value="todo">Chưa thuộc</option>
+            <option value="review">Cần ôn lại</option>
+            <option value="done">Đã thuộc</option>
+          </select>
+          <button onclick="shuffleList()" class="px-3 py-2 rounded-xl bg-paper-100 dark:bg-stone-800 hover:bg-paper-200 dark:hover:bg-stone-700 text-xs font-semibold transition">🔀 Xáo trộn</button>
+        </div>
 
-      <div class="speed-group" id="speedGroup">
-        <button class="speed-btn" data-rate="0.65">0.65x</button>
-        <button class="speed-btn" data-rate="0.85">0.85x</button>
-        <button class="speed-btn active" data-rate="1.0">1.0x Chuẩn</button>
-        <button class="speed-btn" data-rate="1.2">1.2x</button>
-      </div>
-
-      <button class="btn-secondary" onclick="testAudioSample()">🔊 Thử giọng</button>
-    </div>
-  </div>
-
-  <div class="lesson-panel">
-    <div class="lesson-header">
-      <h2>
-        📚 Chọn phạm vi bài học (Cho phép chọn gộp)
-        <span class="selected-count" id="selectedCountBadge">Đã chọn: 15 bài</span>
-      </h2>
-      <div class="quick-presets">
-        <button class="preset-btn" onclick="selectRange(1, 15)">Tất cả (1–15)</button>
-        <button class="preset-btn" onclick="selectRange(1, 5)">Ngữ âm (1–5)</button>
-        <button class="preset-btn" onclick="selectRange(6, 10)">Giao tiếp (6–10)</button>
-        <button class="preset-btn" onclick="selectRange(11, 15)">Hội thoại (11–15)</button>
-        <button class="preset-btn" onclick="clearSelection()">Bỏ chọn</button>
-      </div>
-    </div>
-    <div class="lesson-grid" id="lessonGrid"></div>
-    <div class="loaded-stats-bar">
-      <span id="loadedStatsText">📊 Số lượng bài tập đã nạp theo các bài đang chọn: 0 câu</span>
-      <span style="color:var(--accent); font-weight:600;">Tự động đồng bộ cho cả 5 chế độ</span>
-    </div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="dialogue">🎧 Nghe Hội Thoại</button>
-    <button class="tab-btn" data-tab="phonetics">🎯 Thanh Mẫu & Điệu</button>
-    <button class="tab-btn" data-tab="reflex">⚡ Trắc Nghiệm Nghe</button>
-    <button class="tab-btn" data-tab="voiceqa">🗣️ Nghe & Đáp Giọng Nói</button>
-    <button class="tab-btn" data-tab="speaking">🎙️ Luyện Phát Âm</button>
-  </div>
-
-  <!-- TAB 1: DIALOGUES -->
-  <div class="panel active" id="panel-dialogue">
-    <div class="dialogue-toolbar">
-      <div class="toggle-group">
-        <button class="toggle-pill on" id="toggleHanzi" onclick="toggleDisplay('hanzi')">👁️ Chữ Hán</button>
-        <button class="toggle-pill on" id="togglePinyin" onclick="toggleDisplay('pinyin')">👁️ Pinyin</button>
-        <button class="toggle-pill on" id="toggleVi" onclick="toggleDisplay('vi')">👁️ Nghĩa Việt</button>
-      </div>
-      <div class="action-btns">
-        <button class="btn-secondary" onclick="stopAllSpeech()">⏹️ Dừng đọc</button>
-      </div>
-    </div>
-    <div id="dialogueList"></div>
-  </div>
-
-  <!-- TAB 2: PHONETICS & TONES -->
-  <div class="panel" id="panel-phonetics">
-    <div class="quiz-box">
-      <div class="quiz-meta">
-        <span>Nghe âm chuẩn và chọn phiên âm / chữ Hán đúng</span>
-        <span style="color:var(--accent); font-weight:700;" id="phoneticScore">Đúng: 0 / 0</span>
-      </div>
-
-      <div class="category-pills" id="phoneticCats">
-        <button class="cat-pill active" data-cat="all">Tất cả trọng điểm</button>
-        <button class="cat-pill" data-cat="tones">4 Thanh điệu & Biến điệu</button>
-        <button class="cat-pill" data-cat="initials">Thanh mẫu dễ nhầm (b/p, j/q/x, zh/ch/sh)</button>
-        <button class="cat-pill" data-cat="neutral_er">Thanh nhẹ & Cuốn lưỡi (儿)</button>
-      </div>
-
-      <div class="audio-stage">
-        <button class="big-play-btn" onclick="playCurrentPhonetic()">🔊</button>
-        <div class="stage-hint">Bấm loa để nghe lại (Phím tắt: <b>Space</b>)</div>
-      </div>
-
-      <div class="options-grid" id="phoneticOptions"></div>
-      <div class="feedback-box" id="phoneticFeedback"></div>
-
-      <div style="margin-top:18px; text-align:right;">
-        <button class="btn-primary" onclick="nextPhoneticQuestion()">Câu tiếp theo →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 3: LISTENING REFLEX -->
-  <div class="panel" id="panel-reflex">
-    <div class="quiz-box">
-      <div class="quiz-meta">
-        <span>Nghe câu hỏi / tình huống & chọn câu phản xạ chuẩn nhất</span>
-        <span style="color:var(--accent); font-weight:700;" id="reflexScore">Đúng: 0 / 0</span>
-      </div>
-
-      <div class="audio-stage">
-        <button class="big-play-btn" onclick="playCurrentReflex()">🎧</button>
-        <div class="stage-hint" id="reflexPromptHint">Nghe kỹ câu nói của người bản xứ...</div>
-      </div>
-
-      <div class="options-grid" id="reflexOptions"></div>
-      <div class="feedback-box" id="reflexFeedback"></div>
-
-      <div style="margin-top:18px; text-align:right;">
-        <button class="btn-primary" onclick="nextReflexQuestion()">Câu tiếp theo →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 4: VOICE Q&A -->
-  <div class="panel" id="panel-voiceqa">
-    <div class="quiz-box" style="text-align:center;">
-      <div class="quiz-meta">
-        <span>Nghe câu hỏi tiếng Trung & trả lời tự nhiên bằng giọng nói</span>
-        <div>
-          <span id="vqaLessonTag" style="color:var(--sky); font-weight:700; margin-right:10px;">Bài 1</span>
-          <span id="vqaScore" style="color:var(--accent); font-weight:700;">Đạt: 0 / 0</span>
+        <!-- 2 chế độ: Tự nhớ vs Tập tô -->
+        <div class="inline-flex rounded-xl p-1 bg-paper-100 dark:bg-stone-900 border border-paper-200 dark:border-stone-700">
+          <button id="modeRecallBtn" onclick="setMode('recall')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cinnabar-600 text-white">Nhớ &amp; Tự viết</button>
+          <button id="modeTraceBtn" onclick="setMode('trace')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-stone-600 dark:text-stone-300">Tập tô chữ mẫu</button>
         </div>
       </div>
 
-      <div style="margin-bottom:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-        <button class="toggle-pill on" id="vqaAutoMicToggle" onclick="toggleVqaAutoMic()">🎙️ Tự bật Mic sau khi nghe: BẬT</button>
-        <button class="toggle-pill" id="vqaShowTextToggle" onclick="toggleVqaShowText()">👁️ Hiện chữ câu hỏi</button>
+      <!-- Dải chọn chữ trong bài -->
+      <div id="charStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- Không gian chính: Trái (Thông tin & Tự chấm) + Phải (Giấy luyện viết Canvas) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Cột thông tin đề bài & gợi ý -->
+      <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between">
+          <span id="lessonBadge" class="px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/60 text-cinnabar-600 dark:text-red-400 text-xs font-bold">Bài 1</span>
+          <span id="charProgressIdx" class="text-xs font-semibold text-stone-500 tabular-nums">1 / 1</span>
+        </div>
+
+        <!-- Pinyin + Nghĩa tiếng Việt -->
+        <div class="text-center space-y-2 py-2">
+          <div class="inline-flex items-center gap-2">
+            <span id="targetPinyin" class="text-2xl sm:text-3xl font-extrabold text-cinnabar-600 dark:text-red-400 tracking-wide">nǐ</span>
+            <button onclick="speakCurrent(0.85)" class="p-2 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 hover:scale-105 transition" title="Nghe đọc thường">🔊</button>
+            <button onclick="speakCurrent(0.55)" class="px-2 py-1 rounded-full bg-paper-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[11px] font-bold" title="Nghe đọc chậm">🐢 0.5x</button>
+          </div>
+          <div id="targetMeaning" class="text-lg sm:text-xl font-bold text-stone-900 dark:text-white">bạn, anh, chị</div>
+          <div id="targetWordContext" class="text-xs text-stone-500 dark:text-stone-400">Trong từ: <span class="font-semibold">你好 (xin chào)</span></div>
+        </div>
+
+        <!-- Ô đáp án chữ Hán -->
+        <div id="answerCard" class="rounded-2xl border-2 border-dashed border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900/70 p-4 text-center space-y-2">
+          <div id="answerCharDisplay" class="font-zh text-6xl font-bold text-stone-900 dark:text-white select-none min-h-[72px] flex items-center justify-center">
+            ?
+          </div>
+          <p id="answerHintText" class="text-xs text-stone-500 dark:text-stone-400">
+            Hãy tự nhớ và viết chữ Hán sang ô giấy bên cạnh, sau đó bấm <strong>Hiện đáp án</strong>!
+          </p>
+        </div>
+
+        <!-- Mẹo nhớ / Bộ thủ -->
+        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/50 p-3.5 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+          <div class="flex items-center justify-between font-bold">
+            <span>📖 Gợi ý cấu tạo / Bộ thủ</span>
+            <button onclick="toggleHint()" id="hintToggleBtn" class="text-amber-700 dark:text-amber-300 underline">Xem gợi ý</button>
+          </div>
+          <p id="hintContent" class="hidden pt-1 leading-relaxed"></p>
+        </div>
+
+        <!-- Nút hiện đáp án & điều hướng -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="revealAnswer()" id="revealBtn" class="col-span-2 py-3 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 font-bold text-sm shadow hover:opacity-90 transition">
+            👁 Hiện đáp án để đối chiếu
+          </button>
+          <button onclick="prevChar()" class="py-2.5 rounded-xl bg-paper-100 dark:bg-stone-800 hover:bg-paper-200 dark:hover:bg-stone-700 text-xs font-bold transition">← Chữ trước</button>
+          <button onclick="nextChar()" class="py-2.5 rounded-xl bg-paper-100 dark:bg-stone-800 hover:bg-paper-200 dark:hover:bg-stone-700 text-xs font-bold transition">Chữ tiếp →</button>
+        </div>
+
+        <!-- Tự chấm điểm -->
+        <div class="pt-2 border-t border-paper-200 dark:border-stone-800 space-y-2">
+          <div class="text-xs font-semibold text-stone-500 dark:text-stone-400 text-center">Tự chấm kết quả chữ này:</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="rateCurrent('review')" class="py-2.5 rounded-xl bg-red-50 hover:bg-red-100 dark:bg-red-950/60 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 text-xs font-bold border border-red-200 dark:border-red-900 transition">❌ Chưa nhớ</button>
+            <button onclick="rateCurrent('ok')" class="py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 text-xs font-bold border border-amber-200 dark:border-amber-900 transition">🤔 Tạm ổn</button>
+            <button onclick="rateCurrent('done')" class="py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-900 transition">✅ Đã thuộc</button>
+          </div>
+        </div>
       </div>
 
-      <div class="audio-stage">
-        <button class="big-play-btn" onclick="playVqaPrompt()">🎧</button>
-        <div class="stage-hint">Bấm loa để nghe câu hỏi của người bản xứ, sau đó nói câu trả lời tiếng Trung</div>
+      <!-- Cột Giấy luyện viết Canvas -->
+      <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-800 p-4 sm:p-6 shadow-sm space-y-4">
 
-        <div class="hidden-question-mask" id="vqaQuestionMask">
-          <div style="color:var(--text-muted); font-size:0.84rem;" id="vqaHiddenNotice">🔒 Đang ẩn chữ câu hỏi để luyện nghe (Bấm "Hiện chữ câu hỏi" nếu bí)</div>
-          <div id="vqaQuestionReveal" style="display:none;">
-            <div class="hanzi" style="font-size:1.35rem; font-weight:700; color:var(--text-main);" id="vqaQHanzi"></div>
-            <div style="font-size:0.92rem; color:var(--sky);" id="vqaQPinyin"></div>
-            <div style="font-size:0.84rem; color:var(--text-sub);" id="vqaQVi"></div>
+        <!-- Thanh công cụ bút & giấy -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Chọn màu mực -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-stone-500">Mực:</span>
+            <button onclick="setInk('#1C1917')" data-ink="#1C1917" class="ink-dot w-6 h-6 rounded-full bg-stone-900 ring-2 ring-offset-2 ring-cinnabar-500 transition"></button>
+            <button onclick="setInk('#B91C1C')" data-ink="#B91C1C" class="ink-dot w-6 h-6 rounded-full bg-red-700 transition"></button>
+            <button onclick="setInk('#1D4ED8')" data-ink="#1D4ED8" class="ink-dot w-6 h-6 rounded-full bg-blue-700 transition"></button>
+            <button onclick="setInk('#92400E')" data-ink="#92400E" class="ink-dot w-6 h-6 rounded-full bg-amber-800 transition"></button>
+          </div>
+
+          <!-- Chọn loại bút & cỡ nét -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="brushType" onchange="brushType = this.value" class="rounded-lg border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-2.5 py-1.5 text-xs font-semibold">
+              <option value="calligraphy">🖌 Bút lông</option>
+              <option value="pen">🖊 Bút bi đều nét</option>
+            </select>
+            <select id="brushSize" onchange="brushSize = Number(this.value)" class="rounded-lg border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-2.5 py-1.5 text-xs font-semibold">
+              <option value="6">Nét mảnh</option>
+              <option value="11" selected>Nét vừa</option>
+              <option value="17">Nét đậm</option>
+            </select>
+            <select id="gridType" onchange="setGrid(this.value)" class="rounded-lg border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-2.5 py-1.5 text-xs font-semibold">
+              <option value="mi">Ô Mễ tự 米</option>
+              <option value="tian">Ô Điền tự 田</option>
+              <option value="nine">Ô Cửu cung 九</option>
+              <option value="blank">Giấy trắng</option>
+            </select>
           </div>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:14px;">
-          <button class="mic-btn" id="vqaMicBtn" onclick="startVoiceSession('vqa')">🎙️ Bấm để trả lời</button>
-          <button class="finish-speak-btn" id="vqaFinishBtn" onclick="finishVoiceSession()">✅ Nói xong — Chấm điểm</button>
-          <button class="btn-danger" id="vqaCancelBtn" style="display:none;" onclick="cancelVoiceSession()">✖ Hủy</button>
-          <button class="btn-secondary" onclick="nextVqaQuestion(true)">Câu hỏi khác →</button>
+        <!-- Khung Canvas vuông responsive -->
+        <div id="canvasContainer" class="relative w-full max-w-[460px] mx-auto aspect-square rounded-2xl overflow-hidden shadow-inner border-2 border-red-200 dark:border-stone-700 bg-[#FFFDF8]">
+          <canvas id="writeCanvas" class="w-full h-full block"></canvas>
+          <span id="strokeBadge" class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-stone-900/70 text-white text-[11px] font-bold tabular-nums">0 nét</span>
         </div>
 
-        <div class="live-transcript-box" id="vqaLiveBox">
-          <div style="font-size:0.78rem; color:var(--amber); font-weight:700; margin-bottom:4px;">● ĐANG THU ÂM (Nói xong bấm nút xanh hoặc ngừng 3 giây)...</div>
-          <div class="hanzi" style="font-size:1.25rem; color:var(--text-main);" id="vqaLiveText">...</div>
-        </div>
-      </div>
-
-      <div class="score-meter" id="vqaResultBox">
-        <div style="color:var(--text-sub); font-size:0.86rem;">Bấm nút loa 🎧 để nghe câu hỏi, rồi trả lời bằng tiếng Trung vào micro.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 5: SPEAKING -->
-  <div class="panel" id="panel-speaking">
-    <div class="quiz-box" style="text-align:center;">
-      <div class="quiz-meta">
-        <span>Đọc trọn vẹn cả câu rồi bấm "Nói xong" (hoặc ngừng 3 giây) để chấm</span>
-        <span id="speakLessonTag" style="color:var(--sky); font-weight:700;">Bài 1</span>
-      </div>
-
-      <div class="audio-stage">
-        <div class="speak-target hanzi" id="speakHanzi">—</div>
-        <div class="speak-pinyin" id="speakPinyin">—</div>
-        <div class="speak-vi" id="speakVi">—</div>
-
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
-          <button class="btn-secondary" onclick="playSpeakSample()">🔊 Nghe mẫu chuẩn</button>
-          <button class="mic-btn" id="speakMicBtn" onclick="startVoiceSession('speak')">🎙️ Bấm để đọc</button>
-          <button class="finish-speak-btn" id="speakFinishBtn" onclick="finishVoiceSession()">✅ Nói xong — Chấm điểm</button>
-          <button class="btn-danger" id="speakCancelBtn" style="display:none;" onclick="cancelVoiceSession()">✖ Hủy</button>
-          <button class="btn-secondary" onclick="nextSpeakSentence()">Câu khác →</button>
+        <!-- Thanh nút thao tác vẽ -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button onclick="undoStroke()" class="px-3.5 py-2.5 rounded-xl bg-paper-100 dark:bg-stone-800 hover:bg-paper-200 dark:hover:bg-stone-700 text-xs font-bold transition">↩ Hoàn tác</button>
+          <button onclick="redoStroke()" class="px-3.5 py-2.5 rounded-xl bg-paper-100 dark:bg-stone-800 hover:bg-paper-200 dark:hover:bg-stone-700 text-xs font-bold transition">↪ Làm lại</button>
+          <button onclick="clearCanvas()" class="px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/60 hover:bg-red-100 text-red-700 dark:text-red-300 text-xs font-bold border border-red-200 dark:border-red-900 transition">🗑 Xóa giấy</button>
+          <button onclick="toggleOverlayGhost()" id="ghostBtn" class="px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold border border-amber-200 dark:border-amber-900 transition">👻 Hiện chữ mờ</button>
+          <button onclick="downloadCanvas()" class="px-3.5 py-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-900 transition">💾 Tải PNG</button>
         </div>
 
-        <div class="live-transcript-box" id="speakLiveBox">
-          <div style="font-size:0.78rem; color:var(--amber); font-weight:700; margin-bottom:4px;">● ĐANG THU ÂM (Đọc hết câu rồi bấm nút xanh hoặc ngừng 3 giây)...</div>
-          <div class="hanzi" style="font-size:1.25rem; color:var(--text-main);" id="speakLiveText">...</div>
-        </div>
+        <p class="text-center text-[11px] text-stone-400">
+          Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800">←</kbd>/<kbd class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800">→</kbd> đổi chữ ·
+          <kbd class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800">Space</kbd> nghe đọc ·
+          <kbd class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800">Ctrl+Z</kbd> hoàn tác
+        </p>
       </div>
+    </section>
+  </main>
 
-      <div class="score-meter" id="speakResultBox">
-        <div style="color:var(--text-sub); font-size:0.86rem;">Bấm <b>"Bấm để đọc"</b>, đọc thong thả hết câu. Máy sẽ đợi mày nói xong hoàn toàn mới chấm điểm!</div>
-      </div>
-    </div>
-  </div>
-</div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 px-4 py-2 rounded-2xl bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-xs font-semibold shadow-xl"></div>
 
-<script>
-const QUESTION_BANK = [
-  // ==================== BÀI 1: 你好 (XIN CHÀO) ====================
-  {
-    id: 1,
-    lesson: 1,
-    cat: "tones",
-    qHanzi: "你好！",
-    qPinyin: "Nǐ hǎo!",
-    qVi: "Xin chào!",
-    keywords: ["你好", "您好"],
-    samples: [
-      { hanzi: "你好！", pinyin: "Nǐ hǎo!", vi: "Xin chào!" },
-      { hanzi: "您好！", pinyin: "Nín hǎo!", vi: "Chào ngài / chào bạn!" }
-    ],
-    options: ["你好！(nǐ hǎo → ní hǎo)", "很好！(hěn hǎo)", "白马 (bái mǎ)", "不太好 (bú tài hǎo)"],
-    answer: 0,
-    explanation: "Quy tắc biến điệu thanh 3: Khi hai thanh 3 liền nhau, thanh 3 thứ nhất đọc thành thanh 2 (nǐ hǎo → ní hǎo)."
-  },
-  {
-    id: 2,
-    lesson: 1,
-    cat: "initials",
-    qHanzi: "白马大吗？",
-    qPinyin: "Bái mǎ dà ma?",
-    qVi: "Con ngựa trắng có to không?",
-    keywords: ["白马", "很大", "不大"],
-    samples: [
-      { hanzi: "白马很大。", pinyin: "Bái mǎ hěn dà.", vi: "Con ngựa trắng rất to." },
-      { hanzi: "不大。", pinyin: "Bú dà.", vi: "Không to." }
-    ],
-    options: ["白马很大。(Con ngựa trắng rất to)", "黑马不大。(Con ngựa đen không to)", "你好吗？(Bạn khỏe không?)", "不太好。(Không tốt lắm)"],
-    answer: 0,
-    explanation: "白 (bái): trắng; 马 (mǎ): con ngựa → 白马: con ngựa trắng."
-  },
-  {
-    id: 3,
-    lesson: 1,
-    cat: "tones",
-    qHanzi: "你好吗？",
-    qPinyin: "Nǐ hǎo ma?",
-    qVi: "Bạn khỏe không?",
-    keywords: ["很好", "不太好", "好"],
-    samples: [
-      { hanzi: "我很好！", pinyin: "Wǒ hěn hǎo!", vi: "Tôi rất khỏe!" },
-      { hanzi: "不太好。", pinyin: "Bú tài hǎo.", vi: "Không tốt lắm." }
-    ],
-    options: ["不太好 (Không tốt lắm)", "很好 (Rất tốt)", "不大 (Không to)", "白马 (Con ngựa trắng)"],
-    answer: 0,
-    explanation: "不 (bù): không; 太 (tài): quá/lắm; 好 (hǎo): tốt → 不太好 (bú tài hǎo): không tốt lắm."
-  },
-  {
-    id: 4,
-    lesson: 1,
-    cat: "neutral_er",
-    qHanzi: "你爸爸好吗？",
-    qPinyin: "Nǐ bàba hǎo ma?",
-    qVi: "Bố bạn khỏe không?",
-    keywords: ["很好", "爸爸"],
-    samples: [
-      { hanzi: "我爸爸很好。", pinyin: "Wǒ bàba hěn hǎo.", vi: "Bố tôi rất khỏe." }
-    ],
-    options: ["我爸爸很好。(Bố tôi rất khỏe)", "我妈妈很忙。(Mẹ tôi rất bận)", "汉语不太难。(Tiếng Hán không khó lắm)", "你好！(Xin chào!)"],
-    answer: 0,
-    explanation: "Khi nguyên âm i mang dấu thanh điệu (nǐ) phải bỏ dấu chấm trên i. 爸爸 (bàba) có âm tiết sau đọc thanh nhẹ."
-  },
+  <script>
+    // =========================================================================
+    // DỮ LIỆU CHỮ HÁN BÀI 1 – 15 (KÈM MẸO NHỚ & BỘ THỦ)
+    // =========================================================================
+    const CHAR_DATA = [
+      // Bài 1
+      { l: 1, c: '你', py: 'nǐ', vi: 'bạn, cậu', w: '你好 (xin chào)', hint: 'Bộ Nhân đứng (亻) + 尔 (nhĩ): người đối diện là bạn. (7 nét)' },
+      { l: 1, c: '好', py: 'hǎo', vi: 'tốt, khỏe', w: '你好 (xin chào)', hint: 'Bộ Nữ (女) + Tử (子): có con gái, con trai cạnh nhau là tốt đẹp. (6 nét)' },
+      { l: 1, c: '您', py: 'nín', vi: 'ngài, ông/bà', w: '您好 (chào ngài)', hint: 'Chữ 你 đặt trên bộ Tâm (心): để bạn ở trong tim là kính trọng. (11 nét)' },
+      { l: 1, c: '不', py: 'bù', vi: 'không', w: '不好 (không tốt)', hint: '4 nét: ngang, phẩy, sổ, chấm. Biến thành bú trước thanh 4.' },
+      { l: 1, c: '大', py: 'dà', vi: 'to, lớn', w: '不大 (không lớn)', hint: 'Hình người dang rộng hai tay hai chân: rất to lớn. (3 nét)' },
+      { l: 1, c: '口', py: 'kǒu', vi: 'miệng, nhân khẩu', w: '几口人 (mấy người)', hint: 'Hình cái miệng vuông. Viết sổ, ngang gập, ngang đáy đóng lại. (3 nét)' },
+      { l: 1, c: '白', py: 'bái', vi: 'trắng', w: '白色 (màu trắng)', hint: 'Chữ 日 thêm một nét phẩy ở trên đầu giống tia sáng trắng. (5 nét)' },
+      { l: 1, c: '女', py: 'nǚ', vi: 'nữ, con gái', w: '女孩 (cô gái)', hint: '3 nét: phẩy chấm, phẩy, ngang. Viết nét ngang sau cùng.' },
+      { l: 1, c: '马', py: 'mǎ', vi: 'con ngựa', w: '马马虎虎 (tạm tạm)', hint: 'Hình con ngựa có bờm và 4 chân gộp thành 1 nét ngang. (3 nét)' },
+      // Bài 2
+      { l: 2, c: '忙', py: 'máng', vi: 'bận rộn', w: '很忙 (rất bận)', hint: 'Bộ Tâm đứng (忄) + 亡 (mất): bận đến đánh mất cả tâm trí. (6 nét)' },
+      { l: 2, c: '吗', py: 'ma', vi: 'không? (nghi vấn)', w: '好吗 (khỏe không?)', hint: 'Bộ Khẩu (口) + 马 (mǎ): thêm miệng hỏi đặt cuối câu. (6 nét)' },
+      { l: 2, c: '很', py: 'hěn', vi: 'rất', w: '很好 (rất tốt)', hint: 'Bộ Xích (彳) + 艮 (cấn): phó từ chỉ mức độ rất hay dùng. (9 nét)' },
+      { l: 2, c: '汉', py: 'Hàn', vi: 'Hán (tiếng Hán)', w: '汉语 (tiếng Hán)', hint: 'Bộ Thủy (氵) + 又 (hựu): sông Hán ngày xưa. (5 nét)' },
+      { l: 2, c: '语', py: 'yǔ', vi: 'ngôn ngữ', w: '汉语 (tiếng Hán)', hint: 'Bộ Ngôn (讠) + 吾 (tôi): lời nói của mình. (9 nét)' },
+      { l: 2, c: '难', py: 'nán', vi: 'khó', w: '不太难 (không khó lắm)', hint: 'Chữ 又 bên trái + bộ Chuy (隹) con chim đuôi ngắn. (10 nét)' },
+      { l: 2, c: '太', py: 'tài', vi: 'quá, lắm', w: '太好了 (tốt quá)', hint: 'Chữ 大 (lớn) thêm một dấu chấm dưới: quá lớn. (4 nét)' },
+      { l: 2, c: '他', py: 'tā', vi: 'anh ấy, ông ấy', w: '他们 (họ)', hint: 'Bộ Nhân đứng (亻) + 也 (dã): người khác phái nam. (5 nét)' },
+      { l: 2, c: '她', py: 'tā', vi: 'cô ấy, bà ấy', w: '她们 (các cô ấy)', hint: 'Bộ Nữ (女) + 也 (dã): người phụ nữ kia. (6 nét)' },
+      // Bài 3
+      { l: 3, c: '明', py: 'míng', vi: 'sáng, mai', w: '明天 (ngày mai)', hint: 'Bộ Nhật (日) + Nguyệt (月): mặt trời và mặt trăng cùng sáng. (8 nét)' },
+      { l: 3, c: '天', py: 'tiān', vi: 'trời, ngày', w: '今天 (hôm nay)', hint: 'Trên chữ 大 (người) có nét ngang: bầu trời trên đầu. (4 nét)' },
+      { l: 3, c: '见', py: 'jiàn', vi: 'gặp, thấy', w: '明天见 (mai gặp)', hint: 'Mắt (目 giản thể) có hai chân đi gặp gỡ. (4 nét)' },
+      { l: 3, c: '学', py: 'xué', vi: 'học', w: '学习 (học tập)', hint: 'Đứa trẻ (子) ngồi dưới mái nhà học bài. (8 nét)' },
+      { l: 3, c: '去', py: 'qù', vi: 'đi', w: '去银行 (đi ngân hàng)', hint: 'Bộ Thổ (土) trên + nét gập chấm dưới. (5 nét)' },
+      { l: 3, c: '信', py: 'xìn', vi: 'thư, tin tưởng', w: '寄信 (gửi thư)', hint: 'Bộ Nhân đứng (亻) + Ngôn (言): lời nói đáng tin. (9 nét)' },
+      { l: 3, c: '钱', py: 'qián', vi: 'tiền', w: '取钱 (rút tiền)', hint: 'Bộ Kim (钅) kim loại + phần 戋 bên phải. (10 nét)' },
+      // Bài 4
+      { l: 4, c: '今', py: 'jīn', vi: 'nay, hiện tại', w: '今天 (hôm nay)', hint: 'Mái nhà 人 che chấm bên trong, dưới là ngang gập. (4 nét)' },
+      { l: 4, c: '哪', py: 'nǎ', vi: 'nào, đâu', w: '哪儿 (ở đâu)', hint: 'Bộ Khẩu (口) + 那 (đó): mở miệng hỏi ở chỗ nào. (9 nét)' },
+      { l: 4, c: '我', py: 'wǒ', vi: 'tôi, mình', w: '我们 (chúng tôi)', hint: '7 nét: phẩy, ngang, sổ móc, hất, nghiêng móc, phẩy, chấm.' },
+      { l: 4, c: '回', py: 'huí', vi: 'về, quay lại', w: '回学校 (về trường)', hint: 'Ô vuông 口 nhỏ lồng trong ô vuông lớn (vào trước đóng sau). (6 nét)' },
+      { l: 4, c: '再', py: 'zài', vi: 'lại, lần nữa', w: '再见 (tạm biệt)', hint: 'Hẹn gặp lại lần nữa. Chú ý viết khung rồi nét sổ giữa, ngang dài cuối. (6 nét)' },
+      { l: 4, c: '校', py: 'xiào', vi: 'trường học', w: '学校 (trường học)', hint: 'Bộ Mộc (木) + 交 (giao): nơi cây tri thức giao thoa. (10 nét)' },
+      // Bài 5
+      { l: 5, c: '这', py: 'zhè', vi: 'này, đây', w: '这是 (đây là)', hint: 'Bộ Văn (文) trước, bộ Quai xước (辶) viết sau cùng. (7 nét)' },
+      { l: 5, c: '是', py: 'shì', vi: 'là, đúng', w: '不是 (không phải)', hint: 'Trên là 日 (mặt trời), dưới là 疋 biến thể. (9 nét)' },
+      { l: 5, c: '老', py: 'lǎo', vi: 'già, lâu, thầy', w: '老师 (thầy giáo)', hint: 'Bộ Lão (老): có nét phẩy chéo dài qua. (6 nét)' },
+      { l: 5, c: '师', py: 'shī', vi: 'thầy, sư phụ', w: '老师 (thầy giáo)', hint: 'Bên trái sổ+phẩy, bên phải chữ 币. (6 nét)' },
+      { l: 5, c: '请', py: 'qǐng', vi: 'mời, xin', w: '请进 (mời vào)', hint: 'Bộ Ngôn (讠) + 青 (qīng): nói lời mời lịch sự. (10 nét)' },
+      { l: 5, c: '坐', py: 'zuò', vi: 'ngồi', w: '请坐 (mời ngồi)', hint: 'Hai người (人人) cùng ngồi trên nền đất (土). (7 nét)' },
+      { l: 5, c: '喝', py: 'hē', vi: 'uống', w: '喝茶 (uống trà)', hint: 'Bộ Khẩu (口) + 曷: dùng miệng để uống. (12 nét)' },
+      { l: 5, c: '茶', py: 'chá', vi: 'trà', w: '绿茶 (trà xanh)', hint: 'Bộ Thảo (艹) cỏ + 人 (người) + 木 (cây): cây lá pha trà. (9 nét)' },
+      { l: 5, c: '谢', py: 'xiè', vi: 'cảm ơn', w: '谢谢 (cảm ơn)', hint: 'Bộ Ngôn (讠) + 身 (thân) + 寸 (tấc): cúi mình cảm ơn. (12 nét)' },
+      // Bài 6
+      { l: 6, c: '问', py: 'wèn', vi: 'hỏi', w: '请问 (xin hỏi)', hint: 'Cái miệng (口) thò vào cánh cửa (门) để hỏi. (6 nét)' },
+      { l: 6, c: '贵', py: 'guì', vi: 'quý, đắt', w: '贵姓 (quý danh)', hint: 'Trên 中 + một ngang + dưới 贝 (vỏ sò/tiền). (9 nét)' },
+      { l: 6, c: '叫', py: 'jiào', vi: 'gọi, tên là', w: '叫什么 (tên gì)', hint: 'Bộ Khẩu (口) + 丩. (5 nét)' },
+      { l: 6, c: '名', py: 'míng', vi: 'tên, danh', w: '名字 (tên)', hint: 'Chữ 夕 (chiều tối) + 口 (miệng): tối phải xưng tên. (6 nét)' },
+      { l: 6, c: '国', py: 'guó', vi: 'nước, quốc gia', w: '中国 (Trung Quốc)', hint: 'Viên ngọc (玉) được bảo vệ trong đường biên giới (口). (8 nét)' },
+      { l: 6, c: '中', py: 'Zhōng', vi: 'giữa, Trung', w: '中国 (Trung Quốc)', hint: 'Khung 口 rồi 1 nét sổ thẳng xuyên chính giữa. (4 nét)' },
+      { l: 6, c: '人', py: 'rén', vi: 'người', w: '中国人 (người TQ)', hint: '2 nét: phẩy trước, mác sau tựa vào nhau.' },
+      { l: 6, c: '书', py: 'shū', vi: 'sách', w: '看书 (đọc sách)', hint: '4 nét: ngang gập, ngang gập móc, sổ thẳng, chấm trên.' },
+      { l: 6, c: '谁', py: 'shéi', vi: 'ai', w: '他是谁 (anh ấy là ai)', hint: 'Bộ Ngôn (讠) + 隹 (chim). (10 nét)' },
+      { l: 6, c: '朋', py: 'péng', vi: 'bạn bè', w: '朋友 (bạn bè)', hint: 'Hai chữ 月 đứng cạnh nhau như hai người bạn kề vai. (8 nét)' },
+      // Bài 7
+      { l: 7, c: '午', py: 'wǔ', vi: 'buổi trưa', w: '中午 (buổi trưa)', hint: '4 nét: phẩy, ngang, ngang, sổ (sổ không thò lên trên).' },
+      { l: 7, c: '吃', py: 'chī', vi: 'ăn', w: '吃饭 (ăn cơm)', hint: 'Bộ Khẩu (口) + 乞. (6 nét)' },
+      { l: 7, c: '饭', py: 'fàn', vi: 'cơm, bữa ăn', w: '米饭 (cơm)', hint: 'Bộ Thực (饣) đồ ăn + 反 (fǎn). (7 nét)' },
+      { l: 7, c: '米', py: 'mǐ', vi: 'gạo', w: '米饭 (cơm trắng)', hint: 'Chấm phẩy trên + 木 (cây lúa): hạt gạo rơi quanh. (6 nét)' },
+      { l: 7, c: '要', py: 'yào', vi: 'muốn, cần', w: '你要什么 (bạn cần gì)', hint: 'Trên giống bộ Tây (西 biến thể), dưới là Nữ (女). (9 nét)' },
+      { l: 7, c: '个', py: 'gè', vi: 'cái (lượng từ)', w: '一个人 (1 người)', hint: 'Hình mái tre: phẩy, mác, sổ ở giữa. (3 nét)' },
+      { l: 7, c: '碗', py: 'wǎn', vi: 'cái bát', w: '一碗汤 (1 bát canh)', hint: 'Bộ Thạch (石) đá/sứ + 宛: cái bát sứ. (13 nét)' },
+      { l: 7, c: '汤', py: 'tāng', vi: 'canh, súp', w: '鸡蛋汤 (canh trứng)', hint: 'Bộ Thủy (氵) nước nóng + 扬 (bỏ 扌). (6 nét)' },
+      // Bài 8
+      { l: 8, c: '买', py: 'mǎi', vi: 'mua', w: '买水果 (mua hoa quả)', hint: 'Trên chữ 乛 + 大 (hai chấm): mua đồ về nhà. (6 nét)' },
+      { l: 8, c: '卖', py: 'mài', vi: 'bán', w: '怎么卖 (bán thế nào)', hint: 'Chữ 买 (mua) đội thêm dấu thập 十 ở trên: mua rồi bán có lãi! (8 nét)' },
+      { l: 8, c: '水', py: 'shuǐ', vi: 'nước', w: '水果 (hoa quả)', hint: '4 nét: sổ móc giữa, ngang gập phẩy, phẩy, mác.' },
+      { l: 8, c: '果', py: 'guǒ', vi: 'quả', w: '苹果 (quả táo)', hint: 'Trên 日 (quả tròn), dưới 木 (cành cây). (8 nét)' },
+      { l: 8, c: '斤', py: 'jīn', vi: 'cân (500g)', w: '一斤苹果 (1 cân táo)', hint: '4 nét: phẩy ngắn, phẩy dài, ngang, sổ.' },
+      { l: 8, c: '多', py: 'duō', vi: 'nhiều', w: '多少 (bao nhiêu)', hint: 'Hai chữ 夕 chồng lên nhau: nhiều buổi tối. (6 nét)' },
+      { l: 8, c: '少', py: 'shǎo', vi: 'ít', w: '多少钱 (bao nhiêu tiền)', hint: 'Chữ 小 + nét phẩy dài cắt dưới. (4 nét)' },
+      { l: 8, c: '给', py: 'gěi', vi: 'cho, đưa cho', w: '给你 (gửi bạn)', hint: 'Bộ Mịch (纟) sợi chỉ + 合 (hợp). (9 nét)' },
+      { l: 8, c: '两', py: 'liǎng', vi: 'hai (trước lượng từ)', w: '两斤 (2 cân)', hint: 'Một khung vuông có hai chữ 人 nhỏ bên trong. (7 nét)' },
+      // Bài 9
+      { l: 9, c: '下', py: 'xià', vi: 'dưới, chiều', w: '下午 (buổi chiều)', hint: '3 nét: ngang, sổ, chấm.' },
+      { l: 9, c: '上', py: 'shàng', vi: 'trên, sáng', w: '上午 (buổi sáng)', hint: '3 nét: sổ, ngang ngắn, ngang đáy.' },
+      { l: 9, c: '换', py: 'huàn', vi: 'đổi', w: '换钱 (đổi tiền)', hint: 'Bộ Tài gẩy (扌) dùng tay đổi + 奂. (10 nét)' },
+      { l: 9, c: '民', py: 'mín', vi: 'dân, nhân dân', w: '人民币 (NDT)', hint: '5 nét: chú ý nét nghiêng móc kéo dài bên phải.' },
+      { l: 9, c: '百', py: 'bǎi', vi: 'trăm', w: '一百 (một trăm)', hint: 'Chữ 一 (một) trên chữ 白 (trắng). (6 nét)' },
+      { l: 9, c: '千', py: 'qiān', vi: 'nghìn', w: '一千 (một nghìn)', hint: 'Chữ 十 có thêm nét phẩy trên đầu. (3 nét)' },
+      { l: 9, c: '万', py: 'wàn', vi: 'vạn (10.000)', w: '一万 (mười nghìn)', hint: '3 nét: ngang, ngang gập móc, phẩy.' },
+      { l: 9, c: '等', py: 'děng', vi: 'đợi, chờ', w: '等一会儿 (đợi chút)', hint: 'Bộ Trúc (⺮) + 寺 (chùa). (12 nét)' },
+      // Bài 10
+      { l: 10, c: '办', py: 'bàn', vi: 'làm, xử lý', w: '办公室 (văn phòng)', hint: 'Chữ 力 (sức) có hai chấm hai bên. (4 nét)' },
+      { l: 10, c: '公', py: 'gōng', vi: 'công, chung', w: '公司 (công ty)', hint: '八 (bát) chia đều ở trên + 厶 ở dưới. (4 nét)' },
+      { l: 10, c: '在', py: 'zài', vi: 'ở, đang', w: '在家 (ở nhà)', hint: 'Viết ngang, phẩy, sổ trước, bên trong là 土. (6 nét)' },
+      { l: 10, c: '家', py: 'jiā', vi: 'nhà, gia đình', w: '你家 (nhà bạn)', hint: 'Dưới mái nhà (宀) có con lợn (豕): ấm no đủ đầy. (10 nét)' },
+      { l: 10, c: '住', py: 'zhù', vi: 'sống, cư trú', w: '住哪儿 (sống ở đâu)', hint: 'Bộ Nhân đứng (亻) + 主 (chủ nhà). (7 nét)' },
+      { l: 10, c: '楼', py: 'lóu', vi: 'tòa nhà, lầu', w: '十号楼 (tòa số 10)', hint: 'Bộ Mộc (木) + 米 + 女. (13 nét)' },
+      { l: 10, c: '门', py: 'mén', vi: 'cửa', w: '一门 (cổng 1)', hint: '3 nét: chấm, sổ, ngang gập móc.' },
+      { l: 10, c: '号', py: 'hào', vi: 'số, ngày', w: '号码 (mã số)', hint: 'Miệng (口) ở trên + 丂 bên dưới. (5 nét)' },
+      { l: 10, c: '电', py: 'diàn', vi: 'điện', w: '电话 (điện thoại)', hint: 'Chữ 日 thêm nét sổ cong móc từ giữa ra. (5 nét)' },
+      // Bài 11
+      { l: 11, c: '先', py: 'xiān', vi: 'trước', w: '先介绍 (giới thiệu trước)', hint: 'Trên 牛 (biến thể), dưới 儿 (chân). (6 nét)' },
+      { l: 11, c: '介', py: 'jiè', vi: 'giới thiệu', w: '介绍 (giới thiệu)', hint: 'Mái nhà 人 che hai nét phẩy và sổ. (4 nét)' },
+      { l: 11, c: '位', py: 'wèi', vi: 'vị (lượng từ)', w: '这位 (vị này)', hint: 'Bộ Nhân đứng (亻) + 立 (đứng). (7 nét)' },
+      { l: 11, c: '都', py: 'dōu', vi: 'đều', w: '都是 (đều là)', hint: 'Trái 者 + phải 阝 (Ấp). (10 nét)' },
+      { l: 11, c: '留', py: 'liú', vi: 'lưu, ở lại', w: '留学生 (du học sinh)', hint: 'Dưới là 田 (ruộng). (10 nét)' },
+      { l: 11, c: '生', py: 'shēng', vi: 'sinh, học sinh', w: '学生 (học sinh)', hint: '5 nét: phẩy, ngang, ngang, sổ, ngang đáy.' },
+      { l: 11, c: '们', py: 'men', vi: 'các (số nhiều)', w: '我们 (chúng tôi)', hint: 'Bộ Nhân đứng (亻) + 门 (mén - mượn âm). (5 nét)' },
+      // Bài 12
+      { l: 12, c: '听', py: 'tīng', vi: 'nghe', w: '听写 (nghe viết)', hint: 'Bộ Khẩu (口) + 斤 (cái rìu). (7 nét)' },
+      { l: 12, c: '说', py: 'shuō', vi: 'nói', w: '说话 (nói chuyện)', hint: 'Bộ Ngôn (讠) + 兑. (9 nét)' },
+      { l: 12, c: '读', py: 'dú', vi: 'đọc', w: '读书 (đọc sách)', hint: 'Bộ Ngôn (讠) + 卖 (mài). (10 nét)' },
+      { l: 12, c: '写', py: 'xiě', vi: 'viết', w: '写汉字 (viết chữ Hán)', hint: 'Bộ Mịch (冖) mái che + 与. (5 nét)' },
+      { l: 12, c: '法', py: 'fǎ', vi: 'phương pháp, luật', w: '语法 (ngữ pháp)', hint: 'Bộ Thủy (氵) + 去 (qù). (8 nét)' },
+      { l: 12, c: '容', py: 'róng', vi: 'dễ, chứa', w: '容易 (dễ dàng)', hint: 'Mái nhà (宀) + 谷 (thung lũng). (10 nét)' },
+      { l: 12, c: '但', py: 'dàn', vi: 'nhưng', w: '但是 (nhưng mà)', hint: 'Bộ Nhân đứng (亻) + 旦 (bình minh). (7 nét)' },
+      { l: 12, c: '同', py: 'tóng', vi: 'cùng, đồng', w: '同学 (bạn cùng lớp)', hint: 'Khung 冂 + ngang + 口 ở giữa. (6 nét)' },
+      { l: 12, c: '新', py: 'xīn', vi: 'mới', w: '新同学 (bạn mới)', hint: '亲 (thân) + 斤 (rìu). (13 nét)' },
+      // Bài 13
+      { l: 13, c: '有', py: 'yǒu', vi: 'có', w: '没有 (không có)', hint: 'Ngang, phẩy (như bàn tay) + 月 (miếng thịt). (6 nét)' },
+      { l: 13, c: '没', py: 'méi', vi: 'không (có)', w: '没有 (không có)', hint: 'Bộ Thủy (氵) + 几 + 又. (7 nét)' },
+      { l: 13, c: '重', py: 'zhòng', vi: 'nặng', w: '很重 (rất nặng)', hint: 'Nét phẩy trên + ngang + 日/田 xuyên sổ + 2 ngang đáy. (9 nét)' },
+      { l: 13, c: '轻', py: 'qīng', vi: 'nhẹ', w: '很轻 (rất nhẹ)', hint: 'Bộ Xa (车) xe + 圣. (9 nét)' },
+      { l: 13, c: '红', py: 'hóng', vi: 'màu đỏ', w: '红茶 (hồng trà)', hint: 'Bộ Mịch (纟) + 工 (công). (6 nét)' },
+      { l: 13, c: '黑', py: 'hēi', vi: 'màu đen', w: '黑箱子 (vali đen)', hint: '12 nét, dưới cùng có bộ Hỏa 4 chấm (灬).' },
+      { l: 13, c: '药', py: 'yào', vi: 'thuốc', w: '中药 (thuốc Đông y)', hint: 'Bộ Thảo (艹) thảo mộc + 约. (9 nét)' },
+      { l: 13, c: '本', py: 'běn', vi: 'quyển, cuốn', w: '一本书 (1 quyển sách)', hint: 'Chữ 木 (cây) đánh dấu gốc rễ bằng 1 nét ngang ở dưới. (5 nét)' },
+      { l: 13, c: '支', py: 'zhī', vi: 'chiếc (bút)', w: '一支笔 (1 cây bút)', hint: 'Chữ 十 trên chữ 又. (4 nét)' },
+      { l: 13, c: '笔', py: 'bǐ', vi: 'cây bút', w: '毛笔 (bút lông)', hint: 'Bộ Trúc (⺮) thân trúc + 毛 (lông). (10 nét)' },
+      // Bài 14
+      { l: 14, c: '还', py: 'hái', vi: 'vẫn, hay là', w: '还是 (hay là)', hint: 'Chữ 不 ở trong, bộ Quai xước (辶) bao ngoài. (7 nét)' },
+      { l: 14, c: '旧', py: 'jiù', vi: 'cũ', w: '旧车 (xe cũ)', hint: 'Một nét sổ đứng cạnh chữ 日. (5 nét)' },
+      { l: 14, c: '车', py: 'chē', vi: 'xe', w: '自行车 (xe đạp)', hint: '4 nét: ngang, phẩy gập, ngang, sổ thẳng.' },
+      { l: 14, c: '自', py: 'zì', vi: 'tự, bản thân', w: '自行车 (xe đạp)', hint: 'Chữ 目 (mắt) thêm nét phẩy trên (cái mũi chỉ chính mình). (6 nét)' },
+      { l: 14, c: '色', py: 'sè', vi: 'màu sắc', w: '颜色 (màu sắc)', hint: 'Trên ⺈, dưới 巴. (6 nét)' },
+      { l: 14, c: '蓝', py: 'lán', vi: 'màu xanh lam', w: '蓝色 (xanh dương)', hint: 'Bộ Thảo (艹) + 监. (13 nét)' },
+      { l: 14, c: '辆', py: 'liàng', vi: 'chiếc (xe)', w: '一辆车 (1 chiếc xe)', hint: 'Bộ Xa (车) + 两 (hai). (11 nét)' },
+      // Bài 15
+      { l: 15, c: '全', py: 'quán', vi: 'cả, toàn bộ', w: '全家 (cả nhà)', hint: 'Mái nhà 人 che chữ 王 (vua): đầy đủ trọn vẹn. (6 nét)' },
+      { l: 15, c: '看', py: 'kàn', vi: 'nhìn, xem', w: '看照片 (xem ảnh)', hint: 'Bàn tay (手 biến thể) đặt trên mắt (目) che nắng nhìn xa. (9 nét)' },
+      { l: 15, c: '姐', py: 'jiě', vi: 'chị gái', w: '姐姐 (chị gái)', hint: 'Bộ Nữ (女) + 且. (8 nét)' },
+      { l: 15, c: '只', py: 'zhī', vi: 'con (lượng từ) / chỉ', w: '一只猫 (1 con mèo)', hint: 'Miệng (口) trên hai chân (八). (5 nét)' },
+      { l: 15, c: '做', py: 'zuò', vi: 'làm', w: '做什么 (làm gì)', hint: 'Bộ Nhân đứng (亻) + 故. (11 nét)' },
+      { l: 15, c: '医', py: 'yī', vi: 'y tế, bác sĩ', w: '医院 (bệnh viện)', hint: 'Khung 匚 chứa mũi tên 矢 (lấy mũi tên chữa vết thương). (7 nét)' },
+      { l: 15, c: '小', py: 'xiǎo', vi: 'nhỏ, bé', w: '小狗 (chó con)', hint: '3 nét: sổ móc ở giữa, chấm trái, chấm phải.' },
+      { l: 15, c: '几', py: 'jǐ', vi: 'mấy', w: '几口人 (mấy người)', hint: '2 nét: phẩy, ngang cong móc.' },
+      { l: 15, c: '爱', py: 'ài', vi: 'yêu, thích', w: '爱人 (bạn đời)', hint: 'Trên có móng vuốt che mái nhà, dưới là 友 (bạn bè). (10 nét)' },
+    ];
 
-  // ==================== BÀI 2: 汉语不太难 (TIẾNG HÁN KHÔNG KHÓ LẮM) ====================
-  {
-    id: 5,
-    lesson: 2,
-    cat: "tones",
-    qHanzi: "你忙吗？",
-    qPinyin: "Nǐ máng ma?",
-    qVi: "Bạn có bận không?",
-    keywords: ["很忙", "不忙", "不太忙"],
-    samples: [
-      { hanzi: "很忙。", pinyin: "Hěn máng.", vi: "Rất bận." },
-      { hanzi: "不太忙。", pinyin: "Bú tài máng.", vi: "Không bận lắm." }
-    ],
-    options: ["很忙 (Rất bận)", "不太难 (Không khó lắm)", "你好 (Xin chào)", "汉语不难 (Tiếng Hán không khó)"],
-    answer: 0,
-    explanation: "Câu hỏi 'Bạn có bận không?' (你忙吗？) trong bài khóa được trả lời là 'Rất bận' (很忙)."
-  },
-  {
-    id: 6,
-    lesson: 2,
-    cat: "tones",
-    qHanzi: "汉语难吗？",
-    qPinyin: "Hànyǔ nán ma?",
-    qVi: "Tiếng Hán có khó không?",
-    keywords: ["不太难", "不难", "很难"],
-    samples: [
-      { hanzi: "不太难。", pinyin: "Bú tài nán.", vi: "Không khó lắm." }
-    ],
-    options: ["不太难 (Không khó lắm)", "很忙 (Rất bận)", "很好 (Rất tốt)", "很大 (Rất to)"],
-    answer: 0,
-    explanation: "Câu hỏi 'Tiếng Hán có khó không?' (汉语难吗？) trả lời là 'Không khó lắm' (不太难)."
-  },
-  {
-    id: 7,
-    lesson: 2,
-    cat: "neutral_er",
-    qHanzi: "你妈妈忙吗？",
-    qPinyin: "Nǐ māma máng ma?",
-    qVi: "Mẹ bạn có bận không?",
-    keywords: ["不忙", "很忙", "不太忙"],
-    samples: [
-      { hanzi: "我妈妈不太忙。", pinyin: "Wǒ māma bú tài máng.", vi: "Mẹ tôi không bận lắm." }
-    ],
-    options: ["妈妈 (māma - thanh nhẹ)", "汉语 (Hànyǔ)", "很忙 (hěn máng)", "不太 (bú tài)"],
-    answer: 0,
-    explanation: "Các từ lặp lại chỉ quan hệ gia đình như 爸爸 (bàba), 妈妈 (māma), 哥哥 (gēge) có âm tiết sau đọc thanh nhẹ."
-  },
-  {
-    id: 8,
-    lesson: 2,
-    cat: "neutral_er",
-    qHanzi: "你哥哥好吗？",
-    qPinyin: "Nǐ gēge hǎo ma?",
-    qVi: "Anh trai bạn khỏe không?",
-    keywords: ["很好", "哥哥"],
-    samples: [
-      { hanzi: "他很好。", pinyin: "Tā hěn hǎo.", vi: "Anh ấy rất khỏe." }
-    ],
-    options: ["他很好。(Anh ấy rất khỏe)", "他很忙。(Anh ấy rất bận)", "我爸爸很好。(Bố tôi rất khỏe)", "我妹妹很好。(Em gái tôi rất khỏe)"],
-    answer: 0,
-    explanation: "你哥哥 (anh trai của bạn) + 好吗 (khỏe không/tốt không)."
-  },
+    const LESSON_TITLES = [
+      '', '你好！ (Xin chào)', '汉语不太难', '明天见', '你去哪儿？', '这是王老师',
+      '我学习汉语', '你吃什么？', '苹果一斤多少钱？', '我换人民币', '他住哪儿？',
+      '我们都是留学生', '你在哪儿学习汉语？', '这是不是中药？', '你的车是新的还是旧的？', '你家有几口人？'
+    ];
 
-  // ==================== BÀI 3: 明天见 (NGÀY MAI GẶP LẠI) ====================
-  {
-    id: 9,
-    lesson: 3,
-    cat: "initials",
-    qHanzi: "你学英语吗？",
-    qPinyin: "Nǐ xué Yīngyǔ ma?",
-    qVi: "Bạn học tiếng Anh à?",
-    keywords: ["学汉语", "不", "汉语"],
-    samples: [
-      { hanzi: "不，学汉语。", pinyin: "Bù, xué Hànyǔ.", vi: "Không, học tiếng Hán." }
-    ],
-    options: ["不，学汉语。(Không, học tiếng Hán)", "对，学英语。(Đúng, học tiếng Anh)", "我去北京。(Tôi đi Bắc Kinh)", "明天见。(Ngày mai gặp)"],
-    answer: 0,
-    explanation: "Trong bài khóa 1 (学汉语): B trả lời 'Không, học tiếng Hán' (不，学汉语)."
-  },
-  {
-    id: 10,
-    lesson: 3,
-    cat: "initials",
-    qHanzi: "你去邮局寄信吗？",
-    qPinyin: "Nǐ qù yóujú jì xìn ma?",
-    qVi: "Bạn đi bưu điện gửi thư à?",
-    keywords: ["不去", "银行", "取钱"],
-    samples: [
-      { hanzi: "不去。去银行取钱。", pinyin: "Bú qù. Qù yínháng qǔ qián.", vi: "Không đi. Đi ngân hàng rút tiền." }
-    ],
-    options: ["不去。去银行取钱。", "去北京学汉语。", "去邮局取钱。", "明天见。"],
-    answer: 0,
-    explanation: "Bài khóa 2 (明天见): B không đi bưu điện gửi thư mà 'đi ngân hàng rút tiền' (去银行取钱)."
-  },
-  {
-    id: 11,
-    lesson: 3,
-    cat: "tones",
-    qHanzi: "你去北京吗？",
-    qPinyin: "Nǐ qù Běijīng ma?",
-    qVi: "Bạn có đi Bắc Kinh không?",
-    keywords: ["去", "不去"],
-    samples: [
-      { hanzi: "不去，我去银行。", pinyin: "Bú qù, wǒ qù yínháng.", vi: "Không đi, tôi đi ngân hàng." }
-    ],
-    options: ["不去 (bú qù - thanh 2)", "不去 (bù qù - thanh 4)", "不去 (bū qù - thanh 1)", "不去 (bǔ qù - thanh 3)"],
-    answer: 0,
-    explanation: "Thanh điệu gốc của 不 là thanh 4, khi đứng trước một âm tiết thanh 4 khác (như 去 qù) thì biến thành thanh 2 (bú qù)."
-  },
-  {
-    id: 12,
-    lesson: 3,
-    cat: "initials",
-    qHanzi: "明天见！",
-    qPinyin: "Míngtiān jiàn!",
-    qVi: "Ngày mai gặp lại!",
-    keywords: ["明天见", "再见"],
-    samples: [
-      { hanzi: "明天见！", pinyin: "Míngtiān jiàn!", vi: "Ngày mai gặp lại!" }
-    ],
-    options: ["明天见！(Ngày mai gặp lại!)", "去邮局寄信 (Đi bưu điện gửi thư)", "去银行取钱 (Đi ngân hàng rút tiền)", "我学汉语 (Tôi học tiếng Hán)"],
-    answer: 0,
-    explanation: "明天见 (Míngtiān jiàn): Ngày mai gặp lại; 寄 (jì): gửi; 信 (xìn): thư → 寄信: gửi thư."
-  },
+    // =========================================================================
+    // TRẠNG THÁI & TIẾN ĐỘ
+    // =========================================================================
+    const PROGRESS_KEY = 'httb_progress';
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        const base = { writtenChars: [], learnedWords: [], listeningDone: [], examHistory: [], gameBest: { match: 0, speed: 0, drop: 0 }, streak: { count: 1, lastDate: getTodayStr() }, xp: 0, dailyGoal: { date: getTodayStr(), count: 0, target: 20 } };
+        if (!raw) return base;
+        const p = { ...base, ...JSON.parse(raw) };
+        if (!p.reviewChars) p.reviewChars = [];
+        return p;
+      } catch (e) {
+        return { writtenChars: [], reviewChars: [], learnedWords: [], listeningDone: [], examHistory: [], gameBest: {}, streak: { count: 1, lastDate: getTodayStr() }, xp: 0, dailyGoal: { date: getTodayStr(), count: 0, target: 20 } };
+      }
+    }
+    function saveProgress(p) {
+      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) {}
+      try { window.parent?.postMessage({ type: 'HTTB_PROGRESS_UPDATED' }, '*'); } catch (e) {}
+    }
+    function addActivity(xpGain = 5) {
+      const p = loadProgress();
+      const today = getTodayStr();
+      if (p.dailyGoal.date !== today) p.dailyGoal = { date: today, count: 0, target: p.dailyGoal.target || 20 };
+      p.dailyGoal.count += 1;
+      p.xp = (p.xp || 0) + xpGain;
+      saveProgress(p);
+    }
 
-  // ==================== BÀI 4: 你去哪儿 (BẠN ĐI ĐÂU ĐẤY) ====================
-  {
-    id: 13,
-    lesson: 4,
-    cat: "initials",
-    qHanzi: "今天星期几？",
-    qPinyin: "Jīntiān xīngqī jǐ?",
-    qVi: "Hôm nay thứ mấy?",
-    keywords: ["星期"],
-    samples: [
-      { hanzi: "今天星期二。", pinyin: "Jīntiān xīngqī'èr.", vi: "Hôm nay thứ Ba." }
-    ],
-    options: ["今天星期二。(Hôm nay thứ Ba)", "我去天安门。(Tôi đi Thiên An Môn)", "我回学校。(Tôi về trường)", "没关系。(Không sao đâu)"],
-    answer: 0,
-    explanation: "Câu hỏi 'Hôm nay thứ mấy?' (今天星期几？) trả lời bằng cấu trúc '今天星期 + số' (今天星期二)."
-  },
-  {
-    id: 14,
-    lesson: 4,
-    cat: "neutral_er",
-    qHanzi: "我去天安门，你去不去？",
-    qPinyin: "Wǒ qù Tiān'ānmén, nǐ qù bu qù?",
-    qVi: "Tôi đi Thiên An Môn, bạn có đi không?",
-    keywords: ["不去", "回学校", "去"],
-    samples: [
-      { hanzi: "不去，我回学校。", pinyin: "Bú qù, wǒ huí xuéxiào.", vi: "Không đi, tôi về trường." }
-    ],
-    options: ["不去，我回学校。", "我去邮局。", "对不起。", "今天星期六。"],
-    answer: 0,
-    explanation: "Trong bài khóa: B từ chối đi Thiên An Môn và nói 'Không đi, tôi về trường' (不去，我回学校)."
-  },
-  {
-    id: 15,
-    lesson: 4,
-    cat: "neutral_er",
-    qHanzi: "对不起！",
-    qPinyin: "Duìbuqǐ!",
-    qVi: "Xin lỗi!",
-    keywords: ["没关系"],
-    samples: [
-      { hanzi: "没关系！", pinyin: "Méi guānxi!", vi: "Không sao đâu!" }
-    ],
-    options: ["没关系！(Không sao đâu!)", "再见！(Tạm biệt!)", "不客气！(Đừng khách sáo!)", "谢谢！(Cảm ơn!)"],
-    answer: 0,
-    explanation: "Đáp lại lời xin lỗi 对不起 (Duìbuqǐ) dùng 没关系 (Méi guānxi - Không sao đâu/Không có gì)."
-  },
-  {
-    id: 16,
-    lesson: 4,
-    cat: "neutral_er",
-    qHanzi: "你去哪儿？",
-    qPinyin: "Nǐ qù nǎr?",
-    qVi: "Bạn đi đâu đấy?",
-    keywords: ["学校", "天安门", "银行", "邮局"],
-    samples: [
-      { hanzi: "我回学校。", pinyin: "Wǒ huí xuéxiào.", vi: "Tôi về trường." }
-    ],
-    options: ["我回学校。(Tôi về trường)", "今天星期四。(Hôm nay thứ Năm)", "对不起。(Xin lỗi)", "我很好。(Tôi rất khỏe)"],
-    answer: 0,
-    explanation: "哪儿 (nǎr) mang âm cuốn lưỡi 儿. Khi âm tiết bắt đầu bằng a, o, e nối liền sau âm tiết khác (như Tiān'ānmén), dùng dấu cách âm (')."
-  },
+    let filteredList = [...CHAR_DATA];
+    let currentIdx = 0;
+    let mode = 'recall'; // 'recall' | 'trace'
+    let revealed = false;
+    let showGhost = false;
+    let gridType = 'mi';
+    let inkColor = '#1C1917';
+    let brushType = 'calligraphy';
+    let brushSize = 11;
 
-  // ==================== BÀI 5: 这是王老师 (ĐÂY LÀ THẦY GIÁO VƯƠNG) ====================
-  {
-    id: 17,
-    lesson: 5,
-    cat: "initials",
-    qHanzi: "请进！请坐！请喝茶！",
-    qPinyin: "Qǐng jìn! Qǐng zuò! Qǐng hē chá!",
-    qVi: "Mời vào! Mời ngồi! Mời uống trà!",
-    keywords: ["谢谢"],
-    samples: [
-      { hanzi: "谢谢！", pinyin: "Xièxie!", vi: "Cảm ơn!" }
-    ],
-    options: ["谢谢！(Cảm ơn!)", "没关系！(Không sao đâu!)", "再见！(Tạm biệt!)", "对不起！(Xin lỗi!)"],
-    answer: 0,
-    explanation: "请进 (mời vào), 请坐 (mời ngồi), 请喝茶 (mời uống trà)."
-  },
-  {
-    id: 18,
-    lesson: 5,
-    cat: "neutral_er",
-    qHanzi: "谢谢！",
-    qPinyin: "Xièxie!",
-    qVi: "Cảm ơn!",
-    keywords: ["不客气", "不用谢"],
-    samples: [
-      { hanzi: "不客气！", pinyin: "Bú kèqi!", vi: "Đừng khách sáo!" }
-    ],
-    options: ["不客气！(Đừng khách sáo!)", "没关系！(Không sao đâu!)", "请坐！(Mời ngồi!)", "很好！(Rất tốt!)"],
-    answer: 0,
-    explanation: "Cảm ơn (谢谢) đi với Đừng khách sáo/Không có gì (不客气 - Bú kèqi)."
-  },
-  {
-    id: 19,
-    lesson: 5,
-    cat: "initials",
-    qHanzi: "这是王老师，这是我爸爸。",
-    qPinyin: "Zhè shì Wáng lǎoshī, zhè shì wǒ bàba.",
-    qVi: "Đây là thầy giáo Vương, đây là bố tôi.",
-    keywords: ["王老师", "您好", "你好"],
-    samples: [
-      { hanzi: "王老师，您好！", pinyin: "Wáng lǎoshī, nín hǎo!", vi: "Thầy Vương, chào thầy ạ!" }
-    ],
-    options: ["王老师，您好！(Chào thầy Vương ạ!)", "不客气！(Đừng khách sáo!)", "我去学校。(Tôi đi trường học)", "明天见！(Ngày mai gặp!)"],
-    answer: 0,
-    explanation: "这 (đây) + 是 (là) + 王老师 (thầy giáo Vương), 我爸爸 (bố tôi)."
-  },
-  {
-    id: 20,
-    lesson: 5,
-    cat: "initials",
-    qHanzi: "身体好吗？",
-    qPinyin: "Shēntǐ hǎo ma?",
-    qVi: "Sức khỏe tốt không?",
-    keywords: ["很好", "好"],
-    samples: [
-      { hanzi: "很好！", pinyin: "Hěn hǎo!", vi: "Rất tốt!" }
-    ],
-    options: ["很好！(Rất tốt!)", "不太难。(Không khó lắm)", "不客气。(Đừng khách sáo)", "请喝茶。(Mời uống trà)"],
-    answer: 0,
-    explanation: "Hỏi thăm sức khỏe '身体好吗？' (Sức khỏe tốt không?) thường đáp '很好！' (Rất tốt!)."
-  },
+    // Lịch sử nét vẽ để hoàn tác / làm lại / resize không mất nét
+    let strokes = []; // mảng các nét; mỗi nét là mảng điểm {x, y, t, size} (tọa độ chuẩn hóa 0..1!)
+    let redoStack = [];
+    let activeStroke = null;
+    let isDrawing = false;
 
-  // ==================== BÀI 6: 我学习汉语 (TÔI HỌC TIẾNG HÁN) ====================
-  {
-    id: 21,
-    lesson: 6,
-    cat: "initials",
-    qHanzi: "请问，你贵姓？",
-    qPinyin: "Qǐngwèn, nǐ guìxìng?",
-    qVi: "Xin hỏi, quý danh (họ) của bạn là gì?",
-    keywords: ["我姓", "姓"],
-    samples: [
-      { hanzi: "我姓张，叫张东。", pinyin: "Wǒ xìng Zhāng, jiào Zhāng Dōng.", vi: "Tôi họ Trương, tên là Trương Đông." }
-    ],
-    options: ["我姓张。(Tôi họ Trương)", "我是留学生。(Tôi là lưu học sinh)", "我学习汉语。(Tôi học tiếng Hán)", "这是书。(Đây là sách)"],
-    answer: 0,
-    explanation: "贵姓 (guìxìng - quý tính) là kính ngữ dùng để hỏi họ của đối phương một cách lịch sự."
-  },
-  {
-    id: 22,
-    lesson: 6,
-    cat: "initials",
-    qHanzi: "你学习什么？汉语难吗？",
-    qPinyin: "Nǐ xuéxí shénme? Hànyǔ nán ma?",
-    qVi: "Bạn học gì? Tiếng Hán có khó không?",
-    keywords: ["汉语", "汉字", "发音"],
-    samples: [
-      { hanzi: "汉字很难，发音不太难。", pinyin: "Hànzì hěn nán, fāyīn bú tài nán.", vi: "Chữ Hán rất khó, phát âm không khó lắm." }
-    ],
-    options: ["汉字很难，发音不太难。", "发音很难，汉字不太难。", "汉字和发音都很难。", "汉语一点儿也不难。"],
-    answer: 0,
-    explanation: "Mike nói: 'Chữ Hán rất khó, phát âm không khó lắm' (汉字很难，发音不太难)."
-  },
-  {
-    id: 23,
-    lesson: 6,
-    cat: "initials",
-    qHanzi: "那是谁的杂志？",
-    qPinyin: "Nà shì shéi de zázhì?",
-    qVi: "Đó là tạp chí của ai?",
-    keywords: ["朋友", "老师", "我"],
-    samples: [
-      { hanzi: "那是我朋友的杂志。", pinyin: "Nà shì wǒ péngyou de zázhì.", vi: "Đó là tạp chí của bạn tôi." }
-    ],
-    options: ["那是我朋友的杂志。", "那是英文杂志。", "这是老师的书。", "那是书。"],
-    answer: 0,
-    explanation: "Câu hỏi dùng đại từ nghi vấn 谁 (ai) → trả lời chỉ người sở hữu: 那是我朋友的杂志 (Đó là tạp chí của bạn tôi)."
-  },
-  {
-    id: 24,
-    lesson: 6,
-    cat: "tones",
-    qHanzi: "你是哪国人？",
-    qPinyin: "Nǐ shì nǎ guó rén?",
-    qVi: "Bạn là người nước nào?",
-    keywords: ["美国", "中国", "越南", "国人"],
-    samples: [
-      { hanzi: "我是美国人。", pinyin: "Wǒ shì Měiguórén.", vi: "Tôi là người Mỹ." },
-      { hanzi: "我是越南人。", pinyin: "Wǒ shì Yuènánrén.", vi: "Tôi là người Việt Nam." }
-    ],
-    options: ["我是美国人。(美国 Měiguó: Nước Mỹ)", "我是英国人。(英国: Nước Mỹ)", "我是法国人。(法国: Nước Đức)", "我是德国人。(德国: Nước Anh)"],
-    answer: 0,
-    explanation: "美国 (Měiguó) là nước Mỹ; 英国 là Anh, 法国 là Pháp, 德国 là Đức."
-  },
+    const canvas = document.getElementById('writeCanvas');
+    const ctx = canvas.getContext('2d');
 
-  // ==================== BÀI 7: 你吃什么 (BẠN ĂN GÌ) ====================
-  {
-    id: 25,
-    lesson: 7,
-    cat: "initials",
-    qHanzi: "中午你去哪儿吃饭？",
-    qPinyin: "Zhōngwǔ nǐ qù nǎr chī fàn?",
-    qVi: "Buổi trưa bạn đi đâu ăn cơm?",
-    keywords: ["食堂", "去食堂"],
-    samples: [
-      { hanzi: "我去食堂。", pinyin: "Wǒ qù shítáng.", vi: "Tôi đi nhà ăn." }
-    ],
-    options: ["我去食堂。(Tôi đi nhà ăn)", "我吃馒头。(Tôi ăn bánh bao chay)", "我喝啤酒。(Tôi uống bia)", "我要一个。(Tôi muốn một cái)"],
-    answer: 0,
-    explanation: "Câu hỏi có từ để hỏi địa điểm 哪儿 (ở đâu) → trả lời nơi chốn: 我去食堂 (Tôi đi nhà ăn)."
-  },
-  {
-    id: 26,
-    lesson: 7,
-    cat: "tones",
-    qHanzi: "你喝什么？",
-    qPinyin: "Nǐ hē shénme?",
-    qVi: "Bạn uống gì?",
-    keywords: ["汤", "鸡蛋汤", "啤酒", "茶"],
-    samples: [
-      { hanzi: "我要一碗鸡蛋汤。", pinyin: "Wǒ yào yì wǎn jīdàn tāng.", vi: "Tôi muốn một bát canh trứng." }
-    ],
-    options: ["我要一碗鸡蛋汤。(yì wǎn - thanh 4)", "我要一碗鸡蛋汤。(yī wǎn - thanh 1)", "我要一碗鸡蛋汤。(yí wǎn - thanh 2)", "我要一碗鸡蛋汤。(yi wǎn - thanh nhẹ)"],
-    answer: 0,
-    explanation: "Chữ 碗 (wǎn) mang thanh 3. Quy tắc: 一 đứng trước âm tiết thanh 1, 2, 3 thì đọc thành thanh 4 (yì wǎn)."
-  },
-  {
-    id: 27,
-    lesson: 7,
-    cat: "initials",
-    qHanzi: "你吃什么？",
-    qPinyin: "Nǐ chī shénme?",
-    qVi: "Bạn ăn gì?",
-    keywords: ["米饭", "馒头", "包子", "面条"],
-    samples: [
-      { hanzi: "我吃米饭，我喝啤酒。", pinyin: "Wǒ chī mǐfàn, wǒ hē píjiǔ.", vi: "Tôi ăn cơm, tôi uống bia." }
-    ],
-    options: ["我吃米饭，我喝啤酒。(Ăn cơm, uống bia)", "我吃馒头，喝鸡蛋汤。(Ăn bánh bao, uống canh)", "我吃面条，喝茶。(Ăn mì sợi, uống trà)", "我吃饺子。(Ăn há cảo)"],
-    answer: 0,
-    explanation: "Mike nói: 我吃米饭 (Tôi ăn cơm) và 我喝啤酒 (Tôi uống bia); còn Mary ăn 馒头 và uống 鸡蛋汤."
-  },
-  {
-    id: 28,
-    lesson: 7,
-    cat: "initials",
-    qHanzi: "你吃饺子还是吃包子？",
-    qPinyin: "Nǐ chī jiǎozi háishi chī bāozi?",
-    qVi: "Bạn ăn há cảo hay ăn bánh bao nhân?",
-    keywords: ["饺子", "包子", "馒头", "面条"],
-    samples: [
-      { hanzi: "我吃饺子。", pinyin: "Wǒ chī jiǎozi.", vi: "Tôi ăn há cảo (bánh chẻo)." }
-    ],
-    options: ["我吃饺子。(Há cảo / Bánh chẻo)", "我吃馒头。(Bánh bao chay)", "我吃面条。(Mì sợi)", "我吃包子。(Bánh bao có nhân)"],
-    answer: 0,
-    explanation: "饺子 (jiǎozi): há cảo/bánh chẻo; 馒头: bánh bao chay; 包子: bánh bao có nhân; 面条: mì sợi."
-  },
+    // Khởi tạo danh sách chọn bài
+    function initLessonSelect() {
+      const sel = document.getElementById('lessonSelect');
+      for (let i = 1; i <= 15; i++) {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = `Bài ${i}: ${LESSON_TITLES[i]}`;
+        sel.appendChild(opt);
+      }
+      // Nếu có query ?char= từ trang chủ
+      const params = new URLSearchParams(window.location.search);
+      const qChar = params.get('char');
+      if (qChar) {
+        const foundIdx = CHAR_DATA.findIndex(x => x.c === qChar);
+        if (foundIdx >= 0) {
+          sel.value = CHAR_DATA[foundIdx].l;
+        }
+      }
+    }
 
-  // ==================== BÀI 8: 苹果一斤多少钱 (MỘT CÂN TÁO BAO NHIÊU TIỀN) ====================
-  {
-    id: 29,
-    lesson: 8,
-    cat: "tones",
-    qHanzi: "你买几斤苹果？",
-    qPinyin: "Nǐ mǎi jǐ jīn píngguǒ?",
-    qVi: "Bạn mua mấy cân táo?",
-    keywords: ["两斤", "苹果"],
-    samples: [
-      { hanzi: "我买两斤苹果。", pinyin: "Wǒ mǎi liǎng jīn píngguǒ.", vi: "Tôi mua hai cân táo." }
-    ],
-    options: ["两斤苹果 / 两块钱", "二斤苹果 / 二块钱", "二个苹果 / 二斤", "两十块钱 / 二斤"],
-    answer: 0,
-    explanation: "Khi số 2 đứng trực tiếp trước lượng từ (斤, 块, 个...) phải dùng 两 (liǎng), không dùng 二."
-  },
-  {
-    id: 30,
-    lesson: 8,
-    cat: "tones",
-    qHanzi: "苹果一斤多少钱？",
-    qPinyin: "Píngguǒ yì jīn duōshao qián?",
-    qVi: "Một cân táo bao nhiêu tiền?",
-    keywords: ["块", "毛", "钱"],
-    samples: [
-      { hanzi: "苹果一斤三块钱。", pinyin: "Píngguǒ yì jīn sān kuài qián.", vi: "Một cân táo ba đồng." }
-    ],
-    options: ["苹果一斤三块钱。(Một cân táo 3 đồng)", "我买两斤苹果。(Tôi mua 2 cân táo)", "橘子怎么卖？(Quýt bán thế nào?)", "一共十六块。(Tổng cộng 16 đồng)"],
-    answer: 0,
-    explanation: "苹果 (táo) + 一斤 (một cân Trung Quốc = 0,5kg) + 多少钱 (bao nhiêu tiền)."
-  },
-  {
-    id: 31,
-    lesson: 8,
-    cat: "initials",
-    qHanzi: "这是五十，找您三十四块。",
-    qPinyin: "Zhè shì wǔshí, zhǎo nín sānshísì kuài.",
-    qVi: "Đây là 50 đồng, trả lại (thối lại) ngài 34 đồng.",
-    keywords: ["谢谢"],
-    samples: [
-      { hanzi: "谢谢！", pinyin: "Xièxie!", vi: "Cảm ơn!" }
-    ],
-    options: ["这是五十，找您三十四块。(Thối lại 34 đồng)", "一共五十块，bớt 34 đồng.", "Của ông hết 50 đồng, thiếu 34 đồng.", "Tôi đưa ngài 34 đồng, ngài trả 50 đồng."],
-    answer: 0,
-    explanation: "Trong ngữ cảnh mua bán, động từ 找 (zhǎo) có nghĩa là 'trả lại tiền thừa / thối tiền'."
-  },
-  {
-    id: 32,
-    lesson: 8,
-    cat: "neutral_er",
-    qHanzi: "橘子怎么卖？两块五吧。",
-    qPinyin: "Júzi zěnme mài? Liǎng kuài wǔ ba.",
-    qVi: "Quýt bán thế nào? Hai đồng rưỡi nhé.",
-    keywords: ["好", "两斤", "要"],
-    samples: [
-      { hanzi: "好，我买两斤。", pinyin: "Hǎo, wǒ mǎi liǎng jīn.", vi: "Được, tôi mua hai cân." }
-    ],
-    options: ["两块五吧。(Thương lượng, đề nghị nhẹ nhàng)", "两块五吗？(Hỏi thông tin chưa biết)", "两块五呢。(Xác nhận hành động)", "不买两块五。(Phủ định gay gắt)"],
-    answer: 0,
-    explanation: "Trợ từ ngữ khí 吧 dùng cuối câu trần thuật biểu thị ngữ khí thương lượng, yêu cầu nhẹ nhàng hoặc đề nghị."
-  },
-
-  // ==================== BÀI 9: 我换人民币 (TÔI ĐỔI TIỀN NHÂN DÂN TỆ) ====================
-  {
-    id: 33,
-    lesson: 9,
-    cat: "initials",
-    qHanzi: "下午你去哪儿？",
-    qPinyin: "Xiàwǔ nǐ qù nǎr?",
-    qVi: "Buổi chiều bạn đi đâu?",
-    keywords: ["银行", "换钱"],
-    samples: [
-      { hanzi: "我要去银行换钱。", pinyin: "Wǒ yào qù yínháng huàn qián.", vi: "Tôi muốn đi ngân hàng đổi tiền." }
-    ],
-    options: ["我要去银行换钱。(Đi ngân hàng đổi tiền)", "我去图书馆看书。(Đi thư viện đọc sách)", "我去邮局寄信。(Đi bưu điện gửi thư)", "我去食堂吃饭。(Đi nhà ăn ăn cơm)"],
-    answer: 0,
-    explanation: "Mike từ chối đi thư viện cùng Mary và nói: 我要去银行换钱 (Tôi muốn đi ngân hàng đổi tiền)."
-  },
-  {
-    id: 34,
-    lesson: 9,
-    cat: "neutral_er",
-    qHanzi: "请等一会儿……先生，给您钱。请数数。",
-    qPinyin: "Qǐng děng yíhuìr... Xiānsheng, gěi nín qián. Qǐng shǔshu.",
-    qVi: "Xin chờ một lát... Thưa ông, gửi ông tiền. Xin mời đếm lại.",
-    keywords: ["对了", "谢谢"],
-    samples: [
-      { hanzi: "对了，谢谢！", pinyin: "Duìle, xièxie!", vi: "Đúng rồi, cảm ơn!" }
-    ],
-    options: ["对了，谢谢！(Đúng rồi, cảm ơn!)", "您换什么钱？(Ngài đổi tiền gì?)", "一共二百美元。(Tổng cộng 200 USD)", "银行不换钱。(Ngân hàng không đổi tiền)"],
-    answer: 0,
-    explanation: "等一会儿 (đợi một lát), 给您钱 (gửi/đưa ngài tiền), 数数 (đếm lại)."
-  },
-  {
-    id: 35,
-    lesson: 9,
-    cat: "tones",
-    qHanzi: "您换多少？",
-    qPinyin: "Nín huàn duōshao?",
-    qVi: "Ngài đổi bao nhiêu?",
-    keywords: ["美元", "百", "人民币"],
-    samples: [
-      { hanzi: "我换五百美元。", pinyin: "Wǒ huàn wǔ bǎi měiyuán.", vi: "Tôi đổi 500 đô la Mỹ." }
-    ],
-    options: ["五百美元 (wú bái měiyuán)", "五百美元 (wǔ bǎi měiyuán)", "五百美元 (wù bài měiyuán)", "五百美元 (wu bai měiyuán)"],
-    answer: 0,
-    explanation: "Quy tắc 3 thanh 3 liền nhau: Hai âm tiết thanh 3 đứng trước đọc thành thanh 2 (wú bái měiyuán)."
-  },
-  {
-    id: 36,
-    lesson: 9,
-    cat: "initials",
-    qHanzi: "您换什么钱？",
-    qPinyin: "Nín huàn shénme qián?",
-    qVi: "Ngài đổi tiền gì?",
-    keywords: ["人民币", "美元", "日元", "欧元"],
-    samples: [
-      { hanzi: "我换人民币。", pinyin: "Wǒ huàn rénmínbì.", vi: "Tôi đổi Nhân dân tệ." }
-    ],
-    options: ["人民币、美元、日元、欧元", "美元、人民币、日元、欧元", "人民币、港币、欧元、日元", "日元、美元、人民币、欧元"],
-    answer: 0,
-    explanation: "人民币 (Nhân dân tệ), 美元 (Đô la Mỹ), 日元 (Yên Nhật), 欧元 (Đồng Euro)."
-  },
-
-  // ==================== BÀI 10: 他住哪儿 (ÔNG ẤY SỐNG Ở ĐÂU) ====================
-  {
-    id: 37,
-    lesson: 10,
-    cat: "neutral_er",
-    qHanzi: "他住哪儿？",
-    qPinyin: "Tā zhù nǎr?",
-    qVi: "Ông ấy sống ở đâu?",
-    keywords: ["楼", "号", "住"],
-    samples: [
-      { hanzi: "他住十八楼六零一号。", pinyin: "Tā zhù shíbā lóu liù líng yāo hào.", vi: "Ông ấy ở tầng 18 phòng 601." }
-    ],
-    options: ["六零一号 (liù líng yāo - số 1 đọc là yāo)", "六零一号 (liù líng yī)", "六零一号 (liù líng liǎng)", "六零一号 (liù líng líng)"],
-    answer: 0,
-    explanation: "Trong số phòng, số điện thoại, biển số xe..., chữ số 1 (一) thường được đọc là 'yāo' để tránh nhầm với số 7 (qī)."
-  },
-  {
-    id: 38,
-    lesson: 10,
-    cat: "neutral_er",
-    qHanzi: "王老师在吗？",
-    qPinyin: "Wáng lǎoshī zài ma?",
-    qVi: "Thầy Vương có ở đây không?",
-    keywords: ["不在", "在家"],
-    samples: [
-      { hanzi: "他不在。他在家呢。", pinyin: "Tā bú zài. Tā zài jiā ne.", vi: "Thầy ấy không có ở đây. Thầy ấy đang ở nhà." }
-    ],
-    options: ["他不在。他在家呢。", "他住十八楼。", "知道，62931074。", "请问，这是办公室吗？"],
-    answer: 0,
-    explanation: "Nhân viên văn phòng trả lời Lý Xương Hạo: 'Thầy ấy không có ở đây. Thầy ấy đang ở nhà' (他不在。他在家呢)."
-  },
-  {
-    id: 39,
-    lesson: 10,
-    cat: "neutral_er",
-    qHanzi: "他在家呢。",
-    qPinyin: "Tā zài jiā ne.",
-    qVi: "Thầy ấy đang ở nhà đấy.",
-    keywords: ["知道", "谢谢"],
-    samples: [
-      { hanzi: "我知道了，谢谢！", pinyin: "Wǒ zhīdào le, xièxie!", vi: "Tôi biết rồi, cảm ơn!" }
-    ],
-    options: ["他在家呢。(Xác nhận trạng thái đang tiếp diễn)", "他在家吗？(Câu hỏi có - không)", "他在家吧。(Thương lượng, rủ rê)", "他在家了。(Đã hoàn thành trong quá khứ)"],
-    answer: 0,
-    explanation: "呢 dùng ở cuối câu trần thuật biểu thị ngữ khí khẳng định nhẹ nhàng, xác nhận sự thật đang tồn tại."
-  },
-  {
-    id: 40,
-    lesson: 10,
-    cat: "initials",
-    qHanzi: "你知道他的电话号码吗？",
-    qPinyin: "Nǐ zhīdào tā de diànhuà hàomǎ ma?",
-    qVi: "Bạn có biết số điện thoại của thầy ấy không?",
-    keywords: ["知道", "号码"],
-    samples: [
-      { hanzi: "知道，62931074。", pinyin: "Zhīdào, liù èr jiǔ sān yāo líng qī sì.", vi: "Biết, 62931074." }
-    ],
-    options: ["知道，62931074。(Chủ ngữ + Động từ + Tân ngữ)", "62931074 知道我。", "电话号码他知道不。", "知道不我号码。"],
-    answer: 0,
-    explanation: "Trật tự chuẩn tiếng Hán: Chủ ngữ + Vị ngữ (Động từ) + Tân ngữ (Ví dụ: 我学习汉语)."
-  },
-
-  // ==================== BÀI 11: 我们都是留学生 (CHÚNG TÔI ĐỀU LÀ LƯU HỌC SINH) ====================
-  {
-    id: 41,
-    lesson: 11,
-    cat: "tones",
-    qHanzi: "他们俩也都是留学生吗？",
-    qPinyin: "Tāmen liǎ yě dōu shì liúxuéshēng ma?",
-    qVi: "Hai người bọn họ cũng đều là lưu học sinh à?",
-    keywords: ["也都", "留学生", "是"],
-    samples: [
-      { hanzi: "对，他们俩也都是留学生。", pinyin: "Duì, tāmen liǎ yě dōu shì liúxuéshēng.", vi: "Đúng, hai người bọn họ cũng đều là lưu học sinh." }
-    ],
-    options: ["他们俩也都是留学生。(也 đứng trước 都)", "他们俩都也是留学生。", "他们俩是也都留学生。", "都他们俩也是留学生。"],
-    answer: 0,
-    explanation: "Quy tắc vị trí phó từ: 也 luôn đứng trước 都 (ví dụ: 他们俩也都是留学生)."
-  },
-  {
-    id: 42,
-    lesson: 11,
-    cat: "neutral_er",
-    qHanzi: "你爸爸妈妈都是大夫吗？",
-    qPinyin: "Nǐ bàba māma dōu shì dàifu ma?",
-    qVi: "Bố mẹ bạn đều là bác sĩ à?",
-    keywords: ["都是", "大夫", "不是"],
-    samples: [
-      { hanzi: "我爸爸妈妈都是大夫。", pinyin: "Wǒ bàba māma dōu shì dàifu.", vi: "Bố mẹ tôi đều là bác sĩ." }
-    ],
-    options: ["我爸爸妈妈都是大夫。", "我爸爸妈妈是都大夫。", "都我爸爸妈妈是大夫。", "我爸爸是妈妈都大夫。"],
-    answer: 0,
-    explanation: "Phó từ 都 làm trạng ngữ phải đứng trước động từ 是 → 我爸爸妈妈都是大夫 (Bố mẹ tôi đều là bác sĩ)."
-  },
-  {
-    id: 43,
-    lesson: 11,
-    cat: "neutral_er",
-    qHanzi: "她也是中国学生吗？",
-    qPinyin: "Tā yě shì Zhōngguó xuésheng ma?",
-    qVi: "Cô ấy cũng là sinh viên Trung Quốc à?",
-    keywords: ["也是", "中国学生", "留学生"],
-    samples: [
-      { hanzi: "她也是中国学生。", pinyin: "Tā yě shì Zhōngguó xuésheng.", vi: "Cô ấy cũng là sinh viên Trung Quốc." }
-    ],
-    options: ["她也是中国学生。", "她也中国是学生。", "中国学生也是她。", "她是也中国学生。"],
-    answer: 0,
-    explanation: "Phó từ 也 đứng trước động từ 是, định ngữ 中国 đứng trước danh từ 学生 → 她也是中国学生."
-  },
-  {
-    id: 44,
-    lesson: 11,
-    cat: "neutral_er",
-    qHanzi: "我先介绍一下儿，这位是王教授。",
-    qPinyin: "Wǒ xiān jièshào yíxiàr, zhè wèi shì Wáng jiàoshòu.",
-    qVi: "Tôi xin giới thiệu một chút, vị này là giáo sư Vương.",
-    keywords: ["欢迎", "您好"],
-    samples: [
-      { hanzi: "欢迎您，王教授！", pinyin: "Huānyíng nín, Wáng jiàoshòu!", vi: "Hoan nghênh ngài, giáo sư Vương!" }
-    ],
-    options: ["欢迎您，王教授！(Hoan nghênh ngài, giáo sư Vương!)", "这是王老师，这是马校长。", "王教授也是留学生吗？", "我学习汉语。"],
-    answer: 0,
-    explanation: "Trong bài khóa 1: Thư ký nói 'Tôi xin giới thiệu một chút, vị này là giáo sư Vương' (我先介绍一下儿，这位是王教授)."
-  },
-
-  // ==================== BÀI 12: 你在哪儿学习 (BẠN HỌC Ở ĐÂU) ====================
-  {
-    id: 45,
-    lesson: 12,
-    cat: "neutral_er",
-    qHanzi: "你在哪儿学习汉语？",
-    qPinyin: "Nǐ zài nǎr xuéxí Hànyǔ?",
-    qVi: "Bạn học tiếng Hán ở đâu?",
-    keywords: ["北京", "大学", "在"],
-    samples: [
-      { hanzi: "我在北京语言大学学习汉语。", pinyin: "Wǒ zài Běijīng Yǔyán Dàxué xuéxí Hànyǔ.", vi: "Tôi học tiếng Hán ở Đại học Ngôn ngữ Bắc Kinh." }
-    ],
-    options: ["我在北京语言大学学习汉语。", "你在哪儿学习汉语吗？", "我学习汉语在北京语言大学。", "我在学习汉语北京语言大学。"],
-    answer: 0,
-    explanation: "Câu hỏi dùng đại từ nghi vấn (哪儿, 谁, 什么...) tuyệt đối không dùng trợ từ nghi vấn 吗 ở cuối câu."
-  },
-  {
-    id: 46,
-    lesson: 12,
-    cat: "initials",
-    qHanzi: "你们的老师怎么样？",
-    qPinyin: "Nǐmen de lǎoshī zěnmeyàng?",
-    qVi: "Giáo viên của các bạn thế nào?",
-    keywords: ["很好", "老师"],
-    samples: [
-      { hanzi: "我们的老师很好！", pinyin: "Wǒmen de lǎoshī hěn hǎo!", vi: "Giáo viên của chúng tôi rất tốt!" }
-    ],
-    options: ["我在北京语言大学学习汉语。", "我学习汉语在北京语言大学。", "我在学习汉语北京语言大学。", "北京语言大学我在学习汉语。"],
-    answer: 0,
-    explanation: "Cụm giới từ chỉ địa điểm (在 + nơi chốn) làm trạng ngữ phải đặt trước động từ vị ngữ (学习)."
-  },
-  {
-    id: 47,
-    lesson: 12,
-    cat: "neutral_er",
-    qHanzi: "我给你们介绍一下儿，这是我们班的新同学。",
-    qPinyin: "Wǒ gěi nǐmen jièshào yíxiàr, zhè shì wǒmen bān de xīn tóngxué.",
-    qVi: "Tôi giới thiệu cho các bạn một chút, đây là bạn học mới của lớp mình.",
-    keywords: ["欢迎", "你好"],
-    samples: [
-      { hanzi: "欢迎你！认识你很高兴。", pinyin: "Huānyíng nǐ! Rènshi nǐ hěn gāoxìng.", vi: "Hoan nghênh bạn! Rất vui được quen biết bạn." }
-    ],
-    options: ["给 (gěi - giới thiệu cho ai)", "在 (zài - ở tại)", "的 (de - của)", "比较 (bǐjiào - tương đối)"],
-    answer: 0,
-    explanation: "Cấu trúc '给 + đối tượng + 介绍一下儿' nghĩa là 'giới thiệu cho ai đó một chút'."
-  },
-  {
-    id: 48,
-    lesson: 12,
-    cat: "initials",
-    qHanzi: "你们的老师是谁？",
-    qPinyin: "Nǐmen de lǎoshī shì shéi?",
-    qVi: "Giáo viên của các bạn là ai?",
-    keywords: ["老师", "王老师", "林老师"],
-    samples: [
-      { hanzi: "我们的老师是林老师。", pinyin: "Wǒmen de lǎoshī shì Lín lǎoshī.", vi: "Giáo viên của chúng tôi là cô giáo Lâm." }
-    ],
-    options: ["你们的老师是谁？", "你们老师的是谁？", "谁你们的是老师？", "你们的谁是老师？"],
-    answer: 0,
-    explanation: "Định ngữ biểu thị quan hệ sở hữu cần có 的: 你们的老师是谁？ (Giáo viên của các bạn là ai?)."
-  },
-
-  // ==================== BÀI 13: 这是不是中药 (ĐÂY CÓ PHẢI LÀ THUỐC ĐÔNG Y KHÔNG) ====================
-  {
-    id: 49,
-    lesson: 13,
-    cat: "tones",
-    qHanzi: "箱子里有什么？",
-    qPinyin: "Xiāngzi lǐ yǒu shénme?",
-    qVi: "Trong vali có gì?",
-    keywords: ["雨伞", "香水", "衣服"],
-    samples: [
-      { hanzi: "有一把雨伞、两瓶香水和两件衣服。", pinyin: "Yǒu yì bǎ yǔsǎn, liǎng píng xiāngshuǐ hé liǎng jiàn yīfu.", vi: "Có một chiếc ô, hai lọ nước hoa và hai bộ quần áo." }
-    ],
-    options: ["一把雨伞、两瓶香水、两件衣服", "一件雨伞、一把香水、一瓶衣服", "一张雨伞、一支香水、一本衣服", "一本雨伞、一位香水、两张衣服"],
-    answer: 0,
-    explanation: "Lượng từ chuẩn: 把 (vật có cán/tay cầm: 雨伞), 瓶 (chai/lọ: 香水), 件 (quần áo: 衣服)."
-  },
-  {
-    id: 50,
-    lesson: 13,
-    cat: "initials",
-    qHanzi: "你买什么？",
-    qPinyin: "Nǐ mǎi shénme?",
-    qVi: "Bạn mua gì?",
-    keywords: ["词典", "光盘", "笔"],
-    samples: [
-      { hanzi: "我买一本词典、两张光盘和三支笔。", pinyin: "Wǒ mǎi yì běn cídiǎn, liǎng zhāng guāngpán hé sān zhī bǐ.", vi: "Tôi mua một cuốn từ điển, hai đĩa CD và ba cây bút." }
-    ],
-    options: ["一本词典、两张光盘、三支笔", "一张词典、一本光盘、三把笔", "一件词典、两支光盘、三张笔", "一位词典、两瓶光盘、三本笔"],
-    answer: 0,
-    explanation: "本 dùng cho sách/từ điển; 张 dùng cho vật phẳng mỏng (đĩa CD, giấy, ảnh); 支 dùng cho bút."
-  },
-  {
-    id: 51,
-    lesson: 13,
-    cat: "initials",
-    qHanzi: "这个箱子重不重？",
-    qPinyin: "Zhège xiāngzi zhòng bu zhòng?",
-    qVi: "Cái vali này có nặng không?",
-    keywords: ["很重", "不重"],
-    samples: [
-      { hanzi: "这个箱子很重，那个箱子不重。", pinyin: "Zhège xiāngzi hěn zhòng, nàge xiāngzi bú zhòng.", vi: "Cái vali này rất nặng, cái kia không nặng." }
-    ],
-    options: ["这个箱子很重。(Đúng ngữ pháp)", "我是很忙。(Sai - thừa 是)", "这个箱子是很重。(Sai - thừa 是)", "那个箱子是不重。(Sai - thừa 是)"],
-    answer: 0,
-    explanation: "Trong câu vị ngữ tính từ (tính từ làm vị ngữ chính), tuyệt đối KHÔNG thêm động từ 是 vào giữa chủ ngữ và tính từ."
-  },
-  {
-    id: 52,
-    lesson: 13,
-    cat: "initials",
-    qHanzi: "这是不是药？",
-    qPinyin: "Zhè shì bu shì yào?",
-    qVi: "Đây có phải là thuốc không?",
-    keywords: ["不是药", "茶叶"],
-    samples: [
-      { hanzi: "这不是药，这是茶叶。", pinyin: "Zhè bú shì yào, zhè shì cháyè.", vi: "Đây không phải thuốc, đây là lá trà." }
-    ],
-    options: ["这不是药，这是茶叶。", "是，这是西药。", "不是，这是香水。", "是，这是日用品。"],
-    answer: 0,
-    explanation: "Trong bài khóa 2: Khách giải thích đó không phải thuốc mà là lá trà (这不是药，这是茶叶)."
-  },
-
-  // ==================== BÀI 14: 你的车是新的还是旧的 (XE CỦA BẠN MỚI HAY CŨ) ====================
-  {
-    id: 53,
-    lesson: 14,
-    cat: "initials",
-    qHanzi: "你喝茶还是喝咖啡？",
-    qPinyin: "Nǐ hē chá háishi hē kāfēi?",
-    qVi: "Bạn uống trà hay uống cà phê?",
-    keywords: ["茶", "咖啡", "喝"],
-    samples: [
-      { hanzi: "我喝茶。", pinyin: "Wǒ hē chá.", vi: "Tôi uống trà." }
-    ],
-    options: ["还是 (háishi - dùng trong câu hỏi lựa chọn)", "或者 (huòzhě - dùng trong câu trần thuật)", "但是 (dànshì - nhưng mà)", "比较 (bǐjiào - tương đối)"],
-    answer: 0,
-    explanation: "Trong câu nghi vấn lựa chọn, dùng liên từ 还是 (hay là): 茶还是咖啡？"
-  },
-  {
-    id: 54,
-    lesson: 14,
-    cat: "neutral_er",
-    qHanzi: "你最近忙不忙？",
-    qPinyin: "Nǐ zuìjìn máng bu máng?",
-    qVi: "Dạo này bạn có bận không?",
-    keywords: ["有点儿", "忙", "不忙"],
-    samples: [
-      { hanzi: "最近有点儿忙。", pinyin: "Zuìjìn yǒudiǎnr máng.", vi: "Dạo này hơi bận một chút." }
-    ],
-    options: ["最近有点儿忙。(Hơi bận một chút)", "最近一点儿忙。(Sai ngữ pháp)", "最近有忙点儿。(Sai trật tự)", "最近忙一点儿。(Bận thêm chút đi)"],
-    answer: 0,
-    explanation: "有（一）点儿 + tính từ biểu thị mức độ nhẹ ('hơi... một chút'), thường dùng cho điều không như ý muốn."
-  },
-  {
-    id: 55,
-    lesson: 14,
-    cat: "initials",
-    qHanzi: "你的车是蓝的还是红的？",
-    qPinyin: "Nǐ de chē shì lán de háishi hóng de?",
-    qVi: "Xe của bạn màu xanh hay màu đỏ?",
-    keywords: ["蓝的", "红的", "新的", "旧的"],
-    samples: [
-      { hanzi: "我的车是蓝的。", pinyin: "Wǒ de chē shì lán de.", vi: "Xe của tôi màu xanh." }
-    ],
-    options: ["你的车是蓝的还是红的？", "你的车是还是蓝的红的？", "蓝的还是红的是你的车？", "你的还是蓝的车是红的？"],
-    answer: 0,
-    explanation: "Cấu trúc câu hỏi lựa chọn: Chủ ngữ + 是 + A + 还是 + B → 你的车是蓝的还是红的？"
-  },
-  {
-    id: 56,
-    lesson: 14,
-    cat: "neutral_er",
-    qHanzi: "我的自行车呢？",
-    qPinyin: "Wǒ de zìxíngchē ne?",
-    qVi: "Xe đạp của tôi đâu rồi?",
-    keywords: ["楼下", "在"],
-    samples: [
-      { hanzi: "你的自行车在楼下呢。", pinyin: "Nǐ de zìxíngchē zài lóuxià ne.", vi: "Xe đạp của bạn ở dưới lầu kìa." }
-    ],
-    options: ["我的自行车在哪儿？(Xe đạp của tôi ở đâu?)", "你的自行车是新的吗？", "谁的自行车在楼下？", "这是你的自行车吗？"],
-    answer: 0,
-    explanation: "Khi không có ngữ cảnh đi trước, 'Danh từ + 呢？' dùng để hỏi vị trí nơi chốn của người hoặc vật (= 我的自行车在哪儿？)."
-  },
-
-  // ==================== BÀI 15: 你们公司有多少职员 (CÔNG TY CỦA ÔNG CÓ BAO NHIÊU NHÂN VIÊN) ====================
-  {
-    id: 57,
-    lesson: 15,
-    cat: "initials",
-    qHanzi: "你家有几口人？",
-    qPinyin: "Nǐ jiā yǒu jǐ kǒu rén?",
-    qVi: "Nhà bạn có mấy người?",
-    keywords: ["口人", "爸爸", "妈妈"],
-    samples: [
-      { hanzi: "我家有五口人。", pinyin: "Wǒ jiā yǒu wǔ kǒu rén.", vi: "Nhà tôi có 5 người." }
-    ],
-    options: ["你家有几口人？(Dưới 10 người dùng 几 + 口)", "你家有多少口人？", "你家有几个职员？", "你家有几人？"],
-    answer: 0,
-    explanation: "Hỏi số lượng ước chừng dưới 10 dùng 几 + lượng từ (口 dùng cho nhân khẩu gia đình) → 你家有几口人？"
-  },
-  {
-    id: 58,
-    lesson: 15,
-    cat: "initials",
-    qHanzi: "你们公司有多少职员？",
-    qPinyin: "Nǐmen gōngsī yǒu duōshao zhíyuán?",
-    qVi: "Công ty của các bạn có bao nhiêu nhân viên?",
-    keywords: ["职员", "百", "多"],
-    samples: [
-      { hanzi: "我们公司大概有一百多个职员。", pinyin: "Wǒmen gōngsī dàgài yǒu yì bǎi duō ge zhíyuán.", vi: "Công ty chúng tôi có khoảng hơn 100 nhân viên." }
-    ],
-    options: ["你们公司有多少职员？(Số lượng lớn dùng 多少)", "你们公司有几职员？", "你们公司有几口职员？", "你们公司有两百职员吗？"],
-    answer: 0,
-    explanation: "多少 dùng để hỏi số lượng lớn (trên 10) hoặc không ước lượng được, và có thể lược bỏ lượng từ phía sau."
-  },
-  {
-    id: 59,
-    lesson: 15,
-    cat: "initials",
-    qHanzi: "都是外国职员吗？",
-    qPinyin: "Dōu shì wàiguó zhíyuán ma?",
-    qVi: "Đều là nhân viên nước ngoài à?",
-    keywords: ["不都", "外国", "中国"],
-    samples: [
-      { hanzi: "不都是外国职员，也有中国职员。", pinyin: "Bù dōu shì wàiguó zhíyuán, yě yǒu Zhōngguó zhíyuán.", vi: "Không phải tất cả đều là nhân viên nước ngoài, cũng có nhân viên Trung Quốc." }
-    ],
-    options: ["不都是外国职员 (Phủ định bộ phận: Không phải tất cả)", "都不外国职员 (Sai)", "都是不外国职员 (Sai)", "外国职员不都是 (Sai trật tự)"],
-    answer: 0,
-    explanation: "不都 (không phải tất cả đều...) là phủ định bộ phận, khác với 都不 (tất cả đều không... - phủ định toàn bộ)."
-  },
-  {
-    id: 60,
-    lesson: 15,
-    cat: "neutral_er",
-    qHanzi: "你有几个弟弟？",
-    qPinyin: "Nǐ yǒu jǐ ge dìdi?",
-    qVi: "Bạn có mấy em trai?",
-    keywords: ["两个", "弟弟", "没有"],
-    samples: [
-      { hanzi: "我有两个弟弟。", pinyin: "Wǒ yǒu liǎng ge dìdi.", vi: "Tôi có hai em trai." }
-    ],
-    options: ["我有两个弟弟。(Số từ + Lượng từ + Danh từ)", "我有二弟弟。(Thiếu lượng từ)", "我有弟弟两个。(Sai trật tự)", "我两个有弟弟。(Sai trật tự)"],
-    answer: 0,
-    explanation: "Tiếng Hán bắt buộc có lượng từ chen giữa số từ và danh từ: 数词 + 量词 + 名词 (ví dụ: 两个弟弟, 五口人, 一本书)."
-  }
-];
-
-const LESSONS_META = [
-  { id: 1, title: "你好 (Xin chào)" },
-  { id: 2, title: "汉语不太难" },
-  { id: 3, title: "明天见" },
-  { id: 4, title: "你去哪儿" },
-  { id: 5, title: "这是王老师" },
-  { id: 6, title: "我学习汉语" },
-  { id: 7, title: "你吃什么" },
-  { id: 8, title: "苹果一斤多少钱" },
-  { id: 9, title: "我换人民币" },
-  { id: 10, title: "他住哪儿" },
-  { id: 11, title: "我们都是留学生" },
-  { id: 12, title: "你在哪儿学习" },
-  { id: 13, title: "这是不是中药" },
-  { id: 14, title: "你的车是新的还是旧的" },
-  { id: 15, title: "你们公司有多少职员" }
-];
-
-function extractHanzi(text) {
-  if (!text) return "";
-  const matches = String(text).match(/[\u4e00-\u9fa5！？，。、：；“”（）0-9]+/g);
-  if (!matches) return "";
-  return matches.filter(s => /[\u4e00-\u9fa5]/.test(s)).join(" ");
-}
-
-const NORMALIZED_BANK = QUESTION_BANK.map((item, idx) => {
-  const lesson = Number(item.lesson) || 1;
-  const qHanzi = item.qHanzi || extractHanzi(item.question) || "你好";
-  const qPinyin = item.qPinyin || item.pinyin || "";
-  const qVi = item.qVi || item.question || "";
-  const samples = Array.isArray(item.samples) && item.samples.length > 0
-    ? item.samples
-    : [{ hanzi: qHanzi, pinyin: qPinyin, vi: qVi }];
-  const keywords = Array.isArray(item.keywords) && item.keywords.length > 0
-    ? item.keywords
-    : Array.from(new Set((samples[0].hanzi + qHanzi).match(/[\u4e00-\u9fa5]{1,3}/g) || []));
-
-  return {
-    id: item.id || idx + 1,
-    lesson,
-    cat: item.cat || ["tones", "initials", "neutral_er"][idx % 3],
-    qHanzi,
-    qPinyin,
-    qVi,
-    samples,
-    keywords,
-    rawOptions: Array.isArray(item.options) ? item.options : null,
-    rawAnswer: typeof item.answer === "number" ? item.answer : 0,
-    explanation: item.explanation || `${samples[0].hanzi} (${samples[0].pinyin}) — ${samples[0].vi}`
-  };
-});
-
-let selectedLessons = new Set(LESSONS_META.map(l => l.id));
-let displayState = { hanzi: true, pinyin: true, vi: true };
-let speechRate = 1.0;
-let femaleVoice = null;
-let maleVoice = null;
-let sequenceStopped = false;
-
-let phoneticCat = "all";
-let currentPhonetic = null;
-let phoneticCorrect = 0;
-let phoneticTotal = 0;
-let phoneticAnswered = false;
-
-let currentReflex = null;
-let reflexCorrect = 0;
-let reflexTotal = 0;
-let reflexAnswered = false;
-
-let currentVqa = null;
-let vqaCorrect = 0;
-let vqaTotal = 0;
-let vqaAutoMic = true;
-let vqaShowText = false;
-
-let currentSpeak = null;
-
-let recognition = null;
-let activeVoiceMode = null;
-let finalTranscript = "";
-let silenceTimer = null;
-
-function initVoices() {
-  if (!("speechSynthesis" in window)) {
-    document.getElementById("voiceNameDisplay").textContent = "Trình duyệt không hỗ trợ đọc TTS";
-    return;
-  }
-  const voices = window.speechSynthesis.getVoices();
-  const zhVoices = voices.filter(v => v.lang.toLowerCase().includes("zh"));
-  femaleVoice = zhVoices.find(v => /xiaoxiao|huihui|yaoyao|ting-ting|female/i.test(v.name)) || zhVoices[0] || null;
-  maleVoice = zhVoices.find(v => /yunxi|kangkang|yunjian|male/i.test(v.name)) || zhVoices[1] || femaleVoice;
-
-  const label = document.getElementById("voiceNameDisplay");
-  if (zhVoices.length > 0) {
-    const fName = femaleVoice ? femaleVoice.name.replace(/Microsoft |Google /g, "") : "zh-CN";
-    const mName = maleVoice ? maleVoice.name.replace(/Microsoft |Google /g, "") : "zh-CN";
-    label.textContent = `Sẵn sàng: ${fName} & ${mName}`;
-  } else {
-    label.textContent = "Sẵn sàng: Giọng tiếng Trung mặc định (zh-CN)";
-  }
-}
-
-if ("speechSynthesis" in window) {
-  initVoices();
-  window.speechSynthesis.onvoiceschanged = initVoices;
-}
-
-function speakChinese(text, gender = "female", onEndCallback = null) {
-  if (!("speechSynthesis" in window) || !text) {
-    if (onEndCallback) onEndCallback();
-    return;
-  }
-  window.speechSynthesis.cancel();
-  const cleanText = extractHanzi(text) || text;
-  const utter = new SpeechSynthesisUtterance(cleanText);
-  utter.lang = "zh-CN";
-  utter.rate = speechRate;
-
-  const mode = document.getElementById("voiceGenderSelect").value;
-  if (mode === "female") utter.voice = femaleVoice;
-  else if (mode === "male") utter.voice = maleVoice;
-  else utter.voice = gender === "male" ? maleVoice : femaleVoice;
-
-  utter.onend = () => { if (onEndCallback) onEndCallback(); };
-  utter.onerror = () => { if (onEndCallback) onEndCallback(); };
-  window.speechSynthesis.speak(utter);
-}
-
-function testAudioSample() {
-  speakChinese("你好！欢迎学习汉语。", "female");
-}
-
-function stopAllSpeech() {
-  sequenceStopped = true;
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  document.querySelectorAll(".line-item.speaking").forEach(el => el.classList.remove("speaking"));
-}
-
-document.querySelectorAll(".speed-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    speechRate = parseFloat(btn.dataset.rate);
-  });
-});
-
-function renderLessonGrid() {
-  const grid = document.getElementById("lessonGrid");
-  grid.innerHTML = LESSONS_META.map(l => `
-    <button class="lesson-chip ${selectedLessons.has(l.id) ? "active" : ""}" onclick="toggleLesson(${l.id})">
-      <span class="chip-num">Bài ${l.id}</span>
-      <span class="chip-title hanzi">${l.title}</span>
-    </button>
-  `).join("");
-  updateSelectionUI();
-}
-
-function toggleLesson(id) {
-  if (selectedLessons.has(id)) selectedLessons.delete(id);
-  else selectedLessons.add(id);
-  renderLessonGrid();
-  refreshAllModes();
-}
-
-function selectRange(start, end) {
-  selectedLessons.clear();
-  for (let i = start; i <= end; i++) selectedLessons.add(i);
-  renderLessonGrid();
-  refreshAllModes();
-}
-
-function clearSelection() {
-  selectedLessons.clear();
-  renderLessonGrid();
-  refreshAllModes();
-}
-
-function getFilteredBank() {
-  return NORMALIZED_BANK.filter(item => selectedLessons.has(item.lesson));
-}
-
-function updateSelectionUI() {
-  document.getElementById("selectedCountBadge").textContent = `Đã chọn: ${selectedLessons.size} bài`;
-  const count = getFilteredBank().length;
-  document.getElementById("loadedStatsText").innerHTML =
-    `📊 Số lượng bài tập đã nạp theo các bài đang chọn: <b style="color:var(--accent);">${count} câu</b>`;
-}
-
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    stopAllSpeech();
-    cancelVoiceSession();
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
-  });
-});
-
-function toggleDisplay(key) {
-  displayState[key] = !displayState[key];
-  const map = { hanzi: "toggleHanzi", pinyin: "togglePinyin", vi: "toggleVi" };
-  document.getElementById(map[key]).classList.toggle("on", displayState[key]);
-  renderDialogues();
-}
-
-function renderDialogues() {
-  const container = document.getElementById("dialogueList");
-  const pool = getFilteredBank();
-
-  if (pool.length === 0) {
-    container.innerHTML = `<div class="empty-notice">Hãy chọn ít nhất 1 bài học ở bảng phía trên để hiển thị hội thoại.</div>`;
-    return;
-  }
-
-  const grouped = {};
-  pool.forEach(item => {
-    if (!grouped[item.lesson]) grouped[item.lesson] = [];
-    grouped[item.lesson].push(item);
-  });
-
-  container.innerHTML = Object.keys(grouped).sort((a, b) => a - b).map(lessonNum => {
-    const meta = LESSONS_META.find(l => l.id === Number(lessonNum));
-    const items = grouped[lessonNum];
-    const lines = [];
-
-    items.forEach((it, i) => {
-      lines.push({
-        id: `L${lessonNum}_${i}_Q`,
-        speaker: "Hỏi (A)",
-        gender: "female",
-        hanzi: it.qHanzi,
-        pinyin: it.qPinyin,
-        vi: it.qVi
+    function applyFilters(jumpChar = null) {
+      const l = document.getElementById('lessonSelect').value;
+      const st = document.getElementById('statusSelect').value;
+      const p = loadProgress();
+      filteredList = CHAR_DATA.filter(item => {
+        if (l !== 'all' && item.l !== Number(l)) return false;
+        const isDone = (p.writtenChars || []).includes(item.c);
+        const isRev = (p.reviewChars || []).includes(item.c);
+        if (st === 'todo' && isDone) return false;
+        if (st === 'done' && !isDone) return false;
+        if (st === 'review' && !isRev) return false;
+        return true;
       });
-      if (it.samples && it.samples[0] && it.samples[0].hanzi !== it.qHanzi) {
-        lines.push({
-          id: `L${lessonNum}_${i}_A`,
-          speaker: "Đáp (B)",
-          gender: "male",
-          hanzi: it.samples[0].hanzi,
-          pinyin: it.samples[0].pinyin,
-          vi: it.samples[0].vi
-        });
+      if (!filteredList.length) {
+        filteredList = [...CHAR_DATA.filter(x => l === 'all' || x.l === Number(l))];
+        showToast('Không có chữ khớp bộ lọc này, đang hiển thị lại danh sách bài.');
+      }
+      currentIdx = jumpChar ? Math.max(0, filteredList.findIndex(x => x.c === jumpChar)) : 0;
+      renderCharStrip();
+      renderCurrent();
+      updateCounters();
+    }
+
+    function shuffleList() {
+      for (let i = filteredList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredList[i], filteredList[j]] = [filteredList[j], filteredList[i]];
+      }
+      currentIdx = 0;
+      renderCharStrip();
+      renderCurrent();
+      showToast('Đã xáo trộn thứ tự chữ!');
+    }
+
+    function updateCounters() {
+      const p = loadProgress();
+      document.getElementById('masteredCount').textContent = (p.writtenChars || []).length;
+      document.getElementById('totalCount').textContent = CHAR_DATA.length;
+    }
+
+    function renderCharStrip() {
+      const p = loadProgress();
+      const strip = document.getElementById('charStrip');
+      strip.innerHTML = filteredList.map((item, idx) => {
+        const isDone = (p.writtenChars || []).includes(item.c);
+        const isRev = (p.reviewChars || []).includes(item.c);
+        const active = idx === currentIdx;
+        const label = (mode === 'recall' && !active && !isDone) ? item.py : item.c;
+        const baseCls = active
+          ? 'bg-cinnabar-600 text-white border-cinnabar-600 shadow'
+          : isDone
+            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+            : isRev
+              ? 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800'
+              : 'bg-paper-50 dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-paper-200 dark:border-stone-700';
+        return `<button onclick="selectIdx(${idx})" class="shrink-0 min-w-[44px] h-10 px-2.5 rounded-xl border text-xs sm:text-sm font-bold transition ${baseCls} ${mode === 'trace' || isDone ? 'font-zh text-base' : ''}">${label}</button>`;
+      }).join('');
+    }
+
+    function selectIdx(idx) {
+      currentIdx = idx;
+      strokes = [];
+      redoStack = [];
+      revealed = (mode === 'trace');
+      renderCharStrip();
+      renderCurrent();
+      redrawAll();
+    }
+
+    function renderCurrent() {
+      const item = filteredList[currentIdx];
+      if (!item) return;
+      document.getElementById('lessonBadge').textContent = `Bài ${item.l}`;
+      document.getElementById('charProgressIdx').textContent = `${currentIdx + 1} / ${filteredList.length}`;
+      document.getElementById('targetPinyin').textContent = item.py;
+      document.getElementById('targetMeaning').textContent = item.vi;
+      document.getElementById('targetWordContext').innerHTML = `Trong từ: <strong class="font-zh text-stone-700 dark:text-stone-200">${revealed || mode === 'trace' ? item.w : item.w.replace(/[\u4e00-\u9fa5]/g, '□')}</strong>`;
+      document.getElementById('hintContent').textContent = item.hint;
+      document.getElementById('hintContent').classList.add('hidden');
+      document.getElementById('hintToggleBtn').textContent = 'Xem gợi ý';
+
+      const ansChar = document.getElementById('answerCharDisplay');
+      const ansHint = document.getElementById('answerHintText');
+      if (revealed || mode === 'trace') {
+        ansChar.textContent = item.c;
+        ansChar.classList.remove('text-stone-300', 'dark:text-stone-700');
+        ansHint.innerHTML = `Đáp án chữ <strong class="font-zh text-cinnabar-600 dark:text-red-400">${item.c}</strong> (${item.py}) — hãy đối chiếu tỷ lệ nét rồi tự chấm bên dưới.`;
+        document.getElementById('revealBtn').textContent = '✓ Đã hiện đáp án';
+      } else {
+        ansChar.textContent = '?';
+        ansChar.classList.add('text-stone-300', 'dark:text-stone-700');
+        ansHint.innerHTML = 'Hãy tự nhớ và viết chữ Hán sang ô giấy bên cạnh, sau đó bấm <strong>Hiện đáp án</strong>!';
+        document.getElementById('revealBtn').textContent = '👁 Hiện đáp án để đối chiếu';
+      }
+
+      document.getElementById('ghostBtn').textContent = (showGhost || mode === 'trace') ? '🙈 Ẩn chữ mờ' : '👻 Hiện chữ mờ';
+      redrawAll();
+    }
+
+    function setMode(m) {
+      mode = m;
+      const rBtn = document.getElementById('modeRecallBtn');
+      const tBtn = document.getElementById('modeTraceBtn');
+      if (m === 'recall') {
+        rBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cinnabar-600 text-white';
+        tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-stone-600 dark:text-stone-300';
+        revealed = false;
+        showGhost = false;
+      } else {
+        tBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-cinnabar-600 text-white';
+        rBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-stone-600 dark:text-stone-300';
+        revealed = true;
+        showGhost = true;
+      }
+      renderCharStrip();
+      renderCurrent();
+    }
+
+    function revealAnswer() {
+      revealed = true;
+      renderCurrent();
+      playSfx('flip');
+      speakCurrent(0.85);
+    }
+
+    function toggleHint() {
+      const el = document.getElementById('hintContent');
+      const hidden = el.classList.toggle('hidden');
+      document.getElementById('hintToggleBtn').textContent = hidden ? 'Xem gợi ý' : 'Ẩn gợi ý';
+    }
+
+    function toggleOverlayGhost() {
+      showGhost = !showGhost;
+      document.getElementById('ghostBtn').textContent = showGhost ? '🙈 Ẩn chữ mờ' : '👻 Hiện chữ mờ';
+      redrawAll();
+    }
+
+    function rateCurrent(rating) {
+      const item = filteredList[currentIdx];
+      if (!item) return;
+      const p = loadProgress();
+      p.writtenChars = p.writtenChars || [];
+      p.reviewChars = p.reviewChars || [];
+
+      if (rating === 'done') {
+        if (!p.writtenChars.includes(item.c)) {
+          p.writtenChars.push(item.c);
+          addActivity(10);
+        }
+        p.reviewChars = p.reviewChars.filter(x => x !== item.c);
+        playSfx('good');
+        showToast(`Tuyệt! Đã đánh dấu thuộc "${item.c}".`);
+      } else if (rating === 'review') {
+        if (!p.reviewChars.includes(item.c)) p.reviewChars.push(item.c);
+        p.writtenChars = p.writtenChars.filter(x => x !== item.c);
+        addActivity(2);
+        playSfx('bad');
+        showToast(`Đã thêm "${item.c}" vào mục Cần ôn lại.`);
+      } else {
+        addActivity(4);
+        playSfx('flip');
+        showToast(`Tiếp tục luyện thêm "${item.c}" nhé!`);
+      }
+      saveProgress(p);
+      updateCounters();
+      nextChar();
+    }
+
+    function prevChar() {
+      if (!filteredList.length) return;
+      selectIdx((currentIdx - 1 + filteredList.length) % filteredList.length);
+    }
+    function nextChar() {
+      if (!filteredList.length) return;
+      selectIdx((currentIdx + 1) % filteredList.length);
+    }
+
+    // =========================================================================
+    // VẼ CANVAS RESPONSIVE SẮC NÉT (DPR + CHUẨN HÓA TỌA ĐỘ 0..1)
+    // =========================================================================
+    function resizeCanvas() {
+      const box = document.getElementById('canvasContainer');
+      const rect = box.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(200, Math.round(rect.width * dpr));
+      canvas.height = Math.max(200, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAll();
+    }
+
+    function drawPaperGrid(w, h) {
+      // Nền giấy Tuyên Thành ấm mắt
+      ctx.fillStyle = '#FFFDF8';
+      ctx.fillRect(0, 0, w, h);
+
+      if (gridType === 'blank') return;
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(220, 38, 38, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([6, 5]);
+
+      if (gridType === 'mi' || gridType === 'tian') {
+        ctx.beginPath();
+        ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+        ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+        if (gridType === 'mi') {
+          ctx.moveTo(0, 0); ctx.lineTo(w, h);
+          ctx.moveTo(w, 0); ctx.lineTo(0, h);
+        }
+        ctx.stroke();
+      } else if (gridType === 'nine') {
+        ctx.beginPath();
+        for (let i = 1; i <= 2; i++) {
+          ctx.moveTo((w * i) / 3, 0); ctx.lineTo((w * i) / 3, h);
+          ctx.moveTo(0, (h * i) / 3); ctx.lineTo(w, (h * i) / 3);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Viền khung mảnh bên trong
+      ctx.save();
+      ctx.strokeStyle = 'rgba(185, 28, 28, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(10, 10, w - 20, h - 20);
+      ctx.restore();
+    }
+
+    function drawGhostChar(w, h) {
+      if (!showGhost && mode !== 'trace') return;
+      const item = filteredList[currentIdx];
+      if (!item) return;
+      ctx.save();
+      ctx.fillStyle = 'rgba(185, 28, 28, 0.16)';
+      ctx.font = `700 ${Math.round(w * 0.72)}px "Noto Serif SC", "Noto Sans SC", serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(item.c, w / 2, h / 2 + w * 0.04);
+      ctx.restore();
+    }
+
+    function renderStroke(stroke, w, h) {
+      if (!stroke || !stroke.points.length) return;
+      ctx.save();
+      ctx.strokeStyle = stroke.color;
+      ctx.fillStyle = stroke.color;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const pts = stroke.points;
+      if (pts.length === 1) {
+        ctx.beginPath();
+        ctx.arc(pts[0].x * w, pts[0].y * h, (stroke.size * 0.55), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        return;
+      }
+
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        let lw = stroke.size;
+        if (stroke.brush === 'calligraphy') {
+          const dist = Math.hypot((p1.x - p0.x) * w, (p1.y - p0.y) * h);
+          const dt = Math.max(8, p1.t - p0.t);
+          const speed = dist / dt; // px/ms
+          const factor = Math.max(0.45, Math.min(1.25, 1.2 - speed * 0.35));
+          lw = stroke.size * factor;
+        }
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(p0.x * w, p0.y * h);
+        ctx.lineTo(p1.x * w, p1.y * h);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function redrawAll() {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width, h = rect.height;
+      if (!w || !h) return;
+      drawPaperGrid(w, h);
+      drawGhostChar(w, h);
+      strokes.forEach(s => renderStroke(s, w, h));
+      if (activeStroke) renderStroke(activeStroke, w, h);
+      document.getElementById('strokeBadge').textContent = `${strokes.length} nét`;
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) / rect.width,
+        y: (clientY - rect.top) / rect.height,
+        t: performance.now(),
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      isDrawing = true;
+      redoStack = [];
+      activeStroke = {
+        color: inkColor,
+        size: brushSize,
+        brush: brushType,
+        points: [getPointerPos(e)],
+      };
+      redrawAll();
+    }
+    function moveDraw(e) {
+      if (!isDrawing || !activeStroke) return;
+      e.preventDefault();
+      activeStroke.points.push(getPointerPos(e));
+      redrawAll();
+    }
+    function endDraw() {
+      if (!isDrawing || !activeStroke) return;
+      isDrawing = false;
+      strokes.push(activeStroke);
+      activeStroke = null;
+      redrawAll();
+    }
+
+    canvas.addEventListener('pointerdown', startDraw);
+    canvas.addEventListener('pointermove', moveDraw);
+    window.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('pointercancel', endDraw);
+
+    function setInk(hex) {
+      inkColor = hex;
+      document.querySelectorAll('.ink-dot').forEach(btn => {
+        const active = btn.dataset.ink === hex;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-offset-2', active);
+        btn.classList.toggle('ring-cinnabar-500', active);
+      });
+    }
+    function setGrid(g) { gridType = g; redrawAll(); }
+    function undoStroke() { if (strokes.length) { redoStack.push(strokes.pop()); redrawAll(); } }
+    function redoStroke() { if (redoStack.length) { strokes.push(redoStack.pop()); redrawAll(); } }
+    function clearCanvas() { strokes = []; redoStack = []; redrawAll(); }
+
+    function downloadCanvas() {
+      const item = filteredList[currentIdx];
+      const link = document.createElement('a');
+      link.download = `luyen-viet-${item ? item.py : 'hanzi'}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Đã lưu ảnh chữ viết PNG!');
+    }
+
+    // =========================================================================
+    // ÂM THANH & ĐIỀU HƯỚNG
+    // =========================================================================
+    function speakCurrent(rate = 0.85) {
+      const item = filteredList[currentIdx];
+      if (!item) return;
+      try {
+        if (!('speechSynthesis' in window)) return showToast('Trình duyệt không hỗ trợ đọc.');
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(item.c);
+        u.lang = 'zh-CN';
+        u.rate = rate;
+        const zh = window.speechSynthesis.getVoices().find(v => v.lang?.toLowerCase().startsWith('zh'));
+        if (zh) u.voice = zh;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    async function playSfx(type) {
+      try {
+        if (typeof Tone === 'undefined') return;
+        await Tone.start();
+        const synth = new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.01, decay: 0.12, sustain: 0, release: 0.15 } }).toDestination();
+        if (type === 'good') { synth.triggerAttackRelease('C5', '16n'); setTimeout(() => synth.triggerAttackRelease('G5', '16n'), 70); }
+        else if (type === 'bad') { synth.triggerAttackRelease('D3', '12n'); }
+        else synth.triggerAttackRelease('E4', '32n');
+      } catch (e) {}
+    }
+
+    function goHome() {
+      if (window.self !== window.top) window.parent.postMessage({ type: 'HTTB_HOME' }, '*');
+      else window.location.href = 'index.html';
+    }
+    function toggleLocalTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('httb_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+    window.addEventListener('message', (e) => {
+      if (e.data?.type === 'HTTB_THEME') {
+        document.documentElement.classList.toggle('dark', e.data.theme === 'dark');
       }
     });
 
-    const linesJson = encodeURIComponent(JSON.stringify(lines)).replace(/'/g, "%27");
-
-    return `
-      <div class="dialogue-card">
-        <div class="dialogue-card-top">
-          <div class="dialogue-title">
-            <span class="dialogue-badge">Bài ${lessonNum}</span>
-            <span class="hanzi">${meta ? meta.title : ""}</span>
-          </div>
-          <div class="action-btns">
-            <button class="btn-primary" onclick="playLessonDialogue('${linesJson}')">🔊 Nghe cả bài (${lines.length} câu)</button>
-          </div>
-        </div>
-        <div>
-          ${lines.map(line => `
-            <div class="line-item" id="line-${line.id}" onclick="playSingleLine('${line.id}', '${encodeURIComponent(line.hanzi).replace(/'/g, "%27")}', '${line.gender}')">
-              <span class="speaker-tag ${line.gender}">${line.speaker}</span>
-              <div class="line-content">
-                <div class="line-hanzi hanzi ${displayState.hanzi ? "" : "blur-text"}">${line.hanzi}</div>
-                ${line.pinyin ? `<div class="line-pinyin ${displayState.pinyin ? "" : "blur-text"}">${line.pinyin}</div>` : ""}
-                ${line.vi ? `<div class="line-vi ${displayState.vi ? "" : "blur-text"}">${line.vi}</div>` : ""}
-              </div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function playSingleLine(lineId, encodedText, gender) {
-  stopAllSpeech();
-  const el = document.getElementById(`line-${lineId}`);
-  if (el) el.classList.add("speaking");
-  speakChinese(decodeURIComponent(encodedText), gender, () => {
-    if (el) el.classList.remove("speaking");
-  });
-}
-
-function playLessonDialogue(encodedLines) {
-  stopAllSpeech();
-  sequenceStopped = false;
-  const lines = JSON.parse(decodeURIComponent(encodedLines));
-  let idx = 0;
-
-  function step() {
-    if (sequenceStopped || idx >= lines.length) return;
-    const line = lines[idx];
-    const el = document.getElementById(`line-${line.id}`);
-    if (el) {
-      el.classList.add("speaking");
-      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-    speakChinese(line.hanzi, line.gender, () => {
-      if (el) el.classList.remove("speaking");
-      idx++;
-      if (!sequenceStopped) setTimeout(step, 350);
+    // Phím tắt
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowRight') nextChar();
+      else if (e.key === 'ArrowLeft') prevChar();
+      else if (e.key === ' ') { e.preventDefault(); speakCurrent(0.85); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoStroke(); }
     });
-  }
-  step();
-}
 
-document.querySelectorAll("#phoneticCats .cat-pill").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#phoneticCats .cat-pill").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    phoneticCat = btn.dataset.cat;
-    nextPhoneticQuestion();
-  });
-});
-
-function nextPhoneticQuestion() {
-  const optBox = document.getElementById("phoneticOptions");
-  const fb = document.getElementById("phoneticFeedback");
-  fb.style.display = "none";
-  phoneticAnswered = false;
-
-  let pool = getFilteredBank();
-  if (phoneticCat !== "all") {
-    const filtered = pool.filter(x => x.cat === phoneticCat);
-    if (filtered.length > 0) pool = filtered;
-  }
-
-  if (pool.length === 0) {
-    currentPhonetic = null;
-    optBox.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-sub);">Chưa có dữ liệu cho bài đã chọn.</div>`;
-    return;
-  }
-
-  currentPhonetic = pool[Math.floor(Math.random() * pool.length)];
-
-  const allPool = NORMALIZED_BANK.length >= 4 ? NORMALIZED_BANK : pool;
-  const distractors = allPool
-    .filter(x => x.id !== currentPhonetic.id && x.qHanzi !== currentPhonetic.qHanzi)
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 3);
-
-  const choices = [
-    { hanzi: currentPhonetic.qHanzi, pinyin: currentPhonetic.qPinyin, isCorrect: true },
-    ...distractors.map(d => ({ hanzi: d.qHanzi, pinyin: d.qPinyin, isCorrect: false }))
-  ].sort(() => Math.random() - 0.5);
-
-  optBox.innerHTML = choices.map(c => `
-    <button class="opt-btn" onclick="checkPhoneticAnswer(this, ${c.isCorrect})">
-      <span class="opt-main hanzi">${c.hanzi}</span>
-      <span class="opt-sub">${c.pinyin || `Bài ${currentPhonetic.lesson}`}</span>
-    </button>
-  `).join("");
-}
-
-function playCurrentPhonetic() {
-  if (currentPhonetic) speakChinese(currentPhonetic.qHanzi, "female");
-}
-
-function checkPhoneticAnswer(btn, isCorrect) {
-  if (phoneticAnswered || !currentPhonetic) return;
-  phoneticAnswered = true;
-  phoneticTotal++;
-
-  document.querySelectorAll("#phoneticOptions .opt-btn").forEach(b => b.disabled = true);
-  const fb = document.getElementById("phoneticFeedback");
-  fb.style.display = "block";
-
-  if (isCorrect) {
-    phoneticCorrect++;
-    btn.classList.add("correct");
-    fb.classList.remove("wrong-fb");
-    fb.innerHTML = `✅ <b>Chính xác!</b> <span class="hanzi">${currentPhonetic.qHanzi}</span> (${currentPhonetic.qPinyin}) — ${currentPhonetic.qVi}`;
-  } else {
-    btn.classList.add("wrong");
-    fb.classList.add("wrong-fb");
-    fb.innerHTML = `❌ <b>Chưa đúng!</b> Đáp án chuẩn: <b class="hanzi">${currentPhonetic.qHanzi}</b> (${currentPhonetic.qPinyin}) — ${currentPhonetic.qVi}`;
-  }
-  document.getElementById("phoneticScore").textContent = `Đúng: ${phoneticCorrect} / ${phoneticTotal}`;
-}
-
-function nextReflexQuestion() {
-  const optBox = document.getElementById("reflexOptions");
-  const fb = document.getElementById("reflexFeedback");
-  fb.style.display = "none";
-  reflexAnswered = false;
-
-  const pool = getFilteredBank();
-  if (pool.length === 0) {
-    currentReflex = null;
-    optBox.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-sub);">Chưa có dữ liệu cho bài đã chọn.</div>`;
-    return;
-  }
-
-  currentReflex = pool[Math.floor(Math.random() * pool.length)];
-  document.getElementById("reflexPromptHint").textContent = `Bài ${currentReflex.lesson}: Nghe câu hỏi và chọn câu đáp lại phù hợp nhất...`;
-
-  let choices = [];
-  if (currentReflex.rawOptions && currentReflex.rawOptions.length >= 2) {
-    choices = currentReflex.rawOptions.map((opt, idx) => ({
-      main: opt,
-      sub: idx === currentReflex.rawAnswer ? currentReflex.qPinyin : "",
-      isCorrect: idx === currentReflex.rawAnswer
-    }));
-  } else {
-    const correctSample = currentReflex.samples[0];
-    const allPool = NORMALIZED_BANK.length >= 4 ? NORMALIZED_BANK : pool;
-    const distractors = allPool
-      .filter(x => x.id !== currentReflex.id && x.samples[0].hanzi !== correctSample.hanzi)
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3);
-
-    choices = [
-      { main: correctSample.hanzi, sub: correctSample.pinyin, isCorrect: true },
-      ...distractors.map(d => ({ main: d.samples[0].hanzi, sub: d.samples[0].pinyin, isCorrect: false }))
-    ].sort(() => Math.random() - 0.5);
-  }
-
-  optBox.innerHTML = choices.map(c => `
-    <button class="opt-btn" onclick="checkReflexAnswer(this, ${c.isCorrect})">
-      <span class="opt-main hanzi">${c.main}</span>
-      <span class="opt-sub">${c.sub}</span>
-    </button>
-  `).join("");
-}
-
-function playCurrentReflex() {
-  if (currentReflex) speakChinese(currentReflex.qHanzi, "female");
-}
-
-function checkReflexAnswer(btn, isCorrect) {
-  if (reflexAnswered || !currentReflex) return;
-  reflexAnswered = true;
-  reflexTotal++;
-
-  document.querySelectorAll("#reflexOptions .opt-btn").forEach(b => b.disabled = true);
-  const fb = document.getElementById("reflexFeedback");
-  fb.style.display = "block";
-
-  if (isCorrect) {
-    reflexCorrect++;
-    btn.classList.add("correct");
-    fb.classList.remove("wrong-fb");
-    fb.innerHTML = `✅ <b>Chuẩn phản xạ!</b><br>Câu hỏi: <span class="hanzi">${currentReflex.qHanzi}</span> (${currentReflex.qVi})<br>Giải thích: ${currentReflex.explanation}`;
-  } else {
-    btn.classList.add("wrong");
-    fb.classList.add("wrong-fb");
-    fb.innerHTML = `❌ <b>Sai rồi!</b><br>Câu hỏi: <span class="hanzi">${currentReflex.qHanzi}</span> (${currentReflex.qVi})<br>Đáp án đúng: ${currentReflex.explanation}`;
-  }
-  document.getElementById("reflexScore").textContent = `Đúng: ${reflexCorrect} / ${reflexTotal}`;
-}
-
-function toggleVqaAutoMic() {
-  vqaAutoMic = !vqaAutoMic;
-  const btn = document.getElementById("vqaAutoMicToggle");
-  btn.classList.toggle("on", vqaAutoMic);
-  btn.textContent = `🎙️ Tự bật Mic sau khi nghe: ${vqaAutoMic ? "BẬT" : "TẮT"}`;
-}
-
-function toggleVqaShowText() {
-  vqaShowText = !vqaShowText;
-  const btn = document.getElementById("vqaShowTextToggle");
-  btn.classList.toggle("on", vqaShowText);
-  document.getElementById("vqaHiddenNotice").style.display = vqaShowText ? "none" : "block";
-  document.getElementById("vqaQuestionReveal").style.display = vqaShowText ? "block" : "none";
-}
-
-function nextVqaQuestion(autoPlay = false) {
-  cancelVoiceSession();
-  const pool = getFilteredBank();
-  if (pool.length === 0) {
-    currentVqa = null;
-    document.getElementById("vqaQHanzi").textContent = "Chưa có câu hỏi";
-    return;
-  }
-  currentVqa = pool[Math.floor(Math.random() * pool.length)];
-  document.getElementById("vqaLessonTag").textContent = `Bài ${currentVqa.lesson}`;
-  document.getElementById("vqaQHanzi").textContent = currentVqa.qHanzi;
-  document.getElementById("vqaQPinyin").textContent = currentVqa.qPinyin;
-  document.getElementById("vqaQVi").textContent = currentVqa.qVi;
-  document.getElementById("vqaResultBox").innerHTML =
-    `<div style="color:var(--text-sub); font-size:0.86rem;">Bấm nút loa 🎧 để nghe câu hỏi, rồi trả lời bằng tiếng Trung vào micro.</div>`;
-
-  if (autoPlay) playVqaPrompt();
-}
-
-function playVqaPrompt() {
-  if (!currentVqa) return;
-  cancelVoiceSession();
-  speakChinese(currentVqa.qHanzi, "female", () => {
-    if (vqaAutoMic && document.getElementById("panel-voiceqa").classList.contains("active")) {
-      startVoiceSession("vqa");
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3'), 2300);
     }
-  });
-}
 
-function nextSpeakSentence() {
-  cancelVoiceSession();
-  const pool = getFilteredBank();
-  if (pool.length === 0) {
-    currentSpeak = null;
-    document.getElementById("speakHanzi").textContent = "Chưa có dữ liệu";
-    document.getElementById("speakPinyin").textContent = "";
-    document.getElementById("speakVi").textContent = "";
-    return;
-  }
-  const item = pool[Math.floor(Math.random() * pool.length)];
-  const useSample = Math.random() > 0.5 && item.samples && item.samples[0];
-  currentSpeak = {
-    lesson: item.lesson,
-    hanzi: useSample ? item.samples[0].hanzi : item.qHanzi,
-    pinyin: useSample ? item.samples[0].pinyin : item.qPinyin,
-    vi: useSample ? item.samples[0].vi : item.qVi
-  };
-  document.getElementById("speakLessonTag").textContent = `Bài ${currentSpeak.lesson}`;
-  document.getElementById("speakHanzi").textContent = currentSpeak.hanzi;
-  document.getElementById("speakPinyin").textContent = currentSpeak.pinyin;
-  document.getElementById("speakVi").textContent = currentSpeak.vi;
-  document.getElementById("speakResultBox").innerHTML =
-    `<div style="color:var(--text-sub); font-size:0.86rem;">Bấm <b>"Bấm để đọc"</b>, đọc thong thả hết câu. Máy sẽ đợi mày nói xong hoàn toàn mới chấm điểm!</div>`;
-}
-
-function playSpeakSample() {
-  if (currentSpeak) speakChinese(currentSpeak.hanzi, "female");
-}
-
-function startVoiceSession(mode) {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRec) {
-    alert("Trình duyệt của mày không hỗ trợ nhận diện giọng nói (hãy dùng Chrome / Cốc Cốc / Edge).");
-    return;
-  }
-  if (mode === "vqa" && !currentVqa) return;
-  if (mode === "speak" && !currentSpeak) return;
-
-  cancelVoiceSession();
-  stopAllSpeech();
-
-  activeVoiceMode = mode;
-  finalTranscript = "";
-
-  const prefix = mode === "vqa" ? "vqa" : "speak";
-  document.getElementById(`${prefix}MicBtn`).style.display = "none";
-  document.getElementById(`${prefix}FinishBtn`).style.display = "inline-flex";
-  document.getElementById(`${prefix}CancelBtn`).style.display = "inline-flex";
-  document.getElementById(`${prefix}LiveBox`).style.display = "block";
-  document.getElementById(`${prefix}LiveText`).textContent = "Đang nghe...";
-
-  recognition = new SpeechRec();
-  recognition.lang = "zh-CN";
-  recognition.continuous = true;
-  recognition.interimResults = true;
-
-  recognition.onresult = (event) => {
-    let interim = "";
-    finalTranscript = "";
-    for (let i = 0; i < event.results.length; i++) {
-      if (event.results[i].isFinal) finalTranscript += event.results[i][0].transcript;
-      else interim += event.results[i][0].transcript;
-    }
-    const display = (finalTranscript + interim).trim();
-    document.getElementById(`${prefix}LiveText`).textContent = display || "Đang nghe...";
-
-    clearTimeout(silenceTimer);
-    if (display.length > 0) {
-      silenceTimer = setTimeout(() => finishVoiceSession(), 3000);
-    }
-  };
-
-  recognition.onerror = () => finishVoiceSession();
-  recognition.start();
-}
-
-function finishVoiceSession() {
-  if (!activeVoiceMode) return;
-  clearTimeout(silenceTimer);
-  const mode = activeVoiceMode;
-  const prefix = mode === "vqa" ? "vqa" : "speak";
-  const spoken = document.getElementById(`${prefix}LiveText`).textContent.replace("Đang nghe...", "").trim();
-
-  if (recognition) {
-    try { recognition.stop(); } catch (e) {}
-    recognition = null;
-  }
-
-  document.getElementById(`${prefix}MicBtn`).style.display = "inline-flex";
-  document.getElementById(`${prefix}FinishBtn`).style.display = "none";
-  document.getElementById(`${prefix}CancelBtn`).style.display = "none";
-  document.getElementById(`${prefix}LiveBox`).style.display = "none";
-  activeVoiceMode = null;
-
-  if (mode === "vqa") evaluateVqaSpeech(spoken);
-  else evaluatePronunciationSpeech(spoken);
-}
-
-function cancelVoiceSession() {
-  clearTimeout(silenceTimer);
-  if (recognition) {
-    try { recognition.abort(); } catch (e) {}
-    recognition = null;
-  }
-  ["vqa", "speak"].forEach(prefix => {
-    document.getElementById(`${prefix}MicBtn`).style.display = "inline-flex";
-    document.getElementById(`${prefix}FinishBtn`).style.display = "none";
-    document.getElementById(`${prefix}CancelBtn`).style.display = "none";
-    document.getElementById(`${prefix}LiveBox`).style.display = "none";
-  });
-  activeVoiceMode = null;
-}
-
-function cleanZh(str) {
-  return (str || "").replace(/[^\u4e00-\u9fa5]/g, "");
-}
-
-function evaluateVqaSpeech(spoken) {
-  if (!currentVqa) return;
-  const box = document.getElementById("vqaResultBox");
-  const cleanSpoken = cleanZh(spoken);
-
-  if (!cleanSpoken) {
-    box.innerHTML = `<div style="color:var(--rose); font-weight:700;">⚠️ Chưa nghe rõ tiếng Trung của mày. Thử bấm Mic nói to rõ lại nhé!</div>`;
-    return;
-  }
-
-  vqaTotal++;
-  const matchedKw = currentVqa.keywords.some(kw => cleanSpoken.includes(cleanZh(kw)));
-  const sampleChars = cleanZh(currentVqa.samples.map(s => s.hanzi).join(""));
-  let overlap = 0;
-  for (const ch of cleanSpoken) if (sampleChars.includes(ch)) overlap++;
-  const passed = matchedKw || (cleanSpoken.length >= 2 && overlap / cleanSpoken.length >= 0.5);
-
-  if (passed) vqaCorrect++;
-  document.getElementById("vqaScore").textContent = `Đạt: ${vqaCorrect} / ${vqaTotal}`;
-
-  const sampleHtml = currentVqa.samples.map(s =>
-    `<div style="margin-top:4px;"><b class="hanzi" style="color:var(--accent);">${s.hanzi}</b> (${s.pinyin}) — ${s.vi}</div>`
-  ).join("");
-
-  box.innerHTML = `
-    <div style="font-size:1rem; font-weight:800; color:${passed ? "var(--accent)" : "var(--amber)"};">
-      ${passed ? "✅ ĐẠT — Phản xạ tự nhiên!" : "⚠️ GẦN ĐÚNG — Tham khảo câu đáp mẫu bên dưới"}
-    </div>
-    <div style="margin-top:6px; font-size:0.9rem;">Mày đã nói: <b class="hanzi" style="color:var(--sky);">${spoken}</b></div>
-    <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); text-align:left; font-size:0.86rem;">
-      <div style="color:var(--text-sub);">Câu hỏi: <b class="hanzi">${currentVqa.qHanzi}</b> (${currentVqa.qVi})</div>
-      <div style="color:var(--text-sub); margin-top:4px;">Gợi ý trả lời chuẩn:</div>
-      ${sampleHtml}
-    </div>
-  `;
-}
-
-function evaluatePronunciationSpeech(spoken) {
-  if (!currentSpeak) return;
-  const box = document.getElementById("speakResultBox");
-  const targetChars = cleanZh(currentSpeak.hanzi);
-  const spokenChars = cleanZh(spoken);
-
-  if (!spokenChars) {
-    box.innerHTML = `<div style="color:var(--rose); font-weight:700;">⚠️ Chưa thu được giọng tiếng Trung. Bấm Mic và đọc lại nhé!</div>`;
-    return;
-  }
-
-  let matched = 0;
-  const highlighted = targetChars.split("").map(ch => {
-    if (spokenChars.includes(ch)) {
-      matched++;
-      return `<span style="color:var(--accent);">${ch}</span>`;
-    }
-    return `<span style="color:var(--rose); text-decoration:underline;">${ch}</span>`;
-  }).join("");
-
-  const pct = targetChars.length ? Math.round((matched / targetChars.length) * 100) : 0;
-
-  box.innerHTML = `
-    <div style="font-size:1.15rem; font-weight:800; color:${pct >= 80 ? "var(--accent)" : "var(--amber)"};">
-      Độ chính xác: ${pct}%
-    </div>
-    <div style="margin-top:8px; font-size:1.25rem;" class="hanzi">So khớp từng chữ: ${highlighted}</div>
-    <div style="margin-top:6px; font-size:0.88rem; color:var(--text-sub);">Máy nghe được: <b class="hanzi" style="color:var(--sky);">${spoken}</b></div>
-  `;
-}
-
-document.addEventListener("keydown", (e) => {
-  if (e.code === "Space" && document.getElementById("panel-phonetics").classList.contains("active")) {
-    if (document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "INPUT") {
-      e.preventDefault();
-      playCurrentPhonetic();
-    }
-  }
-});
-
-function refreshAllModes() {
-  renderDialogues();
-  nextPhoneticQuestion();
-  nextReflexQuestion();
-  nextVqaQuestion(false);
-  nextSpeakSentence();
-}
-
-renderLessonGrid();
-refreshAllModes();
-</script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Ẩn nút Trang chủ dư thừa nếu đang mở bên trong iframe index.html
+      if (window.self !== window.top) {
+        document.getElementById('backHomeBtn').classList.add('hidden');
+        document.getElementById('standaloneThemeBtn').classList.add('hidden');
+      }
+      initLessonSelect();
+      const qChar = new URLSearchParams(window.location.search).get('char');
+      applyFilters(qChar);
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => resizeCanvas()).observe(document.getElementById('canvasContainer'));
+      }
+    });
+  </script>
 </body>
 </html>
