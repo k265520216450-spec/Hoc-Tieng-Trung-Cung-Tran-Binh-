@@ -128,7 +128,7 @@
             <div class="text-xs font-medium text-stone-500 dark:text-stone-400">Chữ đã viết</div>
             <div class="mt-1 flex items-baseline gap-1">
               <span id="statWritten" class="text-2xl font-extrabold text-cinnabar-600 dark:text-red-400 tabular-nums">0</span>
-              <span class="text-xs text-stone-500">/ 150+</span>
+              <span id="statWrittenTotal" class="text-xs text-stone-500">/ 0</span>
             </div>
             <div class="mt-2 w-full bg-paper-200 dark:bg-stone-800 h-1.5 rounded-full overflow-hidden">
               <div id="barWritten" class="bg-cinnabar-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -139,7 +139,7 @@
             <div class="text-xs font-medium text-stone-500 dark:text-stone-400">Từ đã thuộc</div>
             <div class="mt-1 flex items-baseline gap-1">
               <span id="statWords" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">0</span>
-              <span class="text-xs text-stone-500">/ 180+</span>
+              <span id="statWordsTotal" class="text-xs text-stone-500">/ 0</span>
             </div>
             <div class="mt-2 w-full bg-paper-200 dark:bg-stone-800 h-1.5 rounded-full overflow-hidden">
               <div id="barWords" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -243,7 +243,7 @@
             </p>
           </div>
           <div class="mt-5 pt-3 border-t border-paper-100 dark:border-stone-800 flex items-center justify-between text-xs font-bold text-sky-600 dark:text-sky-400">
-            <span>Tốc độ 0.65x – 1.2x</span>
+            <span id="badgeNghe">Tốc độ 0.65x – 1.2x</span>
             <span class="group-hover:translate-x-1 transition-transform">Vào học ngay →</span>
           </div>
         </button>
@@ -398,65 +398,15 @@
     Học Tiếng Trung Cùng Trần Bình · Học phần Tiếng Trung Quốc 1 · Đại học Kỹ thuật Công nghiệp Thái Nguyên (TNUT)
   </footer>
 
+  <script src="vocab-data.js"></script>
   <script>
     // =========================================================================
-    // DỮ LIỆU TRA CỨU NHANH TỪ VỰNG (ĐỒNG BỘ VỚI CÁC NHÁNH BÀI HỌC)
+    // ĐỒNG BỘ DỮ LIỆU TỪ KHO CHUNG (vocab-data.js)
     // =========================================================================
-    const QUICK_VOCAB = [
-      { l: 1, hz: '你好', py: 'nǐ hǎo', vi: 'xin chào' }, { l: 1, hz: '您', py: 'nín', vi: 'ngài, ông/bà (kính trọng)' },
-      { l: 1, hz: '对不起', py: 'duìbuqǐ', vi: 'xin lỗi' }, { l: 1, hz: '没关系', py: 'méi guānxi', vi: 'không có gì' },
-      { l: 1, hz: '不', py: 'bù', vi: 'không' }, { l: 1, hz: '大', py: 'dà', vi: 'to, lớn' },
-      { l: 1, hz: '口', py: 'kǒu', vi: 'miệng, nhân khẩu' }, { l: 1, hz: '马', py: 'mǎ', vi: 'con ngựa' },
-      { l: 2, hz: '汉语', py: 'Hànyǔ', vi: 'tiếng Hán' }, { l: 2, hz: '难', py: 'nán', vi: 'khó' },
-      { l: 2, hz: '忙', py: 'máng', vi: 'bận' }, { l: 2, hz: '很', py: 'hěn', vi: 'rất' },
-      { l: 2, hz: '太', py: 'tài', vi: 'quá, lắm' }, { l: 2, hz: '爸爸', py: 'bàba', vi: 'bố, ba' },
-      { l: 2, hz: '妈妈', py: 'māma', vi: 'mẹ' }, { l: 2, hz: '哥哥', py: 'gēge', vi: 'anh trai' },
-      { l: 3, hz: '明天', py: 'míngtiān', vi: 'ngày mai' }, { l: 3, hz: '见', py: 'jiàn', vi: 'gặp' },
-      { l: 3, hz: '去', py: 'qù', vi: 'đi' }, { l: 3, hz: '邮局', py: 'yóujú', vi: 'bưu điện' },
-      { l: 3, hz: '寄信', py: 'jì xìn', vi: 'gửi thư' }, { l: 3, hz: '银行', py: 'yínháng', vi: 'ngân hàng' },
-      { l: 3, hz: '取钱', py: 'qǔ qián', vi: 'rút tiền' }, { l: 3, hz: '英语', py: 'Yīngyǔ', vi: 'tiếng Anh' },
-      { l: 4, hz: '今天', py: 'jīntiān', vi: 'hôm nay' }, { l: 4, hz: '昨天', py: 'zuótiān', vi: 'hôm qua' },
-      { l: 4, hz: '星期', py: 'xīngqī', vi: 'tuần, thứ' }, { l: 4, hz: '哪儿', py: 'nǎr', vi: 'ở đâu' },
-      { l: 4, hz: '学校', py: 'xuéxiào', vi: 'trường học' }, { l: 4, hz: '回', py: 'huí', vi: 'về, quay lại' },
-      { l: 4, hz: '再见', py: 'zàijiàn', vi: 'tạm biệt' },
-      { l: 5, hz: '这', py: 'zhè', vi: 'này, đây' }, { l: 5, hz: '老师', py: 'lǎoshī', vi: 'thầy/cô giáo' },
-      { l: 5, hz: '请进', py: 'qǐng jìn', vi: 'mời vào' }, { l: 5, hz: '请坐', py: 'qǐng zuò', vi: 'mời ngồi' },
-      { l: 5, hz: '喝茶', py: 'hē chá', vi: 'uống trà' }, { l: 5, hz: '谢谢', py: 'xièxie', vi: 'cảm ơn' },
-      { l: 5, hz: '不客气', py: 'bú kèqi', vi: 'đừng khách sáo' }, { l: 5, hz: '身体', py: 'shēntǐ', vi: 'sức khỏe, cơ thể' },
-      { l: 6, hz: '请问', py: 'qǐngwèn', vi: 'xin hỏi' }, { l: 6, hz: '贵姓', py: 'guìxìng', vi: 'quý danh (họ)' },
-      { l: 6, hz: '叫', py: 'jiào', vi: 'tên là, gọi' }, { l: 6, hz: '名字', py: 'míngzi', vi: 'tên' },
-      { l: 6, hz: '中国', py: 'Zhōngguó', vi: 'Trung Quốc' }, { l: 6, hz: '学习', py: 'xuéxí', vi: 'học tập' },
-      { l: 6, hz: '汉字', py: 'Hànzì', vi: 'chữ Hán' }, { l: 6, hz: '朋友', py: 'péngyou', vi: 'bạn bè' },
-      { l: 7, hz: '中午', py: 'zhōngwǔ', vi: 'buổi trưa' }, { l: 7, hz: '吃饭', py: 'chī fàn', vi: 'ăn cơm' },
-      { l: 7, hz: '食堂', py: 'shítáng', vi: 'nhà ăn, căn tin' }, { l: 7, hz: '米饭', py: 'mǐfàn', vi: 'cơm' },
-      { l: 7, hz: '鸡蛋汤', py: 'jīdàn tāng', vi: 'canh trứng gà' }, { l: 7, hz: '啤酒', py: 'píjiǔ', vi: 'bia' },
-      { l: 7, hz: '饺子', py: 'jiǎozi', vi: 'sủi cảo' }, { l: 7, hz: '面条', py: 'miàntiáo', vi: 'mì sợi' },
-      { l: 8, hz: '水果', py: 'shuǐguǒ', vi: 'hoa quả' }, { l: 8, hz: '苹果', py: 'píngguǒ', vi: 'quả táo' },
-      { l: 8, hz: '多少钱', py: 'duōshao qián', vi: 'bao nhiêu tiền' }, { l: 8, hz: '斤', py: 'jīn', vi: 'cân (500g)' },
-      { l: 8, hz: '贵', py: 'guì', vi: 'đắt' }, { l: 8, hz: '橘子', py: 'júzi', vi: 'quả quýt' },
-      { l: 8, hz: '一共', py: 'yígòng', vi: 'tổng cộng' }, { l: 8, hz: '块', py: 'kuài', vi: 'đồng (tệ)' },
-      { l: 9, hz: '下午', py: 'xiàwǔ', vi: 'buổi chiều' }, { l: 9, hz: '图书馆', py: 'túshūguǎn', vi: 'thư viện' },
-      { l: 9, hz: '换', py: 'huàn', vi: 'đổi' }, { l: 9, hz: '人民币', py: 'Rénmínbì', vi: 'Nhân dân tệ' },
-      { l: 9, hz: '美元', py: 'Měiyuán', vi: 'Đô la Mỹ' }, { l: 9, hz: '一会儿', py: 'yíhuìr', vi: 'một lát' },
-      { l: 10, hz: '办公室', py: 'bàngōngshì', vi: 'văn phòng' }, { l: 10, hz: '住', py: 'zhù', vi: 'sống, cư trú' },
-      { l: 10, hz: '房间', py: 'fángjiān', vi: 'phòng' }, { l: 10, hz: '电话号码', py: 'diànhuà hàomǎ', vi: 'số điện thoại' },
-      { l: 10, hz: '知道', py: 'zhīdào', vi: 'biết' }, { l: 10, hz: '手机', py: 'shǒujī', vi: 'điện thoại di động' },
-      { l: 11, hz: '介绍', py: 'jièshào', vi: 'giới thiệu' }, { l: 11, hz: '留学生', py: 'liúxuéshēng', vi: 'lưu học sinh' },
-      { l: 11, hz: '教授', py: 'jiàoshòu', vi: 'giáo sư' }, { l: 11, hz: '欢迎', py: 'huānyíng', vi: 'hoan nghênh' },
-      { l: 11, hz: '我们', py: 'wǒmen', vi: 'chúng tôi' }, { l: 11, hz: '都', py: 'dōu', vi: 'đều' },
-      { l: 12, hz: '语言', py: 'yǔyán', vi: 'ngôn ngữ' }, { l: 12, hz: '大学', py: 'dàxué', vi: 'đại học' },
-      { l: 12, hz: '觉得', py: 'juéde', vi: 'cảm thấy' }, { l: 12, hz: '语法', py: 'yǔfǎ', vi: 'ngữ pháp' },
-      { l: 12, hz: '容易', py: 'róngyì', vi: 'dễ dàng' }, { l: 12, hz: '但是', py: 'dànshì', vi: 'nhưng' },
-      { l: 13, hz: '箱子', py: 'xiāngzi', vi: 'vali, hòm' }, { l: 13, hz: '重', py: 'zhòng', vi: 'nặng' },
-      { l: 13, hz: '中药', py: 'zhōngyào', vi: 'thuốc Đông y' }, { l: 13, hz: '衣服', py: 'yīfu', vi: 'quần áo' },
-      { l: 13, hz: '雨伞', py: 'yǔsǎn', vi: 'ô, dù' }, { l: 13, hz: '词典', py: 'cídiǎn', vi: 'từ điển' },
-      { l: 14, hz: '经理', py: 'jīnglǐ', vi: 'giám đốc' }, { l: 14, hz: '最近', py: 'zuìjìn', vi: 'gần đây' },
-      { l: 14, hz: '还是', py: 'háishi', vi: 'hay là' }, { l: 14, hz: '自行车', py: 'zìxíngchē', vi: 'xe đạp' },
-      { l: 14, hz: '颜色', py: 'yánsè', vi: 'màu sắc' }, { l: 14, hz: '旧', py: 'jiù', vi: 'cũ' },
-      { l: 15, hz: '照片', py: 'zhàopiàn', vi: 'ảnh, bức ảnh' }, { l: 15, hz: '律师', py: 'lǜshī', vi: 'luật sư' },
-      { l: 15, hz: '医院', py: 'yīyuàn', vi: 'bệnh viện' }, { l: 15, hz: '大夫', py: 'dàifu', vi: 'bác sĩ' },
-      { l: 15, hz: '公司', py: 'gōngsī', vi: 'công ty' }, { l: 15, hz: '大概', py: 'dàgài', vi: 'khoảng, đại khái' },
-    ];
+    const U = window.HTTB_UTILS;
+    const QUICK_VOCAB = window.HTTB_VOCAB || [];
+    const ALL_CHARS = window.HTTB_CHARS || [];
+    const PROGRESS_KEY = U ? U.PROGRESS_KEY : 'httb_progress';
 
     const TIPS = [
       'Khi gặp hai thanh 3 đứng cạnh nhau (ví dụ 你好 nǐ hǎo), thanh 3 đầu tiên đọc biến thành thanh 2 (ní hǎo).',
@@ -471,53 +421,31 @@
     // =========================================================================
     // QUẢN LÝ TIẾN ĐỘ (localStorage)
     // =========================================================================
-    const PROGRESS_KEY = 'httb_progress';
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
     function defaultProgress() {
-      return {
-        writtenChars: [],
-        learnedWords: [],
-        listeningDone: [],
-        examHistory: [],
-        gameBest: { match: 0, speed: 0, drop: 0 },
-        streak: { count: 1, lastDate: getTodayStr() },
-        xp: 0,
-        dailyGoal: { date: getTodayStr(), count: 0, target: 20 },
-      };
+      return U ? U.defaultProgress() : { writtenChars: [], learnedWords: [], listeningDone: [], examHistory: [], gameBest: { match: 0, speed: 0, drop: 0 }, streak: { count: 1 }, xp: 0, dailyGoal: { date: '', count: 0, target: 20 } };
     }
     function loadProgress() {
-      try {
-        const raw = localStorage.getItem(PROGRESS_KEY);
-        if (!raw) return defaultProgress();
-        const data = { ...defaultProgress(), ...JSON.parse(raw) };
-        const today = getTodayStr();
-        if (!data.dailyGoal || data.dailyGoal.date !== today) {
-          data.dailyGoal = { date: today, count: 0, target: data.dailyGoal?.target || 20 };
-        }
-        return data;
-      } catch (e) {
-        return defaultProgress();
-      }
+      return U ? U.loadProgress() : defaultProgress();
     }
     function saveProgress(data) {
-      try {
-        localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
-      } catch (e) {}
+      if (U) U.saveProgress(data);
     }
 
     function refreshStatsUI() {
       const p = loadProgress();
+      const totalChars = ALL_CHARS.length || 1;
+      const totalWords = QUICK_VOCAB.length || 1;
+
       document.getElementById('statStreak').textContent = p.streak?.count || 1;
       document.getElementById('statXP').textContent = p.xp || 0;
       const wCount = p.writtenChars?.length || 0;
       const vCount = p.learnedWords?.length || 0;
       document.getElementById('statWritten').textContent = wCount;
       document.getElementById('statWords').textContent = vCount;
-      document.getElementById('barWritten').style.width = Math.min(100, (wCount / 150) * 100) + '%';
-      document.getElementById('barWords').style.width = Math.min(100, (vCount / 180) * 100) + '%';
+      document.getElementById('statWrittenTotal').textContent = `/ ${totalChars}`;
+      document.getElementById('statWordsTotal').textContent = `/ ${totalWords}`;
+      document.getElementById('barWritten').style.width = Math.min(100, (wCount / totalChars) * 100) + '%';
+      document.getElementById('barWords').style.width = Math.min(100, (vCount / totalWords) * 100) + '%';
 
       const bestExam = p.examHistory?.length ? Math.max(...p.examHistory.map(e => Number(e.score10 || 0))).toFixed(1) : '--';
       document.getElementById('statBestExam').textContent = bestExam;
@@ -532,8 +460,9 @@
       document.getElementById('dailyGoalBar').style.width = Math.min(100, (dCount / dTarget) * 100) + '%';
       document.getElementById('goalInput').value = dTarget;
 
-      if (wCount > 0) document.getElementById('badgeViet').textContent = `Đã luyện ${wCount} chữ`;
-      if (vCount > 0) document.getElementById('badgeTap').textContent = `Đã thuộc ${vCount} từ`;
+      document.getElementById('badgeViet').textContent = wCount > 0 ? `Đã luyện ${wCount}/${totalChars} chữ` : `${totalChars} chữ Hán chuẩn`;
+      document.getElementById('badgeTap').textContent = vCount > 0 ? `Đã thuộc ${vCount}/${totalWords} từ` : `${totalWords} từ vựng Bài 1–15`;
+      if (p.listeningDone?.length) document.getElementById('badgeNghe').textContent = `Đã nghe ${p.listeningDone.length}/15 bài`;
       if (p.examHistory?.length) document.getElementById('badgeExam').textContent = `Đã thi ${p.examHistory.length} lần`;
       if (maxGame > 0) document.getElementById('badgeGame').textContent = `Cao nhất: ${maxGame} điểm`;
     }
@@ -571,20 +500,11 @@
     // TÌM KIẾM NHANH TỪ VỰNG
     // =========================================================================
     function normalizeText(str) {
-      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return U ? U.norm(str) : (str || '').toLowerCase();
     }
     function speakZh(text) {
-      try {
-        if (!('speechSynthesis' in window)) return showToast('Trình duyệt chưa hỗ trợ đọc âm thanh.');
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'zh-CN';
-        u.rate = 0.85;
-        const voices = window.speechSynthesis.getVoices();
-        const zh = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
-        if (zh) u.voice = zh;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+      if (U) U.speakZh(text, 0.85);
+      else showToast('Thiếu file vocab-data.js cùng thư mục!');
     }
 
     function handleQuickSearch(q) {
@@ -597,12 +517,17 @@
         return;
       }
       const nVal = normalizeText(val);
+      const nValNoSp = U ? U.normNoSpace(val) : nVal.replace(/\s+/g, '');
       const matches = QUICK_VOCAB.filter(w =>
-        w.hz.includes(val) || normalizeText(w.py).includes(nVal) || normalizeText(w.vi).includes(nVal)
-      ).slice(0, 12);
+        w.hz.includes(val) ||
+        normalizeText(w.py).includes(nVal) ||
+        (U && U.normNoSpace(w.py).includes(nValNoSp)) ||
+        normalizeText(w.vi).includes(nVal)
+      ).slice(0, 20);
 
+      const safeQ = U ? U.escHtml(val) : val.replace(/</g, '&lt;');
       if (!matches.length) {
-        box.innerHTML = `<div class="p-4 text-xs text-stone-500 text-center">Không tìm thấy "${val.replace(/</g, '&lt;')}" trong danh sách nhanh. Hãy mở mục Luyện Tập để tra đầy đủ!</div>`;
+        box.innerHTML = `<div class="p-4 text-xs text-stone-500 text-center">Không tìm thấy "${safeQ}" trong ${QUICK_VOCAB.length} từ vựng.</div>`;
       } else {
         box.innerHTML = matches.map(w => `
           <div class="px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-paper-50 dark:hover:bg-stone-800/80 transition">
@@ -611,6 +536,7 @@
                 <span class="font-zh text-lg font-bold text-stone-900 dark:text-white">${w.hz}</span>
                 <span class="text-xs font-semibold text-cinnabar-600 dark:text-red-400">${w.py}</span>
                 <span class="text-[10px] px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-800 text-stone-500">Bài ${w.l}</span>
+                <span class="text-[10px] text-stone-400">${w.pos}</span>
               </div>
               <div class="text-xs text-stone-600 dark:text-stone-300">${w.vi}</div>
             </div>
@@ -641,16 +567,29 @@
     // ĐIỀU HƯỚNG IFRAME MODULE
     // =========================================================================
     let currentModuleUrl = '';
+
+    // Thêm tham số chống cache (_t=timestamp) để iframe luôn tải bản mới nhất trên GitHub Pages,
+    // đồng thời giữ nguyên các tham số sẵn có (như ?char=...) hoặc dấu # nếu có.
+    function buildFreshUrl(url) {
+      if (!url) return '';
+      const hashIdx = url.indexOf('#');
+      const base = hashIdx >= 0 ? url.slice(0, hashIdx) : url;
+      const hash = hashIdx >= 0 ? url.slice(hashIdx) : '';
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}_t=${Date.now()}${hash}`;
+    }
+
     function openModule(url, title, icon) {
       currentModuleUrl = url;
       document.getElementById('homeView').classList.add('hidden');
       document.getElementById('moduleView').classList.remove('hidden');
       document.getElementById('moduleTitle').textContent = title;
       document.getElementById('moduleIcon').textContent = icon;
+      // Giữ link mở tab mới gọn gàng
       document.getElementById('moduleOpenTab').href = url;
       document.getElementById('moduleLoading').classList.remove('hidden');
       const frame = document.getElementById('moduleIframe');
-      frame.src = url;
+      frame.src = buildFreshUrl(url);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -665,7 +604,8 @@
     function reloadModule() {
       if (!currentModuleUrl) return;
       document.getElementById('moduleLoading').classList.remove('hidden');
-      document.getElementById('moduleIframe').src = currentModuleUrl;
+      // Tạo timestamp mới mỗi lần tải lại để bỏ qua cache trình duyệt
+      document.getElementById('moduleIframe').src = buildFreshUrl(currentModuleUrl);
     }
 
     function toggleFullscreen() {
@@ -777,6 +717,9 @@
       updateClock();
       setInterval(updateClock, 1000);
       applyTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      if (!window.HTTB_VOCAB) {
+        showToast('Chưa tải được vocab-data.js — hãy đặt file cùng thư mục với index.html.');
+      }
       refreshStatsUI();
     });
   </script>
