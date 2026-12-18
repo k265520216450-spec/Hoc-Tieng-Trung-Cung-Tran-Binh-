@@ -53,8 +53,8 @@
         </h1>
       </div>
       <div class="flex items-center gap-2">
-        <select id="scopeSelect" class="rounded-xl border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-2.5 py-1.5 text-xs font-bold outline-none">
-          <option value="all">Bài 1 – 15</option>
+        <select id="scopeSelect" class="rounded-xl border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 px-2.5 py-1.5 text-xs font-bold outline-none max-w-[160px] sm:max-w-none">
+          <option value="all">Tất cả Bài 1 – 15</option>
           <option value="1-5">Bài 1 – 5</option>
           <option value="6-10">Bài 6 – 10</option>
           <option value="11-15">Bài 11 – 15</option>
@@ -196,59 +196,26 @@
 
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 px-4 py-2 rounded-2xl bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-xs font-semibold shadow-xl"></div>
 
+  <script src="vocab-data.js"></script>
   <script>
-    const WORDS = [
-      { l: 1, hz: '你好', py: 'nǐ hǎo', vi: 'xin chào' }, { l: 1, hz: '对不起', py: 'duìbuqǐ', vi: 'xin lỗi' },
-      { l: 1, hz: '没关系', py: 'méi guānxi', vi: 'không có gì' }, { l: 1, hz: '大', py: 'dà', vi: 'to, lớn' },
-      { l: 1, hz: '口', py: 'kǒu', vi: 'miệng / khẩu' }, { l: 1, hz: '白', py: 'bái', vi: 'màu trắng' },
-      { l: 2, hz: '汉语', py: 'Hànyǔ', vi: 'tiếng Hán' }, { l: 2, hz: '难', py: 'nán', vi: 'khó' },
-      { l: 2, hz: '忙', py: 'máng', vi: 'bận rộn' }, { l: 2, hz: '妈妈', py: 'māma', vi: 'mẹ' },
-      { l: 2, hz: '爸爸', py: 'bàba', vi: 'bố' }, { l: 3, hz: '明天', py: 'míngtiān', vi: 'ngày mai' },
-      { l: 3, hz: '邮局', py: 'yóujú', vi: 'bưu điện' }, { l: 3, hz: '银行', py: 'yínháng', vi: 'ngân hàng' },
-      { l: 3, hz: '取钱', py: 'qǔ qián', vi: 'rút tiền' }, { l: 4, hz: '今天', py: 'jīntiān', vi: 'hôm nay' },
-      { l: 4, hz: '学校', py: 'xuéxiào', vi: 'trường học' }, { l: 4, hz: '再见', py: 'zàijiàn', vi: 'tạm biệt' },
-      { l: 5, hz: '老师', py: 'lǎoshī', vi: 'giáo viên' }, { l: 5, hz: '喝茶', py: 'hē chá', vi: 'uống trà' },
-      { l: 5, hz: '谢谢', py: 'xièxie', vi: 'cảm ơn' }, { l: 5, hz: '身体', py: 'shēntǐ', vi: 'sức khỏe' },
-      { l: 6, hz: '请问', py: 'qǐngwèn', vi: 'xin hỏi' }, { l: 6, hz: '中国', py: 'Zhōngguó', vi: 'Trung Quốc' },
-      { l: 6, hz: '越南', py: 'Yuènán', vi: 'Việt Nam' }, { l: 6, hz: '学习', py: 'xuéxí', vi: 'học tập' },
-      { l: 6, hz: '朋友', py: 'péngyou', vi: 'bạn bè' }, { l: 7, hz: '食堂', py: 'shítáng', vi: 'nhà ăn' },
-      { l: 7, hz: '米饭', py: 'mǐfàn', vi: 'cơm' }, { l: 7, hz: '饺子', py: 'jiǎozi', vi: 'sủi cảo' },
-      { l: 7, hz: '啤酒', py: 'píjiǔ', vi: 'bia' }, { l: 7, hz: '面条', py: 'miàntiáo', vi: 'mì sợi' },
-      { l: 8, hz: '苹果', py: 'píngguǒ', vi: 'quả táo' }, { l: 8, hz: '橘子', py: 'júzi', vi: 'quả quýt' },
-      { l: 8, hz: '水果', py: 'shuǐguǒ', vi: 'hoa quả' }, { l: 8, hz: '贵', py: 'guì', vi: 'đắt' },
-      { l: 8, hz: '一共', py: 'yígòng', vi: 'tổng cộng' }, { l: 9, hz: '图书馆', py: 'túshūguǎn', vi: 'thư viện' },
-      { l: 9, hz: '人民币', py: 'Rénmínbì', vi: 'Nhân dân tệ' }, { l: 9, hz: '换', py: 'huàn', vi: 'đổi tiền' },
-      { l: 10, hz: '办公室', py: 'bàngōngshì', vi: 'văn phòng' }, { l: 10, hz: '电话', py: 'diànhuà', vi: 'điện thoại' },
-      { l: 10, hz: '知道', py: 'zhīdào', vi: 'biết' }, { l: 11, hz: '介绍', py: 'jièshào', vi: 'giới thiệu' },
-      { l: 11, hz: '留学生', py: 'liúxuéshēng', vi: 'lưu học sinh' }, { l: 11, hz: '欢迎', py: 'huānyíng', vi: 'hoan nghênh' },
-      { l: 12, hz: '大学', py: 'dàxué', vi: 'đại học' }, { l: 12, hz: '语法', py: 'yǔfǎ', vi: 'ngữ pháp' },
-      { l: 12, hz: '容易', py: 'róngyì', vi: 'dễ dàng' }, { l: 12, hz: '但是', py: 'dànshì', vi: 'nhưng' },
-      { l: 13, hz: '箱子', py: 'xiāngzi', vi: 'vali, rương' }, { l: 13, hz: '中药', py: 'zhōngyào', vi: 'thuốc Đông y' },
-      { l: 13, hz: '雨伞', py: 'yǔsǎn', vi: 'cái ô' }, { l: 13, hz: '词典', py: 'cídiǎn', vi: 'từ điển' },
-      { l: 14, hz: '经理', py: 'jīnglǐ', vi: 'giám đốc' }, { l: 14, hz: '自行车', py: 'zìxíngchē', vi: 'xe đạp' },
-      { l: 14, hz: '颜色', py: 'yánsè', vi: 'màu sắc' }, { l: 14, hz: '还是', py: 'háishi', vi: 'hay là' },
-      { l: 15, hz: '照片', py: 'zhàopiàn', vi: 'bức ảnh' }, { l: 15, hz: '律师', py: 'lǜshī', vi: 'luật sư' },
-      { l: 15, hz: '医院', py: 'yīyuàn', vi: 'bệnh viện' }, { l: 15, hz: '大夫', py: 'dàifu', vi: 'bác sĩ' },
-      { l: 15, hz: '公司', py: 'gōngsī', vi: 'công ty' },
-    ];
+    // =========================================================================
+    // ĐỒNG BỘ TOÀN BỘ TỪ VỰNG BÀI 1 – 15 TỪ vocab-data.js
+    // =========================================================================
+    const U = window.HTTB_UTILS;
+    const WORDS = window.HTTB_VOCAB || [];
+    const LESSONS = window.HTTB_LESSONS || [''];
 
-    const PROGRESS_KEY = 'httb_progress';
     function loadProgress() {
-      try {
-        const raw = localStorage.getItem(PROGRESS_KEY);
-        const base = { writtenChars: [], learnedWords: [], listeningDone: [], examHistory: [], gameBest: { match: 0, speed: 0, drop: 0 }, streak: { count: 1 }, xp: 0, dailyGoal: { date: '', count: 0, target: 20 } };
-        const p = raw ? { ...base, ...JSON.parse(raw) } : base;
-        if (!p.gameBest) p.gameBest = { match: 0, speed: 0, drop: 0 };
-        return p;
-      } catch (e) { return { gameBest: { match: 0, speed: 0, drop: 0 }, xp: 0 }; }
+      return U ? U.loadProgress() : { gameBest: { match: 0, speed: 0, drop: 0 }, xp: 0 };
     }
     function saveBest(key, score) {
       const p = loadProgress();
       p.gameBest = p.gameBest || { match: 0, speed: 0, drop: 0 };
       if (score > (p.gameBest[key] || 0)) p.gameBest[key] = score;
-      p.xp = (p.xp || 0) + Math.min(40, Math.round(score / 10));
-      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) {}
-      try { window.parent?.postMessage({ type: 'HTTB_PROGRESS_UPDATED' }, '*'); } catch (e) {}
+      if (U) {
+        U.saveProgress(p);
+        U.addActivity(Math.min(40, Math.max(5, Math.round(score / 10))));
+      }
       renderBestScores();
     }
     function renderBestScores() {
@@ -256,6 +223,18 @@
       document.getElementById('bestMatch').textContent = gb.match || 0;
       document.getElementById('bestSpeed').textContent = gb.speed || 0;
       document.getElementById('bestDrop').textContent = gb.drop || 0;
+    }
+
+    function initScopeSelect() {
+      const sel = document.getElementById('scopeSelect');
+      for (let i = 1; i <= 15; i++) {
+        const count = WORDS.filter(w => w.l === i).length;
+        const opt = document.createElement('option');
+        opt.value = `lesson-${i}`;
+        opt.textContent = `Bài ${i} (${count} từ)`;
+        sel.appendChild(opt);
+      }
+      sel.options[0].textContent = `Tất cả Bài 1 – 15 (${WORDS.length} từ)`;
     }
 
     let soundOn = true;
@@ -277,12 +256,20 @@
 
     function getPool() {
       const sc = document.getElementById('scopeSelect').value;
-      if (sc === '1-5') return WORDS.filter(w => w.l <= 5);
-      if (sc === '6-10') return WORDS.filter(w => w.l >= 6 && w.l <= 10);
-      if (sc === '11-15') return WORDS.filter(w => w.l >= 11);
-      return WORDS;
+      let pool = WORDS;
+      if (sc === '1-5') pool = WORDS.filter(w => w.l <= 5);
+      else if (sc === '6-10') pool = WORDS.filter(w => w.l >= 6 && w.l <= 10);
+      else if (sc === '11-15') pool = WORDS.filter(w => w.l >= 11);
+      else if (sc.startsWith('lesson-')) {
+        const lv = Number(sc.replace('lesson-', ''));
+        pool = WORDS.filter(w => w.l === lv);
+      }
+      return pool.length >= 4 ? pool : WORDS;
     }
-    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+    function shuffle(arr) { return U ? U.shuffle(arr) : [...arr].sort(() => Math.random() - 0.5); }
+    function pickDistractors(target, count = 3) {
+      return U ? U.uniqueDistractors(target, WORDS, count) : shuffle(WORDS.filter(w => w.hz !== target.hz)).slice(0, count);
+    }
 
     let mTimer = null, sTimer = null, dRaf = null, activeGame = null;
     function stopAllLoops() {
@@ -336,6 +323,8 @@
         document.getElementById('mPairs').textContent = mMatched;
         first.classList.add('card-matched');
         el.classList.add('card-matched');
+        const hzEl = first.dataset.side === 'hz' ? first : el;
+        if (soundOn && U) U.speakZh(hzEl.querySelector('span').textContent, 0.95);
         playSfx('good');
         if (mMatched === 8) {
           clearInterval(mTimer);
@@ -379,8 +368,9 @@
     }
     function nextSpeedQ() {
       const pool = getPool();
+      if (!pool.length) return;
       sCur = pool[Math.floor(Math.random() * pool.length)];
-      const opts = shuffle([sCur, ...shuffle(WORDS.filter(w => w.hz !== sCur.hz)).slice(0, 3)]);
+      const opts = shuffle([sCur, ...pickDistractors(sCur, 3)]);
       document.getElementById('sHz').textContent = sCur.hz;
       document.getElementById('sPy').textContent = sCur.py;
       document.getElementById('sOptions').innerHTML = opts.map(o => `
@@ -432,14 +422,15 @@
     }
     function spawnDropWord() {
       const pool = getPool();
+      if (!pool.length) return;
       dCur = pool[Math.floor(Math.random() * pool.length)];
-      dOpts = shuffle([dCur, ...shuffle(WORDS.filter(w => w.hz !== dCur.hz)).slice(0, 3)]);
+      dOpts = shuffle([dCur, ...pickDistractors(dCur, 3)]);
       dY = 8;
       document.getElementById('dHz').textContent = dCur.hz;
       document.getElementById('dPy').textContent = dCur.py;
       document.getElementById('dropWord').style.top = dY + 'px';
       document.getElementById('dOptions').innerHTML = dOpts.map((o, i) => `
-        <button onclick="ansDrop(${i})" class="py-3.5 px-3 rounded-2xl border-2 border-paper-200 dark:border-stone-700 bg-white dark:bg-paper-800 hover:border-sky-500 text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+        <button id="dropOpt-${i}" onclick="ansDrop(${i})" class="py-3.5 px-3 rounded-2xl border-2 border-paper-200 dark:border-stone-700 bg-white dark:bg-paper-800 hover:border-sky-500 text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
           <span class="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-stone-900 text-[10px] text-stone-500">${i + 1}</span>
           <span>${o.vi}</span>
         </button>
@@ -473,6 +464,14 @@
       } else {
         dLives--;
         playSfx('bad');
+        const wrongBtn = document.getElementById(`dropOpt-${i}`);
+        if (wrongBtn) {
+          wrongBtn.classList.add('border-red-500', 'bg-red-50', 'dark:bg-red-950/60');
+          setTimeout(() => wrongBtn.classList.remove('border-red-500', 'bg-red-50', 'dark:bg-red-950/60'), 280);
+        }
+        const stage = document.getElementById('dropStage');
+        stage.classList.add('border-red-500');
+        setTimeout(() => stage.classList.remove('border-red-500'), 250);
         updateDropHud();
         if (dLives <= 0) return endDropGame();
       }
@@ -532,6 +531,10 @@
         document.getElementById('backHomeBtn').classList.add('hidden');
         document.getElementById('standaloneThemeBtn').classList.add('hidden');
       }
+      if (!WORDS.length) {
+        showToast('Thiếu file vocab-data.js cùng thư mục!');
+      }
+      initScopeSelect();
       renderBestScores();
     });
   </script>
