@@ -83,6 +83,11 @@
     <section id="tab-vocab" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-2">
+          <select id="vocabStatusFilter" onchange="renderVocabTab()" class="rounded-xl border border-paper-200 dark:border-stone-700 bg-white dark:bg-paper-800 px-2.5 py-1.5 font-semibold outline-none">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="todo">Chưa thuộc</option>
+            <option value="done">Đã thuộc</option>
+          </select>
           <button onclick="toggleShowPy()" id="btnTogglePy" class="px-3 py-1.5 rounded-xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-700 font-semibold">👁 Ẩn/hiện Pinyin</button>
           <button onclick="toggleShowVi()" id="btnToggleVi" class="px-3 py-1.5 rounded-xl bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-700 font-semibold">👁 Ẩn/hiện Nghĩa</button>
         </div>
@@ -93,9 +98,10 @@
 
     <!-- ============ TAB 2: FLASHCARD 3D ============ -->
     <section id="tab-flash" class="hidden max-w-xl mx-auto space-y-5 py-2">
-      <div class="flex items-center justify-between text-xs font-semibold text-stone-500">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-stone-500">
         <span id="flashCounter">Thẻ 1 / 10</span>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-3 items-center">
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="flashOnlyTodo" onchange="rebuildFlashDeck()" class="accent-emerald-600" /> Chỉ chưa thuộc</label>
           <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="flashShowPy" checked onchange="renderFlash()" class="accent-emerald-600" /> Hiện Pinyin</label>
           <button onclick="shuffleFlash()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-paper-800 border border-paper-200 dark:border-stone-700 font-bold">🔀 Trộn</button>
         </div>
@@ -186,292 +192,52 @@
 
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300 px-4 py-2 rounded-2xl bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-xs font-semibold shadow-xl"></div>
 
+  <script src="vocab-data.js"></script>
   <script>
     // =========================================================================
-    // DỮ LIỆU TỪ VỰNG, NGỮ PHÁP & BÀI TẬP SẮP XẾP CÂU (BÀI 1–15)
+    // ĐỒNG BỘ TỪ VỰNG & BÀI TẬP TỪ vocab-data.js + NGỮ PHÁP ĐẦY ĐỦ BÀI 1–15
     // =========================================================================
-    const LESSON_TITLES = [
-      '', '你好！(Xin chào)', '汉语不太难', '明天见', '你去哪儿？', '这是王老师',
-      '我学习汉语', '你吃什么？', '苹果一斤多少钱？', '我换人民币', '他住哪儿？',
-      '我们都是留学生', '你在哪儿学习汉语？', '这是不是中药？', '你的车是新的还是旧的？', '你家有几口人？'
-    ];
-
-    const VOCAB_DATA = [
-      // Bài 1
-      { l: 1, hz: '你', py: 'nǐ', pos: 'Đại từ', vi: 'bạn, anh, chị' },
-      { l: 1, hz: '好', py: 'hǎo', pos: 'Tính từ', vi: 'tốt, khỏe, đẹp' },
-      { l: 1, hz: '您', py: 'nín', pos: 'Đại từ', vi: 'ngài, ông/bà (kính trọng)' },
-      { l: 1, hz: '你们', py: 'nǐmen', pos: 'Đại từ', vi: 'các bạn' },
-      { l: 1, hz: '对不起', py: 'duìbuqǐ', pos: 'Cụm từ', vi: 'xin lỗi' },
-      { l: 1, hz: '没关系', py: 'méi guānxi', pos: 'Cụm từ', vi: 'không sao, không có gì' },
-      { l: 1, hz: '不', py: 'bù', pos: 'Phó từ', vi: 'không' },
-      { l: 1, hz: '大', py: 'dà', pos: 'Tính từ', vi: 'to, lớn' },
-      { l: 1, hz: '口', py: 'kǒu', pos: 'Danh/Lượng', vi: 'miệng; nhân khẩu' },
-      { l: 1, hz: '白', py: 'bái', pos: 'Tính từ', vi: 'trắng' },
-      { l: 1, hz: '马', py: 'mǎ', pos: 'Danh từ', vi: 'con ngựa' },
-      // Bài 2
-      { l: 2, hz: '忙', py: 'máng', pos: 'Tính từ', vi: 'bận' },
-      { l: 2, hz: '吗', py: 'ma', pos: 'Trợ từ', vi: 'không? (đặt cuối câu hỏi)' },
-      { l: 2, hz: '很', py: 'hěn', pos: 'Phó từ', vi: 'rất' },
-      { l: 2, hz: '汉语', py: 'Hànyǔ', pos: 'Danh từ', vi: 'tiếng Hán' },
-      { l: 2, hz: '难', py: 'nán', pos: 'Tính từ', vi: 'khó' },
-      { l: 2, hz: '太', py: 'tài', pos: 'Phó từ', vi: 'quá, lắm' },
-      { l: 2, hz: '爸爸', py: 'bàba', pos: 'Danh từ', vi: 'bố, ba' },
-      { l: 2, hz: '妈妈', py: 'māma', pos: 'Danh từ', vi: 'mẹ' },
-      { l: 2, hz: '他', py: 'tā', pos: 'Đại từ', vi: 'anh ấy, ông ấy' },
-      { l: 2, hz: '她', py: 'tā', pos: 'Đại từ', vi: 'cô ấy, bà ấy' },
-      { l: 2, hz: '哥哥', py: 'gēge', pos: 'Danh từ', vi: 'anh trai' },
-      { l: 2, hz: '弟弟', py: 'dìdi', pos: 'Danh từ', vi: 'em trai' },
-      { l: 2, hz: '妹妹', py: 'mèimei', pos: 'Danh từ', vi: 'em gái' },
-      // Bài 3
-      { l: 3, hz: '学', py: 'xué', pos: 'Động từ', vi: 'học' },
-      { l: 3, hz: '英语', py: 'Yīngyǔ', pos: 'Danh từ', vi: 'tiếng Anh' },
-      { l: 3, hz: '法语', py: 'Fǎyǔ', pos: 'Danh từ', vi: 'tiếng Pháp' },
-      { l: 3, hz: '日语', py: 'Rìyǔ', pos: 'Danh từ', vi: 'tiếng Nhật' },
-      { l: 3, hz: '韩国语', py: 'Hánguóyǔ', pos: 'Danh từ', vi: 'tiếng Hàn' },
-      { l: 3, hz: '对', py: 'duì', pos: 'Tính từ', vi: 'đúng' },
-      { l: 3, hz: '明天', py: 'míngtiān', pos: 'Danh từ', vi: 'ngày mai' },
-      { l: 3, hz: '见', py: 'jiàn', pos: 'Động từ', vi: 'gặp' },
-      { l: 3, hz: '去', py: 'qù', pos: 'Động từ', vi: 'đi' },
-      { l: 3, hz: '邮局', py: 'yóujú', pos: 'Danh từ', vi: 'bưu điện' },
-      { l: 3, hz: '寄', py: 'jì', pos: 'Động từ', vi: 'gửi' },
-      { l: 3, hz: '信', py: 'xìn', pos: 'Danh từ', vi: 'bức thư' },
-      { l: 3, hz: '银行', py: 'yínháng', pos: 'Danh từ', vi: 'ngân hàng' },
-      { l: 3, hz: '取', py: 'qǔ', pos: 'Động từ', vi: 'lấy, rút' },
-      { l: 3, hz: '钱', py: 'qián', pos: 'Danh từ', vi: 'tiền' },
-      // Bài 4
-      { l: 4, hz: '今天', py: 'jīntiān', pos: 'Danh từ', vi: 'hôm nay' },
-      { l: 4, hz: '昨天', py: 'zuótiān', pos: 'Danh từ', vi: 'hôm qua' },
-      { l: 4, hz: '星期', py: 'xīngqī', pos: 'Danh từ', vi: 'tuần, thứ' },
-      { l: 4, hz: '星期天', py: 'xīngqītiān', pos: 'Danh từ', vi: 'Chủ nhật' },
-      { l: 4, hz: '哪儿', py: 'nǎr', pos: 'Đại từ', vi: 'đâu, ở đâu' },
-      { l: 4, hz: '那儿', py: 'nàr', pos: 'Đại từ', vi: 'chỗ đó, kia' },
-      { l: 4, hz: '我', py: 'wǒ', pos: 'Đại từ', vi: 'tôi, mình' },
-      { l: 4, hz: '回', py: 'huí', pos: 'Động từ', vi: 'về, quay lại' },
-      { l: 4, hz: '学校', py: 'xuéxiào', pos: 'Danh từ', vi: 'trường học' },
-      { l: 4, hz: '再见', py: 'zàijiàn', pos: 'Cụm từ', vi: 'tạm biệt' },
-      // Bài 5
-      { l: 5, hz: '这', py: 'zhè', pos: 'Đại từ', vi: 'đây, này' },
-      { l: 5, hz: '是', py: 'shì', pos: 'Động từ', vi: 'là' },
-      { l: 5, hz: '老师', py: 'lǎoshī', pos: 'Danh từ', vi: 'thầy/cô giáo' },
-      { l: 5, hz: '请', py: 'qǐng', pos: 'Động từ', vi: 'mời, xin' },
-      { l: 5, hz: '进', py: 'jìn', pos: 'Động từ', vi: 'vào' },
-      { l: 5, hz: '坐', py: 'zuò', pos: 'Động từ', vi: 'ngồi' },
-      { l: 5, hz: '喝', py: 'hē', pos: 'Động từ', vi: 'uống' },
-      { l: 5, hz: '茶', py: 'chá', pos: 'Danh từ', vi: 'trà' },
-      { l: 5, hz: '谢谢', py: 'xièxie', pos: 'Động từ', vi: 'cảm ơn' },
-      { l: 5, hz: '不客气', py: 'bú kèqi', pos: 'Cụm từ', vi: 'đừng khách sáo' },
-      { l: 5, hz: '工作', py: 'gōngzuò', pos: 'Động/Danh', vi: 'làm việc, công việc' },
-      { l: 5, hz: '身体', py: 'shēntǐ', pos: 'Danh từ', vi: 'sức khỏe, cơ thể' },
-      // Bài 6
-      { l: 6, hz: '请问', py: 'qǐngwèn', pos: 'Động từ', vi: 'xin hỏi' },
-      { l: 6, hz: '贵姓', py: 'guìxìng', pos: 'Cụm từ', vi: 'quý danh (họ)' },
-      { l: 6, hz: '叫', py: 'jiào', pos: 'Động từ', vi: 'tên là, gọi' },
-      { l: 6, hz: '名字', py: 'míngzi', pos: 'Danh từ', vi: 'tên' },
-      { l: 6, hz: '国', py: 'guó', pos: 'Danh từ', vi: 'nước, quốc gia' },
-      { l: 6, hz: '中国', py: 'Zhōngguó', pos: 'Danh từ', vi: 'Trung Quốc' },
-      { l: 6, hz: '越南', py: 'Yuènán', pos: 'Danh từ', vi: 'Việt Nam' },
-      { l: 6, hz: '美国', py: 'Měiguó', pos: 'Danh từ', vi: 'nước Mỹ' },
-      { l: 6, hz: '学习', py: 'xuéxí', pos: 'Động từ', vi: 'học tập' },
-      { l: 6, hz: '汉字', py: 'Hànzì', pos: 'Danh từ', vi: 'chữ Hán' },
-      { l: 6, hz: '发音', py: 'fāyīn', pos: 'Danh/Động', vi: 'phát âm' },
-      { l: 6, hz: '什么', py: 'shénme', pos: 'Đại từ', vi: 'cái gì' },
-      { l: 6, hz: '书', py: 'shū', pos: 'Danh từ', vi: 'sách' },
-      { l: 6, hz: '谁', py: 'shéi', pos: 'Đại từ', vi: 'ai' },
-      { l: 6, hz: '朋友', py: 'péngyou', pos: 'Danh từ', vi: 'bạn bè' },
-      // Bài 7
-      { l: 7, hz: '中午', py: 'zhōngwǔ', pos: 'Danh từ', vi: 'buổi trưa' },
-      { l: 7, hz: '吃', py: 'chī', pos: 'Động từ', vi: 'ăn' },
-      { l: 7, hz: '食堂', py: 'shítáng', pos: 'Danh từ', vi: 'nhà ăn, căng tin' },
-      { l: 7, hz: '馒头', py: 'mántou', pos: 'Danh từ', vi: 'màn thầu (bánh bao chay)' },
-      { l: 7, hz: '米饭', py: 'mǐfàn', pos: 'Danh từ', vi: 'cơm' },
-      { l: 7, hz: '要', py: 'yào', pos: 'Động từ', vi: 'muốn, cần, gọi món' },
-      { l: 7, hz: '碗', py: 'wǎn', pos: 'Lượng từ', vi: 'bát' },
-      { l: 7, hz: '鸡蛋汤', py: 'jīdàn tāng', pos: 'Danh từ', vi: 'canh trứng gà' },
-      { l: 7, hz: '啤酒', py: 'píjiǔ', pos: 'Danh từ', vi: 'bia' },
-      { l: 7, hz: '饺子', py: 'jiǎozi', pos: 'Danh từ', vi: 'sủi cảo' },
-      { l: 7, hz: '包子', py: 'bāozi', pos: 'Danh từ', vi: 'bánh bao nhân' },
-      { l: 7, hz: '面条', py: 'miàntiáo', pos: 'Danh từ', vi: 'mì sợi' },
-      // Bài 8
-      { l: 8, hz: '买', py: 'mǎi', pos: 'Động từ', vi: 'mua' },
-      { l: 8, hz: '水果', py: 'shuǐguǒ', pos: 'Danh từ', vi: 'hoa quả' },
-      { l: 8, hz: '苹果', py: 'píngguǒ', pos: 'Danh từ', vi: 'quả táo' },
-      { l: 8, hz: '斤', py: 'jīn', pos: 'Lượng từ', vi: 'cân TQ (500g)' },
-      { l: 8, hz: '公斤', py: 'gōngjīn', pos: 'Lượng từ', vi: 'kilôgam' },
-      { l: 8, hz: '贵', py: 'guì', pos: 'Tính từ', vi: 'đắt' },
-      { l: 8, hz: '多少', py: 'duōshao', pos: 'Đại từ', vi: 'bao nhiêu' },
-      { l: 8, hz: '块', py: 'kuài', pos: 'Lượng từ', vi: 'đồng (tệ)' },
-      { l: 8, hz: '橘子', py: 'júzi', pos: 'Danh từ', vi: 'quả quýt' },
-      { l: 8, hz: '怎么', py: 'zěnme', pos: 'Đại từ', vi: 'thế nào, như thế nào' },
-      { l: 8, hz: '卖', py: 'mài', pos: 'Động từ', vi: 'bán' },
-      { l: 8, hz: '一共', py: 'yígòng', pos: 'Phó từ', vi: 'tổng cộng' },
-      { l: 8, hz: '给', py: 'gěi', pos: 'Động/Giới', vi: 'đưa, cho' },
-      { l: 8, hz: '找', py: 'zhǎo', pos: 'Động từ', vi: 'tìm, trả lại tiền thừa' },
-      { l: 8, hz: '两', py: 'liǎng', pos: 'Số từ', vi: 'hai (trước lượng từ)' },
-      // Bài 9
-      { l: 9, hz: '下午', py: 'xiàwǔ', pos: 'Danh từ', vi: 'buổi chiều' },
-      { l: 9, hz: '上午', py: 'shàngwǔ', pos: 'Danh từ', vi: 'buổi sáng' },
-      { l: 9, hz: '图书馆', py: 'túshūguǎn', pos: 'Danh từ', vi: 'thư viện' },
-      { l: 9, hz: '换', py: 'huàn', pos: 'Động từ', vi: 'đổi' },
-      { l: 9, hz: '营业员', py: 'yíngyèyuán', pos: 'Danh từ', vi: 'nhân viên giao dịch/bán hàng' },
-      { l: 9, hz: '人民币', py: 'Rénmínbì', pos: 'Danh từ', vi: 'Nhân dân tệ' },
-      { l: 9, hz: '美元', py: 'Měiyuán', pos: 'Danh từ', vi: 'Đô la Mỹ' },
-      { l: 9, hz: '欧元', py: 'Ōuyuán', pos: 'Danh từ', vi: 'Euro' },
-      { l: 9, hz: '百', py: 'bǎi', pos: 'Số từ', vi: 'trăm' },
-      { l: 9, hz: '千', py: 'qiān', pos: 'Số từ', vi: 'nghìn' },
-      { l: 9, hz: '万', py: 'wàn', pos: 'Số từ', vi: 'vạn (10.000)' },
-      { l: 9, hz: '等', py: 'děng', pos: 'Động từ', vi: 'đợi, chờ' },
-      { l: 9, hz: '一会儿', py: 'yíhuìr', pos: 'Cụm từ', vi: 'một lát' },
-      { l: 9, hz: '数', py: 'shǔ', pos: 'Động từ', vi: 'đếm' },
-      // Bài 10
-      { l: 10, hz: '办公室', py: 'bàngōngshì', pos: 'Danh từ', vi: 'văn phòng' },
-      { l: 10, hz: '职员', py: 'zhíyuán', pos: 'Danh từ', vi: 'nhân viên' },
-      { l: 10, hz: '在', py: 'zài', pos: 'Động/Giới', vi: 'ở' },
-      { l: 10, hz: '家', py: 'jiā', pos: 'Danh từ', vi: 'nhà, gia đình' },
-      { l: 10, hz: '呢', py: 'ne', pos: 'Trợ từ', vi: 'nhỉ, đâu (nghi vấn)' },
-      { l: 10, hz: '住', py: 'zhù', pos: 'Động từ', vi: 'sống, cư trú' },
-      { l: 10, hz: '楼', py: 'lóu', pos: 'Danh từ', vi: 'tòa nhà, lầu' },
-      { l: 10, hz: '房间', py: 'fángjiān', pos: 'Danh từ', vi: 'phòng' },
-      { l: 10, hz: '号码', py: 'hàomǎ', pos: 'Danh từ', vi: 'mã số' },
-      { l: 10, hz: '知道', py: 'zhīdào', pos: 'Động từ', vi: 'biết' },
-      { l: 10, hz: '电话', py: 'diànhuà', pos: 'Danh từ', vi: 'điện thoại' },
-      { l: 10, hz: '手机', py: 'shǒujī', pos: 'Danh từ', vi: 'điện thoại di động' },
-      // Bài 11
-      { l: 11, hz: '秘书', py: 'mìshū', pos: 'Danh từ', vi: 'thư ký' },
-      { l: 11, hz: '先', py: 'xiān', pos: 'Phó từ', vi: 'trước' },
-      { l: 11, hz: '介绍', py: 'jièshào', pos: 'Động từ', vi: 'giới thiệu' },
-      { l: 11, hz: '一下儿', py: 'yíxiàr', pos: 'Số lượng', vi: 'một chút, một lát' },
-      { l: 11, hz: '位', py: 'wèi', pos: 'Lượng từ', vi: 'vị (kính trọng)' },
-      { l: 11, hz: '教授', py: 'jiàoshòu', pos: 'Danh từ', vi: 'giáo sư' },
-      { l: 11, hz: '校长', py: 'xiàozhǎng', pos: 'Danh từ', vi: 'hiệu trưởng' },
-      { l: 11, hz: '欢迎', py: 'huānyíng', pos: 'Động từ', vi: 'hoan nghênh, chào đón' },
-      { l: 11, hz: '留学生', py: 'liúxuéshēng', pos: 'Danh từ', vi: 'lưu học sinh' },
-      { l: 11, hz: '也', py: 'yě', pos: 'Phó từ', vi: 'cũng' },
-      { l: 11, hz: '都', py: 'dōu', pos: 'Phó từ', vi: 'đều' },
-      { l: 11, hz: '我们', py: 'wǒmen', pos: 'Đại từ', vi: 'chúng tôi, chúng ta' },
-      // Bài 12
-      { l: 12, hz: '语言', py: 'yǔyán', pos: 'Danh từ', vi: 'ngôn ngữ' },
-      { l: 12, hz: '大学', py: 'dàxué', pos: 'Danh từ', vi: 'đại học' },
-      { l: 12, hz: '怎么样', py: 'zěnmeyàng', pos: 'Đại từ', vi: 'như thế nào' },
-      { l: 12, hz: '觉得', py: 'juéde', pos: 'Động từ', vi: 'cảm thấy, thấy rằng' },
-      { l: 12, hz: '语法', py: 'yǔfǎ', pos: 'Danh từ', vi: 'ngữ pháp' },
-      { l: 12, hz: '比较', py: 'bǐjiào', pos: 'Phó từ', vi: 'tương đối, khá' },
-      { l: 12, hz: '容易', py: 'róngyì', pos: 'Tính từ', vi: 'dễ dàng' },
-      { l: 12, hz: '读', py: 'dú', pos: 'Động từ', vi: 'đọc' },
-      { l: 12, hz: '写', py: 'xiě', pos: 'Động từ', vi: 'viết' },
-      { l: 12, hz: '但是', py: 'dànshì', pos: 'Liên từ', vi: 'nhưng mà' },
-      { l: 12, hz: '同屋', py: 'tóngwū', pos: 'Danh từ', vi: 'bạn cùng phòng' },
-      { l: 12, hz: '同学', py: 'tóngxué', pos: 'Danh từ', vi: 'bạn cùng lớp' },
-      // Bài 13
-      { l: 13, hz: '没有', py: 'méiyǒu', pos: 'Động từ', vi: 'không có' },
-      { l: 13, hz: '箱子', py: 'xiāngzi', pos: 'Danh từ', vi: 'vali, rương' },
-      { l: 13, hz: '重', py: 'zhòng', pos: 'Tính từ', vi: 'nặng' },
-      { l: 13, hz: '轻', py: 'qīng', pos: 'Tính từ', vi: 'nhẹ' },
-      { l: 13, hz: '黑', py: 'hēi', pos: 'Tính từ', vi: 'đen' },
-      { l: 13, hz: '红', py: 'hóng', pos: 'Tính từ', vi: 'đỏ' },
-      { l: 13, hz: '中药', py: 'zhōngyào', pos: 'Danh từ', vi: 'thuốc Đông y' },
-      { l: 13, hz: '西药', py: 'xīyào', pos: 'Danh từ', vi: 'thuốc Tây y' },
-      { l: 13, hz: '茶叶', py: 'cháyè', pos: 'Danh từ', vi: 'lá trà, chè' },
-      { l: 13, hz: '衣服', py: 'yīfu', pos: 'Danh từ', vi: 'quần áo' },
-      { l: 13, hz: '雨伞', py: 'yǔsǎn', pos: 'Danh từ', vi: 'cái ô, dù' },
-      { l: 13, hz: '词典', py: 'cídiǎn', pos: 'Danh từ', vi: 'từ điển' },
-      // Bài 14
-      { l: 14, hz: '经理', py: 'jīnglǐ', pos: 'Danh từ', vi: 'giám đốc' },
-      { l: 14, hz: '好久', py: 'hǎojiǔ', pos: 'Cụm từ', vi: 'rất lâu' },
-      { l: 14, hz: '马马虎虎', py: 'mǎmahūhū', pos: 'Thành ngữ', vi: 'bình thường, tạm tạm' },
-      { l: 14, hz: '最近', py: 'zuìjìn', pos: 'Danh từ', vi: 'gần đây' },
-      { l: 14, hz: '刚', py: 'gāng', pos: 'Phó từ', vi: 'vừa mới' },
-      { l: 14, hz: '有点儿', py: 'yǒudiǎnr', pos: 'Phó từ', vi: 'hơi (dùng trước tính từ tiêu cực)' },
-      { l: 14, hz: '还是', py: 'háishi', pos: 'Liên từ', vi: 'hay là (câu hỏi lựa chọn)' },
-      { l: 14, hz: '咖啡', py: 'kāfēi', pos: 'Danh từ', vi: 'cà phê' },
-      { l: 14, hz: '自行车', py: 'zìxíngchē', pos: 'Danh từ', vi: 'xe đạp' },
-      { l: 14, hz: '颜色', py: 'yánsè', pos: 'Danh từ', vi: 'màu sắc' },
-      { l: 14, hz: '蓝', py: 'lán', pos: 'Tính từ', vi: 'xanh lam' },
-      { l: 14, hz: '新', py: 'xīn', pos: 'Tính từ', vi: 'mới' },
-      { l: 14, hz: '旧', py: 'jiù', pos: 'Tính từ', vi: 'cũ' },
-      // Bài 15
-      { l: 15, hz: '全', py: 'quán', pos: 'Tính từ', vi: 'toàn bộ, cả' },
-      { l: 15, hz: '照片', py: 'zhàopiàn', pos: 'Danh từ', vi: 'bức ảnh' },
-      { l: 15, hz: '看', py: 'kàn', pos: 'Động từ', vi: 'nhìn, xem, đọc' },
-      { l: 15, hz: '姐姐', py: 'jiějie', pos: 'Danh từ', vi: 'chị gái' },
-      { l: 15, hz: '做', py: 'zuò', pos: 'Động từ', vi: 'làm' },
-      { l: 15, hz: '律师', py: 'lǜshī', pos: 'Danh từ', vi: 'luật sư' },
-      { l: 15, hz: '医院', py: 'yīyuàn', pos: 'Danh từ', vi: 'bệnh viện' },
-      { l: 15, hz: '大夫', py: 'dàifu', pos: 'Danh từ', vi: 'bác sĩ' },
-      { l: 15, hz: '公司', py: 'gōngsī', pos: 'Danh từ', vi: 'công ty' },
-      { l: 15, hz: '护士', py: 'hùshi', pos: 'Danh từ', vi: 'y tá' },
-      { l: 15, hz: '大概', py: 'dàgài', pos: 'Phó từ', vi: 'khoảng, đại khái' },
-      { l: 15, hz: '几', py: 'jǐ', pos: 'Đại từ', vi: 'mấy (số lượng nhỏ <10)' },
-    ];
+    const U = window.HTTB_UTILS;
+    const LESSON_TITLES = window.HTTB_LESSONS || [''];
+    const VOCAB_DATA = window.HTTB_VOCAB || [];
+    const ARRANGE_EX = window.HTTB_ARRANGE || [];
 
     const GRAMMAR_DATA = [
       { l: 1, title: 'Biến điệu hai thanh 3 liên tiếp', pattern: '3 + 3 → 2 + 3', desc: 'Khi hai âm tiết thanh 3 đứng cạnh nhau, âm tiết đầu tiên đọc biến thành thanh 2 (khi viết vẫn giữ nguyên dấu thanh 3).', ex: [{ hz: '你好！', py: 'nǐ hǎo (đọc: ní hǎo)', vi: 'Xin chào!' }, { hz: '很好', py: 'hěn hǎo (đọc: hén hǎo)', vi: 'Rất tốt' }] },
       { l: 2, title: 'Câu hỏi Có/Không với 吗 và câu vị ngữ tính từ', pattern: 'S + 很/不太 + Adj (+ 吗)？', desc: 'Tính từ tiếng Trung làm trực tiếp vị ngữ mà KHÔNG dùng 是. Trong câu khẳng định thường thêm phó từ 很.', ex: [{ hz: '你忙吗？', py: 'Nǐ máng ma?', vi: 'Bạn có bận không?' }, { hz: '汉语不太难。', py: 'Hànyǔ bú tài nán.', vi: 'Tiếng Hán không khó lắm.' }] },
       { l: 3, title: 'Phủ định với 不 và biến điệu của 不', pattern: '不 (bù) + Thanh 4 → bú', desc: 'Khi 不 đứng trước âm tiết mang thanh 4, đọc biến thành thanh 2 (bú).', ex: [{ hz: '我不去银行。', py: 'Wǒ bú qù yínháng.', vi: 'Tôi không đi ngân hàng.' }, { hz: '明天见！', py: 'Míngtiān jiàn!', vi: 'Ngày mai gặp lại!' }] },
-      { l: 4, title: 'Câu hỏi địa điểm với 哪儿', pattern: 'S + 去 + 哪儿？', desc: '哪儿 (nǎr) thay thế trực tiếp vào vị trí của địa điểm trong câu trần thuật.', ex: [{ hz: '你去哪儿？', py: 'Nǐ qù nǎr?', vi: 'Bạn đi đâu đấy?' }, { hz: '我回学校。', py: 'Wǒ huí xuéxiào.', vi: 'Tôi quay về trường.' }] },
+      { l: 4, title: 'Câu hỏi địa điểm với 哪儿 và hỏi thứ', pattern: 'S + 去 + 哪儿？ | 今天星期几？', desc: '哪儿 (nǎr) thay thế trực tiếp vào vị trí địa điểm. Hỏi thứ dùng 星期几 (Chủ nhật: 星期天/星期日).', ex: [{ hz: '你去哪儿？', py: 'Nǐ qù nǎr?', vi: 'Bạn đi đâu đấy?' }, { hz: '今天星期二。', py: 'Jīntiān xīngqī\'èr.', vi: 'Hôm nay thứ Ba.' }] },
       { l: 5, title: 'Câu chữ 是 và câu cầu khiến lịch sự với 请', pattern: '这是 + N | 请 + V', desc: 'Dùng 这是 để giới thiệu người/vật. Thêm 请 trước động từ để thể hiện phép lịch sự.', ex: [{ hz: '这是王老师。', py: 'Zhè shì Wáng lǎoshī.', vi: 'Đây là thầy giáo Vương.' }, { hz: '请进，请坐，请喝茶。', py: 'Qǐng jìn, qǐng zuò, qǐng hē chá.', vi: 'Mời vào, mời ngồi, mời uống trà.' }] },
       { l: 6, title: 'Kết cấu sở hữu 的 và câu hỏi với 什么 / 谁', pattern: 'A + 的 + B | S + 叫 + 什么名字？', desc: '的 biểu thị quan hệ sở hữu (của). Có thể lược bỏ 的 trước người thân hoặc tổ chức gắn bó.', ex: [{ hz: '这是谁的书？', py: 'Zhè shì shéi de shū?', vi: 'Đây là sách của ai?' }, { hz: '你叫什么名字？', py: 'Nǐ jiào shénme míngzi?', vi: 'Bạn tên là gì?' }] },
-      { l: 7, title: 'Gọi món với 要 và lượng từ cơ bản', pattern: 'Số từ + Lượng từ + Danh từ', desc: 'Giữa số từ và danh từ bắt buộc có lượng từ: 个 (người/món), 碗 (bát), 杯 (cốc).', ex: [{ hz: '我要一碗鸡蛋汤。', py: 'Wǒ yào yì wǎn jīdàn tāng.', vi: 'Tôi muốn một bát canh trứng.' }, { hz: '中午你吃什么？', py: 'Zhōngwǔ nǐ chī shénme?', vi: 'Buổi trưa bạn ăn gì?' }] },
-      { l: 8, title: 'Hỏi giá tiền với 多少钱 và cách dùng 两', pattern: 'N + 多少钱一斤？ | 两 + Lượng từ', desc: 'Hỏi giá dùng 多少钱. Khi số 2 đứng trước lượng từ phải dùng 两 (liǎng), không dùng 二.', ex: [{ hz: '苹果一斤多少钱？', py: 'Píngguǒ yì jīn duōshao qián?', vi: 'Táo một cân bao nhiêu tiền?' }, { hz: '我要两斤橘子。', py: 'Wǒ yào liǎng jīn júzi.', vi: 'Tôi muốn hai cân quýt.' }] },
-      { l: 9, title: 'Trạng ngữ chỉ thời gian & con số lớn (百/千/万)', pattern: 'S + Thời gian + V + O (hoặc Thời gian + S + V)', desc: 'Từ chỉ thời gian đứng trước động từ, tuyệt đối không đặt cuối câu như tiếng Việt.', ex: [{ hz: '下午我去银行换钱。', py: 'Xiàwǔ wǒ qù yínháng huàn qián.', vi: 'Chiều tôi ra ngân hàng đổi tiền.' }, { hz: '请等一会儿。', py: 'Qǐng děng yíhuìr.', vi: 'Xin vui lòng đợi một lát.' }] },
-      { l: 10, title: 'Câu hỏi với 呢 và giới từ 在 chỉ nơi chốn', pattern: 'N + 呢？ | S + 在 + Địa điểm', desc: '呢 đặt sau danh từ hỏi vị trí/tình huống tương tự câu trước ("... đâu/còn ... thì sao?").', ex: [{ hz: '王老师在办公室呢。', py: 'Wáng lǎoshī zài bàngōngshì ne.', vi: 'Thầy Vương đang ở văn phòng.' }, { hz: '你住哪个房间？', py: 'Nǐ zhù nǎge fángjiān?', vi: 'Bạn ở phòng số mấy?' }] },
-      { l: 11, title: 'Phó từ 也 (cũng) và 都 (đều)', pattern: 'S + 也 + 都 + V/Adj (chú ý: 也 đứng trước 都!)', desc: '都 dùng để tổng quát toàn bộ chủ ngữ số nhiều đi trước nó.', ex: [{ hz: '我们都是留学生。', py: 'Wǒmen dōu shì liúxuéshēng.', vi: 'Chúng tôi đều là lưu học sinh.' }, { hz: '他们也都是越南人。', py: 'Tāmen yě dōu shì Yuènánrén.', vi: 'Họ cũng đều là người Việt Nam.' }] },
-      { l: 12, title: 'Cấu trúc 在 + Địa điểm + Làm gì', pattern: 'S + 在 + Địa điểm + V + O', desc: 'Trong tiếng Trung, địa điểm diễn ra hành động phải đứng TRƯỚC động từ chính!', ex: [{ hz: '你在哪儿学习汉语？', py: 'Nǐ zài nǎr xuéxí Hànyǔ?', vi: 'Bạn học tiếng Hán ở đâu?' }, { hz: '我在TNUT学习汉语。', py: 'Wǒ zài TNUT xuéxí Hànyǔ.', vi: 'Tôi học tiếng Hán tại TNUT.' }] },
-      { l: 13, title: 'Câu hỏi chính phản (V/Adj 不 V/Adj) & câu chữ 有', pattern: 'S + 是不是 + N？ | A + 有 / 没有 + B', desc: 'Phủ định của 有 luôn là 没有 (không bao giờ dùng 不有!).', ex: [{ hz: '这是不是中药？', py: 'Zhè shì bu shì zhōngyào?', vi: 'Đây có phải thuốc Đông y không?' }, { hz: '箱子里没有衣服。', py: 'Xiāngzi lǐ méiyǒu yīfu.', vi: 'Trong vali không có quần áo.' }] },
-      { l: 14, title: 'Câu hỏi lựa chọn với 还是 & phó từ 有点儿', pattern: 'A + 还是 + B？ | 有点儿 + Adj (tiêu cực)', desc: '还是 dùng trong câu hỏi lựa chọn; 或者 dùng trong câu trần thuật.', ex: [{ hz: '你的车是新的还是旧的？', py: 'Nǐ de chē shì xīn de háishi jiù de?', vi: 'Xe của bạn là mới hay cũ?' }, { hz: '这件衣服有点儿贵。', py: 'Zhè jiàn yīfu yǒudiǎnr guì.', vi: 'Bộ quần áo này hơi đắt.' }] },
-      { l: 15, title: 'Hỏi số lượng ít với 几 và lượng từ 口 / 家', pattern: '你家有几口人？ | S + 有 + Số + Lượng + N', desc: '几 dùng hỏi số lượng nhỏ (thường dưới 10) và bắt buộc có lượng từ; 多少 dùng cho số lớn hơn.', ex: [{ hz: '你家有几口人？', py: 'Nǐ jiā yǒu jǐ kǒu rén?', vi: 'Nhà bạn có mấy người?' }, { hz: '我家有五口人。', py: 'Wǒ jiā yǒu wǔ kǒu rén.', vi: 'Nhà tôi có năm người.' }] },
-    ];
-
-    const ARRANGE_EX = [
-      { l: 2, vi: 'Tiếng Hán không khó lắm.', words: ['汉语', '不太', '难', '。'], py: 'Hànyǔ bú tài nán.' },
-      { l: 3, vi: 'Ngày mai tôi đi ngân hàng rút tiền.', words: ['明天', '我', '去', '银行', '取钱', '。'], py: 'Míngtiān wǒ qù yínháng qǔ qián.' },
-      { l: 4, vi: 'Chiều hôm nay bạn đi đâu?', words: ['今天', '下午', '你', '去', '哪儿', '？'], py: 'Jīntiān xiàwǔ nǐ qù nǎr?' },
-      { l: 5, vi: 'Đây là thầy giáo Vương.', words: ['这', '是', '王老师', '。'], py: 'Zhè shì Wáng lǎoshī.' },
-      { l: 6, vi: 'Bạn tên là gì?', words: ['你', '叫', '什么', '名字', '？'], py: 'Nǐ jiào shénme míngzi?' },
-      { l: 7, vi: 'Tôi muốn một bát canh trứng gà.', words: ['我', '要', '一碗', '鸡蛋汤', '。'], py: 'Wǒ yào yì wǎn jīdàn tāng.' },
-      { l: 8, vi: 'Táo một cân bao nhiêu tiền?', words: ['苹果', '一斤', '多少钱', '？'], py: 'Píngguǒ yì jīn duōshao qián?' },
-      { l: 9, vi: 'Tôi đi thư viện, chiều đi đổi tiền.', words: ['我', '去', '图书馆', '，下午', '去', '换钱', '。'], py: 'Wǒ qù túshūguǎn, xiàwǔ qù huàn qián.' },
-      { l: 10, vi: 'Bạn biết số điện thoại của anh ấy không?', words: ['你', '知道', '他', '的', '电话号码', '吗', '？'], py: 'Nǐ zhīdào tā de diànhuà hàomǎ ma?' },
-      { l: 11, vi: 'Chúng tôi đều là lưu học sinh.', words: ['我们', '都', '是', '留学生', '。'], py: 'Wǒmen dōu shì liúxuéshēng.' },
-      { l: 12, vi: 'Bạn học tiếng Hán ở đâu?', words: ['你', '在', '哪儿', '学习', '汉语', '？'], py: 'Nǐ zài nǎr xuéxí Hànyǔ?' },
-      { l: 13, vi: 'Đây có phải là thuốc Đông y không?', words: ['这', '是不是', '中药', '？'], py: 'Zhè shì bu shì zhōngyào?' },
-      { l: 14, vi: 'Xe đạp của bạn màu đỏ hay màu xanh?', words: ['你的', '自行车', '是', '红的', '还是', '蓝的', '？'], py: 'Nǐ de zìxíngchē shì hóng de háishi lán de?' },
-      { l: 15, vi: 'Nhà bạn có mấy người?', words: ['你家', '有', '几口', '人', '？'], py: 'Nǐ jiā yǒu jǐ kǒu rén?' },
+      { l: 7, title: 'Biến điệu của 一 và lượng từ cơ bản', pattern: '一 + Thanh 1/2/3 → yì | 一 + Thanh 4 → yí', desc: 'Đứng một mình/đếm số đọc yī. Trước thanh 4 đọc yí (一个 yí gè). Giữa số từ và danh từ luôn có lượng từ (个, 碗, 杯).', ex: [{ hz: '我要一碗鸡蛋汤。', py: 'Wǒ yào yì wǎn jīdàn tāng.', vi: 'Tôi muốn một bát canh trứng.' }, { hz: '一个包子', py: 'yí gè bāozi', vi: 'một cái bánh bao' }] },
+      { l: 8, title: 'Hỏi giá tiền, trợ từ 吧 và cách dùng 两', pattern: 'N + 多少钱一斤？ | 两 + Lượng từ | ...吧', desc: 'Số 2 đứng trước lượng từ bắt buộc dùng 两 (liǎng). Trợ từ 吧 đặt cuối câu biểu thị thương lượng, đề nghị.', ex: [{ hz: '苹果一斤多少钱？', py: 'Píngguǒ yì jīn duōshao qián?', vi: 'Táo một cân bao nhiêu tiền?' }, { hz: '太贵了，两块五吧！', py: 'Tài guì le, liǎng kuài wǔ ba!', vi: 'Đắt quá rồi, 2 tệ rưỡi đi!' }] },
+      { l: 9, title: 'Trạng ngữ chỉ thời gian & biến điệu 3 thanh 3', pattern: 'S + Thời gian + V + O | 3 + 3 + 3 → 2 + 2 + 3', desc: 'Từ chỉ thời gian đứng trước động từ (tuyệt đối không đặt cuối câu). Khi 3 thanh 3 liền nhau thường đọc 2 thanh đầu thành thanh 2.', ex: [{ hz: '下午我去银行换钱。', py: 'Xiàwǔ wǒ qù yínháng huàn qián.', vi: 'Chiều tôi ra ngân hàng đổi tiền.' }, { hz: '请等一会儿。', py: 'Qǐng děng yíhuìr.', vi: 'Xin vui lòng đợi một lát.' }] },
+      { l: 10, title: 'Trợ từ 呢, số 0 (零) và cách đọc số điện thoại (yāo)', pattern: 'N + 呢？ | S + 在 + Địa điểm | 1 → yāo', desc: 'Trong số phòng, số nhà, số điện thoại đọc từng chữ số riêng lẻ và số 1 đọc là yāo để khỏi nhầm với 7 (qī).', ex: [{ hz: '王老师在办公室呢。', py: 'Wáng lǎoshī zài bàngōngshì ne.', vi: 'Thầy Vương đang ở văn phòng.' }, { hz: '601号', py: 'liù líng yāo hào', vi: 'Phòng số 601' }] },
+      { l: 11, title: 'Phó từ 也 (cũng), 都 (đều) và lượng từ 俩', pattern: 'S + 也 + 都 + V/Adj | 他们俩', desc: '也 luôn đứng TRƯỚC 都. 俩 (liǎ) nghĩa là "hai người", không được kèm thêm 个.', ex: [{ hz: '我们都是留学生。', py: 'Wǒmen dōu shì liúxuéshēng.', vi: 'Chúng tôi đều là lưu học sinh.' }, { hz: '他们俩不是留学生。', py: 'Tāmen liǎ bú shì liúxuéshēng.', vi: 'Hai người họ không phải du học sinh.' }] },
+      { l: 12, title: 'Giới từ 在 / 给 chỉ địa điểm và đối tượng', pattern: 'S + 在 + Địa điểm + V | S + 给 + Người + V', desc: 'Địa điểm thực hiện hành động và đối tượng tiếp nhận đều đứng TRƯỚC động từ chính.', ex: [{ hz: '你在哪儿学习汉语？', py: 'Nǐ zài nǎr xuéxí Hànyǔ?', vi: 'Bạn học tiếng Hán ở đâu?' }, { hz: '我给你们介绍一下儿。', py: 'Wǒ gěi nǐmen jièshào yíxiàr.', vi: 'Tôi giới thiệu với các bạn một chút.' }] },
+      { l: 13, title: 'Câu hỏi chính phản, câu chữ 有 & lượng từ đồ vật', pattern: 'S + 是不是/V不V | 没有 | 件/把/瓶/本/张/支', desc: 'Phủ định của 有 luôn là 没有. Ghi nhớ bộ lượng từ: 件 (áo), 把 (ô/ghế), 瓶 (chai), 本 (sách), 张 (tờ/ảnh/đĩa), 支 (bút).', ex: [{ hz: '这是不是中药？', py: 'Zhè shì bu shì zhōngyào?', vi: 'Đây có phải thuốc Đông y không?' }, { hz: '箱子里有两件衣服、一把雨伞。', py: 'Xiāngzi lǐ yǒu liǎng jiàn yīfu, yì bǎ yǔsǎn.', vi: 'Trong vali có 2 bộ đồ và 1 cái ô.' }] },
+      { l: 14, title: 'Câu hỏi lựa chọn 还是, 有点儿 & lượng từ 辆', pattern: 'A + 还是 + B？ | 有点儿 + Adj (bất lợi) | 辆 + xe', desc: '还是 dùng trong câu hỏi lựa chọn; 有点儿 đứng trước tính từ mang nghĩa hơi bất lợi (有点儿忙/贵/重). Lượng từ của xe là 辆.', ex: [{ hz: '你的车是新的还是旧的？', py: 'Nǐ de chē shì xīn de háishi jiù de?', vi: 'Xe của bạn là mới hay cũ?' }, { hz: '最近有点儿忙。', py: 'Zuìjìn yǒudiǎnr máng.', vi: 'Gần đây hơi bận chút.' }] },
+      { l: 15, title: 'Phân biệt 二 / 两, 大概…多 & 不都是 / 都不是', pattern: '两 + Lượng/千/万 | 百/千 + 多 | 不都是 vs 都不是', desc: '不都是 = phủ định bộ phận (không phải tất cả đều). 都不是 = phủ định toàn bộ (tất cả đều không phải).', ex: [{ hz: '大概有一百多职员。', py: 'Dàgài yǒu yìbǎi duō zhíyuán.', vi: 'Có khoảng hơn 100 nhân viên.' }, { hz: '不都是中国职员。', py: 'Bù dōu shì Zhōngguó zhíyuán.', vi: 'Không phải tất cả đều là nhân viên TQ.' }] },
     ];
 
     // =========================================================================
     // STATE & LOCALSTORAGE SYNC
     // =========================================================================
-    const PROGRESS_KEY = 'httb_progress';
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
     function loadProgress() {
-      try {
-        const raw = localStorage.getItem(PROGRESS_KEY);
-        const base = { writtenChars: [], learnedWords: [], listeningDone: [], examHistory: [], gameBest: { match: 0, speed: 0, drop: 0 }, streak: { count: 1, lastDate: getTodayStr() }, xp: 0, dailyGoal: { date: getTodayStr(), count: 0, target: 20 } };
-        return raw ? { ...base, ...JSON.parse(raw) } : base;
-      } catch (e) { return { writtenChars: [], learnedWords: [], xp: 0, dailyGoal: { date: getTodayStr(), count: 0, target: 20 } }; }
+      return U ? U.loadProgress() : { writtenChars: [], learnedWords: [], xp: 0, dailyGoal: { date: '', count: 0, target: 20 } };
     }
     function saveProgress(p) {
-      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) {}
-      try { window.parent?.postMessage({ type: 'HTTB_PROGRESS_UPDATED' }, '*'); } catch (e) {}
+      if (U) U.saveProgress(p);
     }
     function addActivity(xpGain = 5) {
-      const p = loadProgress();
-      const today = getTodayStr();
-      if (!p.dailyGoal || p.dailyGoal.date !== today) p.dailyGoal = { date: today, count: 0, target: p.dailyGoal?.target || 20 };
-      p.dailyGoal.count += 1;
-      p.xp = (p.xp || 0) + xpGain;
-      saveProgress(p);
+      if (U) U.addActivity(xpGain);
     }
 
     let currentTab = 'vocab';
     let showPy = true, showVi = true;
     let flashDeck = [...VOCAB_DATA], flashIdx = 0, flashFlipped = false;
     let arrList = [...ARRANGE_EX], arrIdx = 0, arrPicked = [], arrBank = [];
-    let quizCur = null, quizStreak = 0;
+    let quizCur = null, quizStreak = 0, quizTimer = null;
 
     function getLessonWords() {
       const l = document.getElementById('lessonSelect').value;
@@ -481,33 +247,50 @@
     function init() {
       const sel = document.getElementById('lessonSelect');
       for (let i = 1; i <= 15; i++) {
+        const count = VOCAB_DATA.filter(w => w.l === i).length;
         const opt = document.createElement('option');
         opt.value = i;
-        opt.textContent = `Bài ${i}: ${LESSON_TITLES[i]}`;
+        opt.textContent = `Bài ${i}: ${LESSON_TITLES[i] || ''} (${count} từ)`;
         sel.appendChild(opt);
       }
       if (window.self !== window.top) {
         document.getElementById('backHomeBtn').classList.add('hidden');
         document.getElementById('standaloneThemeBtn').classList.add('hidden');
       }
+      if (!window.HTTB_VOCAB) {
+        showToast('Thiếu file vocab-data.js cùng thư mục!');
+      }
       updateLearnedCounter();
       onLessonChange();
     }
 
-    function onLessonChange() {
-      renderVocabTab();
-      flashDeck = [...getLessonWords()];
+    function rebuildFlashDeck() {
+      const onlyTodo = document.getElementById('flashOnlyTodo')?.checked;
+      const p = loadProgress();
+      let base = getLessonWords();
+      if (onlyTodo) {
+        const todo = base.filter(w => !(p.learnedWords || []).includes(w.hz));
+        if (todo.length) base = todo;
+        else showToast('Bạn đã thuộc hết bài này rồi!');
+      }
+      flashDeck = [...base];
       flashIdx = 0;
       flashFlipped = false;
       renderFlash();
+    }
+
+    function onLessonChange() {
+      clearTimeout(quizTimer);
+      renderVocabTab();
+      rebuildFlashDeck();
       renderGrammarTab();
 
       const l = document.getElementById('lessonSelect').value;
       arrList = l === 'all' ? [...ARRANGE_EX] : ARRANGE_EX.filter(x => x.l === Number(l));
       if (!arrList.length) arrList = [...ARRANGE_EX];
       arrIdx = 0;
-      loadArrangeItem();
-      nextQuiz();
+      if (arrList.length) loadArrangeItem();
+      if (VOCAB_DATA.length) nextQuiz();
     }
 
     function switchTab(tab) {
@@ -531,26 +314,36 @@
 
     // ============ TAB 1: TỪ MỚI ============
     function normalizeText(s) {
-      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return U ? U.norm(s) : (s || '').toLowerCase();
     }
     function toggleShowPy() { showPy = !showPy; renderVocabTab(); }
     function toggleShowVi() { showVi = !showVi; renderVocabTab(); }
 
     function renderVocabTab() {
       const q = document.getElementById('searchInput').value.trim();
+      const st = document.getElementById('vocabStatusFilter')?.value || 'all';
       const nq = normalizeText(q);
+      const nqNoSp = U ? U.normNoSpace(q) : nq.replace(/\s+/g, '');
       const p = loadProgress();
-      const words = getLessonWords().filter(w =>
-        !q || w.hz.includes(q) || normalizeText(w.py).includes(nq) || normalizeText(w.vi).includes(nq)
-      );
-      document.getElementById('vocabShownInfo').textContent = `Hiển thị ${words.length} từ`;
+      const learnedSet = new Set(p.learnedWords || []);
+      const words = getLessonWords().filter(w => {
+        if (st === 'todo' && learnedSet.has(w.hz)) return false;
+        if (st === 'done' && !learnedSet.has(w.hz)) return false;
+        if (!q) return true;
+        return w.hz.includes(q)
+          || normalizeText(w.py).includes(nq)
+          || (U && U.normNoSpace(w.py).includes(nqNoSp))
+          || normalizeText(w.vi).includes(nq);
+      });
+      document.getElementById('vocabShownInfo').textContent = `Hiển thị ${words.length} / ${getLessonWords().length} từ`;
       const grid = document.getElementById('vocabGrid');
       if (!words.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-stone-500">Không tìm thấy từ vựng khớp "${q.replace(/</g, '&lt;')}".</div>`;
+        const safeQ = U ? U.escHtml(q) : q.replace(/</g, '&lt;');
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-stone-500">Không tìm thấy từ vựng phù hợp${safeQ ? ` với "${safeQ}"` : ''}.</div>`;
         return;
       }
       grid.innerHTML = words.map(w => {
-        const learned = (p.learnedWords || []).includes(w.hz);
+        const learned = learnedSet.has(w.hz);
         return `
           <div class="rounded-2xl bg-white dark:bg-paper-800 border ${learned ? 'border-emerald-300 dark:border-emerald-700' : 'border-paper-200 dark:border-stone-800'} p-4 shadow-sm hover:shadow transition flex flex-col justify-between gap-2.5">
             <div class="flex items-start justify-between gap-2">
@@ -740,19 +533,29 @@
 
     // Trắc nghiệm nhanh
     function nextQuiz() {
+      clearTimeout(quizTimer);
       const pool = getLessonWords();
+      if (!pool.length) return;
       quizCur = pool[Math.floor(Math.random() * pool.length)];
-      const distractors = VOCAB_DATA.filter(w => w.hz !== quizCur.hz).sort(() => Math.random() - 0.5).slice(0, 3);
-      const options = [quizCur, ...distractors].sort(() => Math.random() - 0.5);
+      const distractors = U
+        ? U.uniqueDistractors(quizCur, VOCAB_DATA, 3)
+        : VOCAB_DATA.filter(w => w.hz !== quizCur.hz).sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = U ? U.shuffle([quizCur, ...distractors]) : [quizCur, ...distractors].sort(() => Math.random() - 0.5);
       document.getElementById('quizHz').textContent = quizCur.hz;
       document.getElementById('quizPy').textContent = quizCur.py;
       document.getElementById('quizFeedback').classList.add('hidden');
       document.getElementById('quizOptions').innerHTML = options.map(opt => `
-        <button onclick="answerQuiz(this, '${opt.hz === quizCur.hz ? '1' : '0'}')" class="quiz-opt py-3.5 px-4 rounded-2xl border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 hover:border-emerald-500 text-sm font-bold transition">${opt.vi}</button>
+        <button data-ok="${opt.hz === quizCur.hz ? '1' : '0'}" onclick="answerQuiz(this, '${opt.hz === quizCur.hz ? '1' : '0'}')" class="quiz-opt py-3.5 px-4 rounded-2xl border border-paper-200 dark:border-stone-700 bg-paper-50 dark:bg-stone-900 hover:border-emerald-500 text-sm font-bold transition">${opt.vi}</button>
       `).join('');
     }
     function answerQuiz(btn, isRight) {
-      document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+      clearTimeout(quizTimer);
+      document.querySelectorAll('.quiz-opt').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.ok === '1' && isRight !== '1') {
+          b.className = 'quiz-opt py-3.5 px-4 rounded-2xl bg-emerald-100 dark:bg-emerald-950/70 border-2 border-emerald-500 text-emerald-800 dark:text-emerald-200 text-sm font-bold';
+        }
+      });
       const fb = document.getElementById('quizFeedback');
       if (isRight === '1') {
         quizStreak++;
@@ -762,14 +565,14 @@
         playSfx('good');
         addActivity(5);
         speakZh(quizCur.hz);
-        setTimeout(nextQuiz, 950);
+        quizTimer = setTimeout(nextQuiz, 950);
       } else {
         quizStreak = 0;
         btn.className = 'quiz-opt py-3.5 px-4 rounded-2xl bg-red-600 text-white text-sm font-bold';
         fb.className = 'text-center text-xs font-bold py-2 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300';
         fb.textContent = `❌ Chưa đúng! Nghĩa chuẩn là: "${quizCur.vi}"`;
         playSfx('bad');
-        setTimeout(nextQuiz, 1500);
+        quizTimer = setTimeout(nextQuiz, 1600);
       }
       document.getElementById('quizStreak').textContent = quizStreak;
       fb.classList.remove('hidden');
@@ -777,16 +580,7 @@
 
     // Audio & SFX
     function speakZh(text, rate = 0.85) {
-      try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'zh-CN';
-        u.rate = rate;
-        const zh = window.speechSynthesis.getVoices().find(v => v.lang?.toLowerCase().startsWith('zh'));
-        if (zh) u.voice = zh;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+      if (U) U.speakZh(text, rate);
     }
     async function playSfx(type) {
       try {
